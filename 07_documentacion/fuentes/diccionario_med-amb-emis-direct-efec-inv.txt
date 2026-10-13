@@ -1,0 +1,90 @@
+Descripción de los datos 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ Descripción de los datos de Generación de emisiones directas (derivadas del consumo combustibles) de efecto invernadero por trabajador 
+ 
+ 
+ 
+ 
+ 
+
+
+Generación de emisiones directas (derivadas del consumo combustibles) de efecto invernadero por trab
+
+
+ 
+ 
+Generación de emisiones directas (derivadas del consumo combustibles) de efecto invernadero por trabajador
+
+
+ 
+ Atributos 
+
+
+ 
+ 
+Campus
+
+ 
+ 
+Campus UPV
+
+
+ 
+ 
+Periodo
+
+ 
+ 
+Año al que corresponden las mediciones
+
+
+ 
+ 
+ Indicadores / Métricas 
+
+
+ 
+ 
+Toneladas equivalentes de CO2 
+
+ 
+ 
+tn equivalente de CO2 derivadas del consumo de gas natural + tn equivalente de CO2 derivadas del consumo de gasolina + tn equivalente de CO2 derivadas del consumo de gasóleo + tn equivalente de CO2 derivadas del consumo de propano /trabajador

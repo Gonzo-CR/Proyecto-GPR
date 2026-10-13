@@ -1,0 +1,35 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+**/.streamlit/secrets.toml
+.Rhistory
+.RData
+.Ruserdata
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.tmp
+*.log
+~$*
+
+# Intermedios reproducibles; conservar la estructura prevista.
+/02_datos_intermedios/**
+!/02_datos_intermedios/**/
+!/02_datos_intermedios/**/.gitkeep
+
+# Artefactos temporales y entornos de desarrollo locales.
+/work/
+/tmp/
+/build/
+/dist/

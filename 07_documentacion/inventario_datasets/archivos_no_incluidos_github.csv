@@ -1,0 +1,32 @@
+﻿origen_relativo_trabajo_gpr,destino_repositorio,bytes_original,sha256_original,sha256_copia_inicial,estado,motivo
+(Anual 2015) Consumo mensual de energía UPV.csv,,466,943ce29aad61fe09eb744fd1e59b7c7f34f43bce672d6c239d7077a04c437f14,,excluido,Copia manual duplicada: usar version organizada (el 2020 manual contiene 2021)
+(Anual 2016) Consumo mensual de energía UPV.csv,,466,a413ec189328e0b4e83719e60f5d7f8c7589fd1a5ee70a3760a42d426ef0bf47,,excluido,Copia manual duplicada: usar version organizada (el 2020 manual contiene 2021)
+(Anual 2017) Consumo mensual de energía UPV.csv,,466,5a35f546d34012a7c47fb33ecdca4a50c860aff6ad94790cbe154c579b49652d,,excluido,Copia manual duplicada: usar version organizada (el 2020 manual contiene 2021)
+(Anual 2018) Consumo mensual de energía UPVCSV.csv,,466,477b13484b55d4407573eed44d4b56fc04e8541d63037ca3e2421e3d7e4836bf,,excluido,Copia manual duplicada: usar version organizada (el 2020 manual contiene 2021)
+(Anual 2019) Consumo mensual de energía UPVCSV.csv,,466,2a7ab8b6086192672867b37f2160f79ac58a0d233638cf1d49eb995522c33963,,excluido,Copia manual duplicada: usar version organizada (el 2020 manual contiene 2021)
+(Anual 2020) Consumo mensual de energía UPVCSV.csv,,466,a7f521adaabc7524e9d16562ddc4be63e6ab209df283410974c889e40d687252,,excluido,Copia manual duplicada: usar version organizada (el 2020 manual contiene 2021)
+(Anual 2021) Consumo mensual de energía UPV.csv,,466,a7f521adaabc7524e9d16562ddc4be63e6ab209df283410974c889e40d687252,,excluido,Copia manual duplicada: usar version organizada (el 2020 manual contiene 2021)
+(Anual 2022) Consumo mensual de energía UPV.csv,,466,837165258b7a0bece36510fa2d643d496dec6913d53e1c77b4364b91856dee9e,,excluido,Copia manual duplicada: usar version organizada (el 2020 manual contiene 2021)
+(Anual 2023) Consumo mensual de energía UPV.csv,,466,d7e9ac185d2375a5406fc7d926e63d6a6e7be983d58971ff49f76562a54ce8a6,,excluido,Copia manual duplicada: usar version organizada (el 2020 manual contiene 2021)
+(Anual 2024) Consumo mensual de energía UPVCSV.csv,,466,4067a49ac61d31d91bc6481a62d0eeda1c9ef9918315f75a075374f992b2dd73,,excluido,Copia manual duplicada: usar version organizada (el 2020 manual contiene 2021)
+(Anual 2025) Consumo mensual de energía UPVCSV.csv,,466,bfadd79df3ecd2fa080f7c3260837f14502e81228236a74e0299ceefb94d1a48,,excluido,Copia manual duplicada: usar version organizada (el 2020 manual contiene 2021)
+02_datos_intermedios/limpieza/energia_mensual_upv_normalizada.csv,,6277,232685e0c14c7a214e64c6d5deaf1063da7839a801a7b6622810a3461b79bce1,,excluido,Resultado intermedio reproducible mediante script de limpieza
+04_codigo/preparar_proyecto_codex.py,,27574,73a4c98d153a41cd5b3a6c866a3aa41259a39ea3ff5264b0782a2bcd04689b98,,excluido,Bootstrap local: rutas personales y generacion inicial ya realizada
+04_codigo/pruebas/actualizar_inventario_auditoria.py,,1708,c6a7c4f079d12cefd36ef8e7181097e1e57bf5b632f46878ea1e689d51d05082,,excluido,Reparacion puntual del inventario; conservar localmente
+04_codigo/pruebas/fix_auditoria_detallada.py,,992,7f3ff9b1052b398f9fbfb0742d7703f28ca69b89b8bbf7bcf60c582d1e8213c5,,excluido,Reparacion puntual de auditoria; conservar localmente
+05_resultados/informes_auditoria/auditoria_calidad_datasets_detallada.csv,,41782,d07f8b1bf8091708f18a098efba836f40b98ea855fed454419056be74cd148d7,,excluido,Contenido identico al informe CSV principal
+07_documentacion/fuentes/diccionario_med-amb-consumo-energ-anual.html,,6341,0bfc86549308cdb3999dd4452cf11914fe1935e1c93b746474056963d04c73fe,,excluido,HTML redundante; conservar diccionario TXT y URL oficial
+07_documentacion/fuentes/diccionario_med-amb-consumo-energ-any-upv.html,,6180,14e71ab63a8e3cb02cb190abb1680ac8dcc6134e45f7e850d4f9fcd9cf0182a4,,excluido,HTML redundante; conservar diccionario TXT y URL oficial
+07_documentacion/fuentes/diccionario_med-amb-consumo-energ-elec.html,,6417,a665060cce814f45c4b3db02a2f3963a0063797f372814fa040a3af5eaa14c11,,excluido,HTML redundante; conservar diccionario TXT y URL oficial
+07_documentacion/fuentes/diccionario_med-amb-consumo-energ-mensual.html,,6347,95c947b46a2cfcd42a4c583a4e97c7a12f8deae7275acb8de0c26c771c67a081,,excluido,HTML redundante; conservar diccionario TXT y URL oficial
+07_documentacion/fuentes/diccionario_med-amb-consumo-energ-mes-upv.html,,6186,2d3c7d13a8fadb3d55205c5f9d952babeccc14f3cea838af0d3a5584ca58a405,,excluido,HTML redundante; conservar diccionario TXT y URL oficial
+07_documentacion/fuentes/diccionario_med-amb-consumo-energ-renov.html,,6322,6463b37ddac0161f6322d07f822a0b923e5ee7cd5141618872ba35a4d3c8de93,,excluido,HTML redundante; conservar diccionario TXT y URL oficial
+07_documentacion/fuentes/diccionario_med-amb-consumo-total-energ.html,,6405,9733722e008b1bd89018b03eaa871d42e0f372902eea1606dd3ce0a6f1a331ad,,excluido,HTML redundante; conservar diccionario TXT y URL oficial
+07_documentacion/fuentes/diccionario_med-amb-emis-direct-efec-inv.html,,6596,31fdce5f5a4542cef1d3f930773e0d64b25180fef8fc60a9754cbbc5a3554001,,excluido,HTML redundante; conservar diccionario TXT y URL oficial
+07_documentacion/fuentes/diccionario_med-amb-emis-indirect-efec-inv.html,,6466,c5732c3df40899ec3c053d1d0873449d5ac36d095da9c92a7c70f0b9d93373b9,,excluido,HTML redundante; conservar diccionario TXT y URL oficial
+07_documentacion/fuentes/diccionario_med-amb-superficie-construida.html,,6237,60839f25a549e24e02be0a1ba9a44fb59b3e7975ae48a99dd605f0593a36d760,,excluido,HTML redundante; conservar diccionario TXT y URL oficial
+07_documentacion/fuentes/diccionario_numero-alumnos-matriculados.html,,6923,8594abd47286b0c69279c9bf88e4eb1b2e88fab0905cb5a908575cb48548f8a1,,excluido,HTML redundante; conservar diccionario TXT y URL oficial
+07_documentacion/inventario_datasets/inventario_datasets.xlsx,,48781,dfd8c6d3f4244b046955407eb66cc4c9da7a68cc8d716d3e8cdaea370c97724d,,excluido,Vista duplicada del CSV; contiene rutas personales; conservar localmente
+08_entregas/sprint_1/.Rhistory,,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,,excluido,Historial de sesion local
+08_entregas/sprint_1/informe_sprint_1.html,,625309,bea1dff8e1bd6734c932acbc365fb786fb44e55fc1207d1049dfe6c13698b430,,excluido,Renderizado reproducible del informe Markdown; conservar localmente
+UPV_Green_Campus_Updated_Project_Overview.pdf,,162297,7475914c6339ebc270ab2373f1700aed3f1e818a7a4601c3aa66fd20a9c9cf0c,,excluido,Copia manual duplicada: usar version organizada (el 2020 manual contiene 2021)

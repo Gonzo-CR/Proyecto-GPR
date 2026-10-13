@@ -1,0 +1,90 @@
+Descripción de los datos 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ Descripción de los datos de Generación de emisiones indirectas (asociadas al consumo de energía eléctrica) de efecto invernadero por trabajador 
+ 
+ 
+ 
+ 
+ 
+
+
+Generación de emisiones indirectas (asociadas al consumo de energía eléctrica) de efecto invernadero
+
+
+ 
+ 
+Generación de emisiones indirectas (asociadas al consumo de energía eléctrica) de efecto invernadero por trabajador
+
+
+ 
+ Atributos 
+
+
+ 
+ 
+Campus
+
+ 
+ 
+Campus UPV
+
+
+ 
+ 
+Periodo
+
+ 
+ 
+Año al que corresponden las mediciones
+
+
+ 
+ 
+ Indicadores / Métricas 
+
+
+ 
+ 
+Toneladas equivalentes de CO2 
+
+ 
+ 
+Toneladas equivalentes de CO2 asociadas al consumo de energía eléctrica / número de trabajadores

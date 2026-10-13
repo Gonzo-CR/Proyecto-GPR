@@ -1,0 +1,108 @@
+Descripción de los datos 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ Descripción de los datos de Número de alumnos matriculados en títulos de la UPV de Grado y Máster 
+ 
+ 
+ 
+ 
+ 
+
+
+Número de alumnos matriculados en títulos de la UPV de Grado y Máster
+
+
+ 
+ 
+Relación de títulos de Grado y Máster con su número de alumnos matriculados por cursos académicos.
+
+
+ 
+ Atributos 
+
+
+ 
+ 
+CURSO
+
+ 
+ 
+Curso académico del dato
+
+
+ 
+ 
+COD_RUCT
+
+ 
+ 
+Código de la titulación (el asignado en el MEC)
+
+
+ 
+ 
+TITULACIÓN
+
+ 
+ 
+Denominación de la titulación
+
+
+ 
+ 
+CENTRO
+
+ 
+ 
+Denominación del centro de la titulación (Concepto que se incluye pues existen titulaciones ¿repetidas¿ por ser impartidas por diferentes centros)
+
+
+ 
+ 
+ Indicadores / Métricas 
+
+
+ 
+ 
+NUMERO_ALUMNOS_MATRICULADOS 
+
+ 
+ 
+Para un curso académico X, número de estudiantes matriculados en el título T con matrícula válida (no anulada). No se contabilizan los estudiantes recibidos bajo un programa de intercambio.
