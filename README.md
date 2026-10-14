@@ -71,3 +71,23 @@ request vinculada a Jira. Consultar [CONTRIBUTING.md](CONTRIBUTING.md) para el
 flujo de trabajo y los controles de datos. Las comprobaciones automaticas
 validan la lectura, los hashes originales y la salida mensual; la revision
 metodologica sigue siendo necesaria.
+
+## Coordinacion Jira-GitHub
+
+Proyecto Jira: [Team GPR](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-12).
+La auditoria del 2026-10-14 consulta 106 actividades reales y detecta que
+Sprint 1 incluye seis Features y 18 subtareas, con definicion, adquisicion,
+calidad y limpieza de datos. El objetivo del Sprint y la DoD requieren acuerdo.
+
+- [Estado del Sprint 1](SPRINT_1_ESTADO.md).
+- [Mapa de trazabilidad](TRAZABILIDAD_JIRA_GITHUB.md).
+- [Definition of Done propuesta](DEFINITION_OF_DONE.md).
+- [Informe de auditoria](07_documentacion/decisiones/INFORME_AUDITORIA_JIRA_GITHUB.md).
+- [Integracion y permisos pendientes](07_documentacion/decisiones/INTEGRACION_JIRA_GITHUB.md).
+- [Propuesta de siguientes Sprints](07_documentacion/sprints/PROPUESTA_SIGUIENTES_SPRINTS.md).
+
+Usar la clave de Jira en rama, commit y titulo de PR. Los estados se actualizan
+manualmente tras revisar los entregables. La lectura de Jira desde Codex ya
+funciona; la sincronizacion automatica de desarrollo Jira-GitHub queda por
+verificar y autorizar con el propietario. Mientras la PR #1 este abierta,
+la estructura preparada aun no forma parte de `main`.

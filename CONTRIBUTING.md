@@ -7,7 +7,7 @@ Actualizar la copia limpia de `main` antes de crear una rama:
 ```powershell
 git switch main
 git pull --ff-only origin main
-git switch -c feature/SCRUM-XX-descripcion
+git switch -c SCRUM-XX-descripcion
 ```
 
 Si hay cambios locales, hacer commit o guardarlos antes de cambiar de rama.
@@ -15,6 +15,11 @@ Si `pull --ff-only` falla, revisar la divergencia con el equipo y resolverla
 en una rama. Conservar siempre los cambios propios y de los companieros.
 
 ## Publicar y revisar
+
+Elegir primero una actividad real del Sprint en Jira y leer su descripcion.
+Acordar sus criterios de aceptacion antes de implementar. Consultar
+[SPRINT_1_ESTADO.md](SPRINT_1_ESTADO.md) y el
+[mapa de trazabilidad](TRAZABILIDAD_JIRA_GITHUB.md) para localizar evidencias.
 
 Seleccionar explicitamente los archivos, revisar el diff y comprobar que los
 datos y documentos pertenecen a la tarea. Incluir el identificador de Jira
@@ -28,13 +33,34 @@ python 04_codigo/limpieza/prepare_energy_monthly_upv.py
 python 04_codigo/pruebas/validate_repository.py
 git add ruta/del/archivo
 git diff --cached
-git commit -m "SCRUM-XX: descripcion concreta"
+git commit -m "SCRUM-XX Descripcion concreta"
 git push -u origin HEAD
 ```
 
 Abrir una pull request hacia `main` explicando el cambio y las comprobaciones.
 Solicitar revision al equipo y resolver los conflictos conservando ambas
 aportaciones cuando proceda. La fusion se realiza tras la revision.
+
+El titulo de la PR tambien debe incluir la clave, por ejemplo:
+`SCRUM-21 Preparacion del repositorio de trabajo`. Una rama se crea cuando
+existe trabajo real. Una persona desarrolla y otra revisa; la tercera puede
+continuar una tarea independiente. Limitar el trabajo simultaneo a una tarea
+principal por persona cuando ayude al equipo; es una recomendacion, no una
+regla configurada en Jira.
+
+Actualizar Jira manualmente despues de validar la evidencia. La
+[Definition of Done propuesta](DEFINITION_OF_DONE.md) requiere acuerdo del
+equipo. No usar `#done`, `#transition` ni automatizaciones de estado sin una
+aprobacion especifica. No reescribir commits anteriores para agregar claves.
+
+La PR #1 ya publicada no tiene clave en su titulo ni commit; su correspondencia
+con SCRUM-21 se documenta en el mapa. La documentacion de SCRUM-23 se propone
+en otra rama sobre `chore/organizacion-sprint-1`, para revisar solo su diferencia.
+Revisar esa propuesta y la PR #1 antes de integrar la estructura en `main`.
+
+La convencion de nombres y la autenticacion de Codex no acreditan que la app
+Jira-GitHub este conectada. Consultar
+[comprobacion de integracion](07_documentacion/decisiones/INTEGRACION_JIRA_GITHUB.md).
 
 ## Datos y documentos
 
