@@ -87,3 +87,17 @@ Realizado: configuracion OAuth oficial, lectura real de Jira/GitHub, auditoria, 
 - [GitHub for Atlassian, ficha y modelo gratuito](https://marketplace.atlassian.com/apps/1219592/github-for-atlassian?hosting=cloud&tab=overview).
 
 Las fuentes de tareas son las lecturas reales del proyecto, no los ejemplos del prompt. Los snapshots tecnicos completos se conservan localmente en work/ y no se publican: contienen accountIds y metadatos innecesarios para la documentacion del equipo.
+
+## Comprobacion de la publicacion y la prueba
+
+La [PR #2](https://github.com/Gonzo-CR/Proyecto-GPR/pull/2) esta abierta sobre la
+rama de la PR #1 y contiene ocho archivos documentales. El commit `90389e6`
+incluye SCRUM-23, igual que la rama y el titulo. Sus controles de GitHub Actions
+pasaron. No se modifico main ni se fusiono ninguna PR.
+
+La lectura posterior de SCRUM-23 devuelve development=`{}` y cero relaciones
+de repositorio/PR en Teamwork Graph. La sincronizacion no esta confirmada;
+comprobar instalacion, seleccion de repositorio, autorizacion del propietario
+y posible demora antes de repetir. El estado y fecha de actualizacion de la
+actividad permanecen como antes. No se han guardado el goal, la DoD ni enlaces
+manuales en Jira.

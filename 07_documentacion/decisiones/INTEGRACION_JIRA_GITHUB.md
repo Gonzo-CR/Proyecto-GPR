@@ -35,6 +35,25 @@ La documentacion solicitada se prepara en `SCRUM-23-trazabilidad-jira-github`, p
 
 La presencia de la rama/commit/PR en GitHub se verificara tras publicarlos. La visibilidad en Jira debe verificarse aparte; mientras no haya evidencia se considera pendiente, no superada.
 
+### Resultado de la prueba realizada
+
+Se verifico la [PR #2](https://github.com/Gonzo-CR/Proyecto-GPR/pull/2), abierta
+con el titulo `SCRUM-23 Auditoria de Jira y trazabilidad con GitHub`, y el commit
+`90389e6`. Rama, commit y titulo incluyen la clave real y el cambio consta de
+ocho documentos solicitados. No se creo una actividad o commit vacio.
+
+Tras publicar, SCRUM-23 conserva estado En curso y el campo development devuelve
+`{}`. El contexto de Teamwork Graph de SCRUM-23 filtrado a repositorios y pull
+requests devuelve cero relaciones y sin mas paginas. La PR no aparece en las
+lecturas consultadas de Jira. Esto no descarta un retraso de sincronizacion
+ni prueba por si solo que la app este ausente.
+
+Revisar en Apps > Manage apps si la app oficial esta instalada, comprobar el
+repositorio autorizado y pedir a Gonzalo la aprobacion si falta. Despues repetir
+la lectura del panel Desarrollo. No agregar otro conector hasta revisar el
+existente. Las pruebas de la PR publicadas en GitHub Actions fueron correctas;
+la prueba de sincronizacion Jira-GitHub sigue pendiente.
+
 ## Convencion
 
 - Rama: `SCRUM-13-auditoria-datasets`.
