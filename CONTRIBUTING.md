@@ -2,7 +2,11 @@
 
 ## Preparar una tarea
 
-Actualizar la copia limpia de `main` antes de crear una rama:
+Usar `GPR/Proyecto-GPR` como copia principal. `GPR/Trabajo GPR` conserva los
+originales, no una segunda versión sincronizada. Revisar primero estado y base.
+Mientras PR #1 y #2 sigan abiertas, `main` aún no contiene sus archivos:
+para continuar ese trabajo, usar su rama existente o una base que los incluya.
+Los siguientes comandos son para cuando `main` contenga la base necesaria:
 
 ```powershell
 git switch main
@@ -15,6 +19,10 @@ Si `pull --ff-only` falla, revisar la divergencia con el equipo y resolverla
 en una rama. Conservar siempre los cambios propios y de los companieros.
 
 ## Publicar y revisar
+
+PL4 planifica objetivo, selección y subtareas. No se exigen Story Points para
+el primer Sprint; la estimación formal se introduce en PL7. No se reasignan
+personas, cierran Sprints ni fusionan PR sin las autorizaciones acordadas.
 
 Elegir primero una actividad real del Sprint en Jira y leer su descripcion.
 Acordar sus criterios de aceptacion antes de implementar. Consultar
@@ -29,6 +37,7 @@ en el commit y en la pull request cuando corresponda.
 git status --short
 git diff
 python 04_codigo/auditoria/audit_datasets.py
+python 04_codigo/pruebas/test_audit_periods.py
 python 04_codigo/limpieza/prepare_energy_monthly_upv.py
 python 04_codigo/pruebas/validate_repository.py
 git add ruta/del/archivo

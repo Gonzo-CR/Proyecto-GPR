@@ -10,6 +10,12 @@ un dashboard interactivo desarrollado con Python y Streamlit.
 
 ## Estado del proyecto
 
+Revisión docente del 18/10/2026: empezar por [EMPEZAR_AQUI_GPR.md](EMPEZAR_AQUI_GPR.md)
+y la [guía completa](GUIA_COMPLETA_PROYECTO_GPR.md). Lessons_PL organiza diez
+prácticas y dos Sprints. PL4 no exige Story Points; se introducen en PL7.
+Los documentos nuevos son borradores para revisión y no acreditan tareas cerradas.
+La copia principal es `GPR/Proyecto-GPR`; `GPR/Trabajo GPR` conserva originales.
+
 Sprint 1: propuesta, fuentes, inventarios y auditoria inicial disponibles.
 Hay 112 CSV originales de 11 familias de datos. Energia cubre principalmente
 2015-2025; alumnado utiliza cursos 2015/2016-2024/2025. Las coberturas de otros
@@ -40,6 +46,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python 04_codigo/descargas/download_upv_open_data.py
 python 04_codigo/auditoria/audit_datasets.py
+python 04_codigo/pruebas/test_audit_periods.py
 python 04_codigo/limpieza/prepare_energy_monthly_upv.py
 python 04_codigo/pruebas/validate_repository.py
 ```
@@ -75,11 +82,14 @@ metodologica sigue siendo necesaria.
 ## Coordinacion Jira-GitHub
 
 Proyecto Jira: [Team GPR](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-12).
-La auditoria del 2026-10-14 consulta 106 actividades reales y detecta que
+La revisión del 2026-10-18 consulta 106 actividades reales y confirma que
 Sprint 1 incluye seis Features y 18 subtareas, con definicion, adquisicion,
 calidad y limpieza de datos. El objetivo del Sprint y la DoD requieren acuerdo.
 
 - [Estado del Sprint 1](SPRINT_1_ESTADO.md).
+- [Requisitos PL1-PL4 verificados](07_documentacion/practicas/REVISION_PL1_PL4.md).
+- [Preguntas y PMV propuestos](07_documentacion/practicas/PREGUNTAS_Y_PMV.md).
+- [Matriz PoliformaT-Jira-GitHub](07_documentacion/trazabilidad/MATRIZ_POLIFORMAT_JIRA_GITHUB.xlsx).
 - [Mapa de trazabilidad](TRAZABILIDAD_JIRA_GITHUB.md).
 - [Definition of Done propuesta](DEFINITION_OF_DONE.md).
 - [Informe de auditoria](07_documentacion/decisiones/INFORME_AUDITORIA_JIRA_GITHUB.md).

@@ -4,6 +4,11 @@ Fecha de auditoria: 2026-10-14. Lectura real mediante Atlassian Rovo MCP del sit
 
 ## Estado comprobado
 
+Recomprobación 18/10/2026: privacidad y permisos GitHub sin cambios. SCRUM-23
+sigue devolviendo development vacío y sin relaciones a PR/repositorio en el
+grafo. No confirma integración automática ni demuestra que la app esté ausente.
+Los enlaces manuales añadidos a descripciones no se usan como prueba de sincronización.
+
 - Codex puede leer Team GPR mediante el servidor oficial `https://mcp.atlassian.com/v2/mcp`, autenticado como Jorge Muedra Vela.
 - GitHub CLI esta autenticado como `jmuevel-netizen`, con pull/push pero sin admin/maintain del repositorio.
 - `Gonzo-CR` es una cuenta personal (owner.type=User); el repositorio sigue privado.

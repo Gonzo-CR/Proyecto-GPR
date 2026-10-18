@@ -1,103 +1,83 @@
 # Informe de auditoria Jira, GitHub y Codex
 
-Fecha de auditoria: 2026-10-14. Lectura real mediante Atlassian Rovo MCP del sitio https://gestion-de-proyecto-upv.atlassian.net, proyecto Team GPR (SCRUM), tablero 1. Los estados son una instantanea y no se han modificado.
+Revisión integral del 18/10/2026. Fuentes: Jira oficial con paginación, GitHub privado, Lessons_PL completo, Tareas, Anuncios, Recursos, rúbrica y guía docente firmada 2026/27. Documento preparado con ayuda de IA; requiere revisión del equipo. No certifica aceptación académica.
 
-## 1. Conexion con Jira
+## 1. Accesos
 
-Servidor oficial registrado y OAuth completado para el sitio correcto. Cuenta: Jorge Muedra Vela, jmuevel@etsinf.upv.es. Lectura real de 106 actividades con paginacion completa. El perfil pertenece a jira-admins y org-admins; listado de proyecto con action=edit y tablero canEdit=true. No se ha auditado exhaustivamente la matriz de permisos de todos los miembros ni se han cambiado permisos. La primera autorizacion apuntaba a otro sitio y se sustituyo por la correcta.
+PoliformaT disponible después de que el usuario iniciara sesión personalmente. Jira MCP oficial autorizado como Jorge; GitHub CLI como jmuevel-netizen. Repositorio privado con permisos pull/push/triage, sin admin/maintain. Roles completos del proyecto y viewer docente pendientes de verificar. No se almacenan credenciales ni se cambia acceso.
 
-## 2. Auditoria de Jira
+## 2. Requisitos docentes
 
-7 Epics, 24 Features y 75 Subtasks; 106 actividades. De ellas, 23 Features pertenecen a las siete epicas del proyecto y 74 subtareas a su jerarquia. SCRUM-3 y SCRUM-4 son actividades antiguas sin descripcion ni padre asociado: confirmar su finalidad. No se han borrado.
+PL1: equipo hasta cuatro y fundamentos ágiles. PL2: proyecto con datos UPV, Jira team-managed/Scrum, backlog y viewer docente. PL3: proyecto definido, PMV, Epics y prioridad. PL4: objetivo, selección/refinamiento y subtareas; tres sesiones incluyendo PL4. Story Points se introducen en PL7, no se exigen en Sprint 1. [Revisión detallada](../practicas/REVISION_PL1_PL4.md).
 
-| Epica | Titulo | Features | Subtareas | Actividades principales |
-| --- | --- | --- | --- | --- |
-| [SCRUM-5](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-5) | EPIC1 - Definición y gestión del proyecto | 3 | 9 | [SCRUM-12](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-12), [SCRUM-16](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-16), [SCRUM-20](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-20) |
-| [SCRUM-6](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-6) | EPIC2 - Adquisición y calidad de datos | 3 | 9 | [SCRUM-24](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-24), [SCRUM-25](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-25), [SCRUM-26](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-26) |
-| [SCRUM-7](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-7) | EPIC3 - Integración de datos | 3 | 8 | [SCRUM-36](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-36), [SCRUM-37](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-37), [SCRUM-38](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-38) |
-| [SCRUM-8](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-8) | EPIC4 - Indicadores y análisis exploratorio | 4 | 14 | [SCRUM-47](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-47), [SCRUM-48](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-48), [SCRUM-49](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-49), [SCRUM-50](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-50) |
-| [SCRUM-9](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-9) | EPIC5 - Análisis estadístico | 3 | 10 | [SCRUM-65](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-65), [SCRUM-70](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-70), [SCRUM-74](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-74) |
-| [SCRUM-10](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-10) | EPIC6 - Dashboard Streamlit | 4 | 13 | [SCRUM-78](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-78), [SCRUM-79](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-79), [SCRUM-80](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-80), [SCRUM-81](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-81) |
-| [SCRUM-11](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-11) | EPIC7 - Pruebas, documentación y entrega | 3 | 11 | [SCRUM-95](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-95), [SCRUM-97](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-97), [SCRUM-98](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-98) |
+La guía asigna el papel de Product Owner al profesorado y el proyecto tiene peso del 40%, con condición de asistencia. Se han consultado estas condiciones, sin prometer nota ni interpretar este informe como dictamen normativo. La presentación metodológica y demo forman parte de la evidencia esperada.
 
-Aspectos correctos: siete fases coherentes, jerarquia del trabajo del proyecto, tres responsables del Sprint 1 y MoSCoW en las Features. Se distinguen fuentes, limpieza, integracion, analisis, dashboard y validacion.
+## 3. Estado inicial
 
-MoSCoW de las 23 Features: {'Must Have': 20, 'Should Have': 2, 'Could Have': 1}. No se detectan titulos duplicados exactos al normalizar espacios y mayusculas. SCRUM-13 y SCRUM-25 presentan solapamiento conceptual: reservar la primera para disponibilidad/viabilidad y la segunda para calidad detallada de datos.
+106 actividades: siete Epics, 24 Features y 75 subtareas. 23 Features son del proyecto; SCRUM-3 y SCRUM-4 son artefactos de prueba. Sprint 1 activo con seis Features y dieciocho subtareas, objetivo inicialmente vacío. Solo los seis padres tienen responsable. Sprint 0 también activo, con fin pasado.
 
-Problemas comprobados: Sprint 0 sigue activo con fin pasado; Sprint 1 sin goal; Tareas por hacer mapea a categoria indeterminate/En curso; 100 actividades sin asignar, incluidas las 18 subtareas del Sprint 1; cuatro actividades sin descripcion (SCRUM-3, 4, 95 y 99); falta DoD verificable en SCRUM-23 y repositorio.
+GitHub: PR #1 a main y PR #2 sobre la rama de PR #1, ambas abiertas. Copia local limpia antes del trabajo y referencias remotas actualizadas. Main no contiene la importación pendiente.
 
-La comprobacion explicita de issuelinks y customfield_10016 cubre 106 actividades. Dependencias formales encontradas: 0. Registros con valor de estimacion devuelto: 0. El campo Story point estimate esta configurado en el tablero, pero no poblado en la consulta. No es posible valorar capacidad ni sobredimensionamiento sin estimar.
+## 4. Problemas detectados
 
-Las descripciones de subtareas suelen enunciar una accion, sin checklist de aceptacion medible. La consulta de SCRUM-22/23 no devuelve comentarios, adjuntos ni una DoD definida. Pueden existir materiales docentes o documentos fuera del repositorio no aportados; no se asume su contenido.
+Desajuste entre la selección indicada de tres Features y las seis reales; capacidad no confirmada; objetivo vacío; dieciocho subtareas sin asignar; criterios de aceptación insuficientes. DoD y alcance no aceptados. Tareas por hacer pertenece internamente a categoría En curso, lo que distorsiona contadores.
 
-Tres estudiantes confirmados entre los siete usuarios asignables; tambien figuran JUAN CARLOS MURIA y tres agentes Jira. Ser asignable no demuestra un rol administrativo. Gonzalo es lider del proyecto y administrador del tablero; no se han determinado todos los permisos de Hemma ni del resto.
+Correcciones al informe anterior: sí existe un enlace formal Blocks de SCRUM-5 a SCRUM-6; son dos extremos del mismo enlace, no dos dependencias. La ausencia de Story Points no incumple PL4. El plan inicial de siete sesiones no son siete Sprints.
 
-## 3. Sprint 1
+La auditoría buscaba años en todo el CSV y confundía códigos RUCT con periodos. Renovables tiene cobertura irregular de campus aunque no existan nulos; cero nulos no equivale a datos completos.
 
-Nombre SCRUM Sprint 1, ID 1, activo. Fechas Madrid: 2026-10-13T11:56:04+02:00 a 2026-11-03T10:56:14+01:00. El endpoint de Sprint devuelve seis Features (12,16,20,24,25,26); sus campos Sprint identifican 18 subtareas asociadas: SCRUM-12 a SCRUM-35, 24 actividades en total. Ninguna finalizada. SCRUM-13 En revision; SCRUM-22/23 En curso; restantes Tareas por hacer. Jorge: 12/24, Gonzalo: 16/26, Hemma: 20/25. Las 18 subtareas no estan asignadas.
+## 5. Acciones realizadas
 
-El objetivo y las propuestas de aceptacion se incluyen en SPRINT_1_ESTADO.md. El alcance incluye adquisicion, auditoria y limpieza, mas que las capturas originales. Falta aprobar el objetivo ajustado, validar unidades, estimar capacidad y revisar/fusionar las evidencias.
+Lectura docente completa; guía de catorce capítulos y resumen práctico; revisión PL1-PL4; borradores de preguntas, PMV, variables, fórmulas y vistas; actualización del plan y hoja de ruta docente; matriz de 120 filas y 16 columnas en Excel/CSV/Markdown.
 
-## 4. Repositorio GitHub
+Corrección de extracción de PERIODO/CURSO y cuatro pruebas de regresión. Repetida auditoría: 112 CSV legibles; hashes de 112 originales intactos y preparación mensual de 132 filas reproducida. No se realiza limpieza integral ni desarrollo de prácticas futuras.
 
-Repositorio privado existente, cuenta autenticada jmuevel-netizen. Permisos pull/push, sin admin. main conserva el estado anterior vacio; la estructura y 112 CSV oficiales estan en el commit 2f250cb y la [PR #1](https://github.com/Gonzo-CR/Proyecto-GPR/pull/1), aun abierta. Sus validaciones de GitHub Actions fueron correctas. README, CONTRIBUTING, .gitignore, requirements, metadatos, inventarios, scripts y hashes facilitan la reproduccion.
+Objetivo del Sprint guardado y releído, sin cambiar nombre, estado, fechas ni selección. Criterios y enlaces preparados para enriquecer descripciones de las dieciocho subtareas, conservando texto existente. La confirmación de esa publicación se registra al finalizar.
 
-Las carpetas de integracion y dashboard contienen ubicaciones previstas, sin implementacion funcional. requirements.txt incluye pandas/openpyxl; Streamlit se incorporara cuando exista la app. No hay dataset maestro ni KPIs procesados. La limpieza disponible cubre energia mensual UPV, no todas las familias.
+## 6. Bloqueos y límites
 
-## 5. Integracion Jira-GitHub
+Sin permisos GitHub admin ni consentimiento del propietario para conceder acceso a la app. La instalación/configuración Jira-GitHub no está confirmada. No se cambia la privacidad ni se instala una segunda integración.
 
-No verificada. No se instalan apps duplicadas ni se conceden permisos. La comprobacion de webhooks falla por permisos/scope y la interfaz de apps requiere login. La guia oficial describe organizaciones, pero Gonzo-CR es User: confirmar compatibilidad de cuenta personal con el propietario. Los pasos concretos y el acceso minimo estan en INTEGRACION_JIRA_GITHUB.md.
+Faltan decisiones del equipo sobre colaboración, DoD, PMV, disponibilidad y temporalidad del alumnado; falta validación docente del alcance y comprobación de viewer. No se ha verificado una fecha oficial de entrega del proyecto. Ninguna contraseña, código o token se solicita en el chat.
 
-## 6. Mapa de trazabilidad
+## 7. Estado final de Jira
 
-TRAZABILIDAD_JIRA_GITHUB.md contiene las 106 actividades y una tabla especifica de las 24 actividades del Sprint. Usa enlaces reales al commit publicado, distingue entregables completos/borradores/pendientes y no atribuye finalizacion por mera presencia de archivos. No se han anadido enlaces en Jira.
+Sprint 1 continúa activo: SCRUM-12/16/20/24/25/26 y dieciocho subtareas. Objetivo ya configurado. Ninguna tarea marcada automáticamente como finalizada, sin reasignaciones, prioridades cambiadas ni Sprints cerrados. [Estado y aceptación](../../SPRINT_1_ESTADO.md).
 
-## 7. Documentos preparados
+## 8. Estado final de GitHub
 
-En la raiz: CONTRIBUTING.md y README.md actualizados; TRAZABILIDAD_JIRA_GITHUB.md, SPRINT_1_ESTADO.md y DEFINITION_OF_DONE.md nuevos. En 07_documentacion/sprints/: PROPUESTA_SIGUIENTES_SPRINTS.md. En 07_documentacion/decisiones/: INTEGRACION_JIRA_GITHUB.md e INFORME_AUDITORIA_JIRA_GITHUB.md. Son propuestas en rama independiente, para revision.
+Trabajo en la rama existente SCRUM-23-trazabilidad-jira-github, PR #2, dependiente de PR #1. No se fusiona ni modifica main. Una única copia de trabajo principal: GPR/Proyecto-GPR. Los originales de GPR/Trabajo GPR se conservan sin mover o borrar.
 
-## 8. Flujo de trabajo
+La comprobación de publicación y CI del último commit se recoge en la verificación de cierre. No usar una ejecución anterior como evidencia del nuevo head.
 
-Elegir una tarea Jira, acordar criterios, crear rama con clave, desarrollar y comprobar, commit con clave, push y PR con clave, revision por otro miembro, fusion tras aprobacion y actualizacion manual de Jira segun evidencia. No hay transiciones automaticas ni pushes forzados. Mientras PR #1 no este fusionada, la propuesta documental se revisa sobre su rama para no duplicar la importacion de datos.
+## 9. Relaciones e integración
 
-## 9. Proximos pasos por persona
+SCRUM-23 devuelve development vacío y el grafo no muestra relaciones a PR/repositorio en la consulta del 18/10. No demuestra ausencia de app, pero no acredita sincronización. [Guía por persona y permisos mínimos](INTEGRACION_JIRA_GITHUB.md). Claves Jira y enlaces manuales permiten continuar; no equivalen a integración automática.
 
-- Jorge: validar unidades y cobertura de SCRUM-13, confirmar criterios temporales con Gonzalo y revisar preguntas/alcance. Confirmar en la interfaz su permiso efectivo de instalar la app Jira.
-- Gonzalo: validar columnas/formulas de SCRUM-17/18, preparar matriz de visualizaciones SCRUM-19, revisar PR #1 y autorizar la app oficial en su propia cuenta si admite la configuracion actual.
-- Hemma: liderar la estimacion y priorizacion, consensuar DoD/goal, confirmar finalidad y cierre del Sprint 0, y proponer asignaciones de subtareas. Ninguna de esas modificaciones se ha ejecutado.
-- Equipo: aportar instrucciones PL4, calendario y capacidad; revisar propuestas antes de aprobarlas. No se crean Sprints siguientes ni fechas ficticias.
+## 10. Secuencia PL1-PL4
 
-## 10. Resumen ejecutivo: cinco decisiones por prioridad
+Formar equipo, elegir proyecto/datos y crear Jira, definir PMV/backlog, planificar el primer incremento. Evidencia localizada hoy no prueba cuándo se realizó cada acción ni asistencia pasada. No se inventan reuniones o decisiones retrospectivas.
 
-1. Resolver la autorizacion de la integracion oficial y la compatibilidad con cuenta personal; push no concede facultad de instalar apps.
-2. Regularizar Sprint 0 activo y categoria To Do para que los indicadores de avance reflejen el estado real.
-3. Acordar Sprint Goal, DoD, responsables de subtareas y Story Points; el Sprint 1 aun no tiene cierres acreditados.
-4. Confirmar unidades y denominadores: energia/superficie oficial en MWh/m2 e indirectas en tCO2e/trabajador. El ejemplo CO2e/estudiante de SCRUM-18 requiere otra base o totales compatibles; no convertir entre denominadores por intuicion.
-5. Revisar y fusionar PR #1, luego aprobar la documentacion y trabajar con claves Jira en actividad nueva.
+## 11. Prioridad inmediata
 
-## Realizado, propuesto y bloqueado
+Revisar objetivo y carga de seis Features; acordar colaboración y DoD; aceptar preguntas, PMV y especificación; verificar unidades/denominadores; revisar PRs y preparar primer resultado demostrable. La configuración de herramientas no debe desplazar el trabajo de datos.
 
-Realizado: configuracion OAuth oficial, lectura real de Jira/GitHub, auditoria, revision de entregables y preparacion documental. Propuesto: goal, DoD, dependencias, asignaciones y siguientes incrementos. Bloqueado: instalar/autorizar GitHub for Atlassian y confirmar su desarrollo sincronizado, hasta comprobar interfaz/compatibilidad y consentimiento del propietario. No se alteraron tareas, estados, prioridades, fechas, responsables ni permisos.
+## 12. Trabajo por integrante
 
-## Fuentes oficiales de configuracion
+Jorge: revisar fuentes y preguntas/PMV de 12/24 y explicar cobertura. Gonzalo: revisar 16/26, conversiones, primer dato preparado y permisos de su repositorio. Hemma: revisar 20/25, prioridad, capacidad, DoD y calidad. Son propuestas de ejecución coherentes con sus Features, no asignaciones nuevas de subtareas. Los tres revisan y validan alcance con docente.
 
-- [Atlassian Rovo MCP](https://developer.atlassian.com/cloud/rovo-mcp/guides/getting-started/).
-- [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
-- [GitHub Cloud a Jira](https://support.atlassian.com/jira-cloud-administration/docs/integrate-with-github/).
-- [GitHub for Atlassian, ficha y modelo gratuito](https://marketplace.atlassian.com/apps/1219592/github-for-atlassian?hosting=cloud&tab=overview).
+## 13. Prácticas futuras
 
-Las fuentes de tareas son las lecturas reales del proyecto, no los ejemplos del prompt. Los snapshots tecnicos completos se conservan localmente en work/ y no se publican: contienen accountIds y metadatos innecesarios para la documentacion del equipo.
+PL5 desarrollo Sprint 1; PL6 review, feedback y backlog revisado; PL7 planificación/estimación Sprint 2; PL8 desarrollo; PL9 retrospectiva de todo el proyecto; PL10 presentación de diez minutos. [Hoja de ruta con Jira, datos, resultados y validación](../sprints/PROPUESTA_SIGUIENTES_SPRINTS.md). No se crean Sprints futuros.
 
-## Comprobacion de la publicacion y la prueba
+## 14. Qué mostrar
 
-La [PR #2](https://github.com/Gonzo-CR/Proyecto-GPR/pull/2) esta abierta sobre la
-rama de la PR #1 y contiene ocho archivos documentales. El commit `90389e6`
-incluye SCRUM-23, igual que la rama y el titulo. Sus controles de GitHub Actions
-pasaron. No se modifico main ni se fusiono ninguna PR.
+Abrir objetivo y selección en Jira; abrir una tarea y su evidencia; demostrar regeneración de datos prioritarios, fuentes y unidades; explicar borrador PMV y limitaciones. Para PL10 añadir producto/demo real, evolución de decisiones, retrospectiva y ventajas/dificultades ágiles con participación equilibrada. No presentar una carpeta o guía como dashboard terminado.
 
-La lectura posterior de SCRUM-23 devuelve development=`{}` y cero relaciones
-de repositorio/PR en Teamwork Graph. La sincronizacion no esta confirmada;
-comprobar instalacion, seleccion de repositorio, autorizacion del propietario
-y posible demora antes de repetir. El estado y fecha de actualizacion de la
-actividad permanecen como antes. No se han guardado el goal, la DoD ni enlaces
-manuales en Jira.
+## 15. Valoración de calidad
+
+La base estructural es reproducible y trazable; el fallo de periodos queda corregido y probado. La aceptación metodológica y un producto de usuario siguen pendientes. Hay suficiente evidencia para revisar PL1-PL4, no para garantizar que todas las prácticas estén aceptadas ni una calificación. La calidad final depende de revisión del equipo, coherencia con docente y un incremento demostrado.
+
+## Verificación de cierre
+
+Publicación del nuevo head, actualización de descripciones y CI: pendientes de registrar tras su comprobación. Las pruebas locales de integridad y periodos ya se han ejecutado con resultado correcto.
