@@ -55,6 +55,11 @@ Jorge lidera 12/24; Gonzalo 16/26; Hemma 20/25 según Jira. Propuesta de colabor
 
 ## Dependencias y revisión
 
+Se han ampliado las descripciones de las dieciocho subtareas con evidencia,
+entregable y criterios/dependencias propuestos. Se conserva el texto original.
+La relectura confirma estados y responsables sin cambios. No representa
+aceptación de los borradores por los integrantes ni asignación de subtareas.
+
 Enlace formal observado: SCRUM-5 bloquea SCRUM-6. Propuestas técnicas, no nuevos enlaces: 13 antes de aceptar 17/18; 14/15/18 antes de aceptar 19; 24/25 antes de aceptar 26 por familia; limpieza y contrato temporal antes de integrar. Diseño y documentación pueden avanzar en paralelo.
 
 La [DoD](DEFINITION_OF_DONE.md) sigue siendo propuesta. Las evidencias están en PR #1 y #2, abiertas y sin fusionar. Los borradores nuevos requieren revisión humana. Que la auditoría pase no acepta automáticamente unidades, fórmulas o alcance.

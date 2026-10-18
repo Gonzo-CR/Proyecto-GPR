@@ -32,7 +32,7 @@ Lectura docente completa; guía de catorce capítulos y resumen práctico; revis
 
 Corrección de extracción de PERIODO/CURSO y cuatro pruebas de regresión. Repetida auditoría: 112 CSV legibles; hashes de 112 originales intactos y preparación mensual de 132 filas reproducida. No se realiza limpieza integral ni desarrollo de prácticas futuras.
 
-Objetivo del Sprint guardado y releído, sin cambiar nombre, estado, fechas ni selección. Criterios y enlaces preparados para enriquecer descripciones de las dieciocho subtareas, conservando texto existente. La confirmación de esa publicación se registra al finalizar.
+Objetivo del Sprint guardado y releído, sin cambiar nombre, estado, fechas ni selección. Descripciones de las dieciocho subtareas ampliadas con entregable, enlace a evidencia/PR y criterios/dependencias propuestos, conservando el texto original. Relectura completa posterior: 24 actividades, mismos estados y responsables. Las dieciocho subtareas siguen sin asignar.
 
 ## 6. Bloqueos y límites
 
@@ -80,4 +80,8 @@ La base estructural es reproducible y trazable; el fallo de periodos queda corre
 
 ## Verificación de cierre
 
-Publicación del nuevo head, actualización de descripciones y CI: pendientes de registrar tras su comprobación. Las pruebas locales de integridad y periodos ya se han ejecutado con resultado correcto.
+Commit técnico publicado: 594061c92e1f7316e4e3a55754c20525b3e9f5e1, en [PR #2](https://github.com/Gonzo-CR/Proyecto-GPR/pull/2). [CI del commit técnico](https://github.com/Gonzo-CR/Proyecto-GPR/actions/runs/39125438067): SUCCESS. Se debe comprobar también el head más reciente cuando cambie documentación.
+
+Dieciocho descripciones actualizadas y releídas; objetivo guardado; 24 actividades del Sprint conservadas, 21 en Tareas por hacer, dos En curso y una En revisión. Ninguna reasignación, prioridad alterada, cierre ni cambio automático de estado. La búsqueda sprint=1 devuelve solo seis padres; para verificar subtareas se consultaron sus claves y el campo Sprint completo.
+
+Comprobaciones locales: cuatro pruebas de periodos; 112 originales intactos, 112 auditorías y 132 filas mensuales; todos los enlaces Markdown locales resuelven; matriz de 120 filas/16 columnas y 106 claves Jira; guía de catorce capítulos e informe de quince apartados; Excel exportado y revisado visualmente, con tabla/filtro y paneles congelados, sin celdas de error. La matriz es una instantánea de consulta, no sincronización en vivo.
