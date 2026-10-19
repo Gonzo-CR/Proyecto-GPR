@@ -1,0 +1,90 @@
+Descripción de los datos 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ Descripción de los datos de Consumo total de energía (energía eléctrica convencional y alternativa, y de combustibles) por superficie construida 
+ 
+ 
+ 
+ 
+ 
+
+
+Consumo total de energía por superficie construida
+
+
+ 
+ 
+Consumo anual Mw-h de energía total (energía eléctrica convencional y alternativa, y de combustibles) / superficie construida
+
+
+ 
+ Atributos 
+
+
+ 
+ 
+Campus
+
+ 
+ 
+Campus UPV
+
+
+ 
+ 
+Periodo
+
+ 
+ 
+Año al que corresponden las mediciones
+
+
+ 
+ 
+ Indicadores / Métricas 
+
+
+ 
+ 
+MW-h de energía total consumida 
+
+ 
+ 
+MWh de energía total consumida por metros cuadrados totales construidos

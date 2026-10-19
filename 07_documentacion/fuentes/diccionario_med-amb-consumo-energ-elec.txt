@@ -1,0 +1,90 @@
+Descripción de los datos 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ Descripción de los datos de Consumo anual de energía procedente de la red eléctrica por unidad de superficie construida 
+ 
+ 
+ 
+ 
+ 
+
+
+Consumo anual de energía procedente de la red eléctrica por unidad de superficie construida
+
+
+ 
+ 
+kWh de energía convencional consumidos por metros cuadrados totales construidos en los tres campus UPV
+
+
+ 
+ Atributos 
+
+
+ 
+ 
+Campus
+
+ 
+ 
+Campus UPV
+
+
+ 
+ 
+Periodo
+
+ 
+ 
+Año al que corresponden las mediciones
+
+
+ 
+ 
+ Indicadores / Métricas 
+
+
+ 
+ 
+kWh de energía convencional consumidos 
+
+ 
+ 
+kWh de energía convencional consumidos por metros cuadrados totales construidos

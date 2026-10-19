@@ -1,0 +1,73 @@
+# UPV Green Campus Analytics
+
+Proyecto de Gestion de Proyectos del Grado en Ciencia de Datos de la
+Universitat Politecnica de Valencia. Equipo: Jorge, Gonzalo y Hemma.
+Organizacion mediante Scrum y Jira.
+
+Analizamos la evolucion del consumo energetico, las emisiones y el tamano de
+la universidad a partir de fuentes oficiales. La entrega final prevista es
+un dashboard interactivo desarrollado con Python y Streamlit.
+
+## Estado del proyecto
+
+Sprint 1: propuesta, fuentes, inventarios y auditoria inicial disponibles.
+Hay 112 CSV originales de 11 familias de datos. Energia cubre principalmente
+2015-2025; alumnado utiliza cursos 2015/2016-2024/2025. Las coberturas de otros
+indicadores son parciales y constan en el inventario.
+
+Quedan pendientes la validacion sustantiva de unidades y cambios metodologicos,
+el criterio de correspondencia entre anios naturales y cursos academicos,
+la integracion de indicadores y la implementacion del dashboard.
+
+## Estructura
+- `00_instrucciones/`: propuesta, practicas y referencias.
+- `01_datos_originales/`: datos oficiales o locales conservados sin transformaciones analiticas.
+- `02_datos_intermedios/`: conversiones, limpieza y comprobaciones.
+- `03_datos_procesados/`: tablas listas para integracion e indicadores.
+- `04_codigo/`: scripts de descarga, auditoria, limpieza, integracion, indicadores y pruebas.
+- `05_resultados/`: informes, tablas, graficos y analisis.
+- `06_dashboard/`: futura app Streamlit.
+- `07_documentacion/`: inventarios, fuentes, diccionarios, metodologia, decisiones y sprints.
+- `08_entregas/`: evidencias por sprint.
+
+## Reproduccion
+
+Requiere Python 3.11 o posterior. Desde la raiz del repositorio:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python 04_codigo/descargas/download_upv_open_data.py
+python 04_codigo/auditoria/audit_datasets.py
+python 04_codigo/limpieza/prepare_energy_monthly_upv.py
+python 04_codigo/pruebas/validate_repository.py
+```
+
+La descarga omite los periodos existentes. La auditoria escribe un informe
+CSV y la limpieza genera un CSV intermedio que Git ignora. No modificar
+archivos de `01_datos_originales/`; las transformaciones van en
+`02_datos_intermedios/` o `03_datos_procesados/`.
+
+## Fuentes y trazabilidad
+
+Los datos originales proceden de UPVTransparent y sus metadatos declaran
+Open Data Commons Attribution License. Vease
+[atribucion de datos](01_datos_originales/README.md),
+[catalogo oficial](07_documentacion/fuentes/catalogo_fuentes.md) e
+[inventario de datasets](07_documentacion/inventario_datasets/inventario_datasets.csv).
+
+El [inventario de importacion](07_documentacion/inventario_datasets/inventario_importacion_github.csv)
+registra tamanios, hashes y destinos iniciales. El
+[registro de exclusiones](07_documentacion/inventario_datasets/archivos_no_incluidos_github.csv)
+explica los duplicados y archivos que permanecen en la carpeta original.
+Las rutas de los inventarios historicos se han convertido a relativas;
+las referencias a copias manuales identifican el archivo local original.
+
+## Trabajo en equipo
+
+`main` es la rama principal. Preparar cada tarea en una rama y abrir una pull
+request vinculada a Jira. Consultar [CONTRIBUTING.md](CONTRIBUTING.md) para el
+flujo de trabajo y los controles de datos. Las comprobaciones automaticas
+validan la lectura, los hashes originales y la salida mensual; la revision
+metodologica sigue siendo necesaria.

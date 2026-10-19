@@ -1,0 +1,99 @@
+Descripción de los datos 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ Descripción de los datos de Consumo mensual de energía en los campus 
+ 
+ 
+ 
+ 
+ 
+
+
+Consumo mensual de energía en los campus
+
+
+ 
+ 
+Consumo mensual de energía en los campus en kWh
+
+
+ 
+ Atributos 
+
+
+ 
+ 
+Campus
+
+ 
+ 
+Campus UPV
+
+
+ 
+ 
+Mes
+
+ 
+ 
+Mes del año
+
+
+ 
+ 
+Periodo
+
+ 
+ 
+Año al que corresponden las mediciones
+
+
+ 
+ 
+ Indicadores / Métricas 
+
+
+ 
+ 
+kWh de energía mensuales consumidos 
+
+ 
+ 
+kWh de energía mensuales totales consumidos

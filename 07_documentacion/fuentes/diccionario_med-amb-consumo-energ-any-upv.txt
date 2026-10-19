@@ -1,0 +1,90 @@
+Descripción de los datos 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ Descripción de los datos de Consumo anual de energía UPV 
+ 
+ 
+ 
+ 
+ 
+
+
+Consumo anual de energía UPV
+
+
+ 
+ 
+Consumo anual de energía UPV en kWh
+
+
+ 
+ Atributos 
+
+
+ 
+ 
+Mes
+
+ 
+ 
+Mes del año
+
+
+ 
+ 
+Periodo
+
+ 
+ 
+Año al que corresponden las mediciones
+
+
+ 
+ 
+ Indicadores / Métricas 
+
+
+ 
+ 
+kWh de energía mensuales consumidos 
+
+ 
+ 
+kWh de energía mensuales totales consumidos

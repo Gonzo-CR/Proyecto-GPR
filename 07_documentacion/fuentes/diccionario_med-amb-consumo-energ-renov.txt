@@ -1,0 +1,90 @@
+Descripción de los datos 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ Descripción de los datos de Energía renovable generada por trabajador y año 
+ 
+ 
+ 
+ 
+ 
+
+
+Energía renovable generada por trabajador y año
+
+
+ 
+ 
+kWh de energía renovables (eléctrica/térmica ) producida por trabajador
+
+
+ 
+ Atributos 
+
+
+ 
+ 
+Campus
+
+ 
+ 
+Campus UPV
+
+
+ 
+ 
+Periodo
+
+ 
+ 
+Año al que corresponden las mediciones
+
+
+ 
+ 
+ Indicadores / Métricas 
+
+
+ 
+ 
+kWh de energía renovable (eléctrica/térmica ) producida por trabajador 
+
+ 
+ 
+kWh de energía renovable (eléctrica/térmica ) producida por trabajador y año
