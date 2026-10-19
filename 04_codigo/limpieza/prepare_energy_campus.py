@@ -146,7 +146,7 @@ def prepare():
               ("anio", "mes", "campus", "energia_kwh",
                "campus_original", "archivo_origen", "fila_origen"))
     # Annual aggregation is only safe if no input row or key was ambiguous.
-    annual_ready = not (issues or duplicates or ref_issues)
+    annual_ready = not (issues or duplicates or ref_issues or findings)
     if annual_ready:
         write_csv(OUTPUT / "energia_anual_campus_desde_meses.csv", annual,
                   ("anio", "campus", "energia_kwh"))
