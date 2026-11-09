@@ -43,7 +43,7 @@ Los archivos de ejecución están en [datos preparados](../03_datos_procesados/i
 - `data.py`: lectura, validación de claves, filtros y eje mensual.
 - `componentes/`: gráficos Plotly, leyendas, explicaciones y tablas.
 - `paginas/`: vistas exploratorias y contexto.
-- `recursos/`: estilos e imagen ilustrativa generada para este proyecto, no fotografía ni marca oficial.
+- `recursos/` contiene los estilos y la fotografía del campus de Vera con licencia CC BY 3.0. Consulta la [auditoría de imágenes](AUDITORIA_IMAGENES.md).
 
 ```powershell
 .\.venv\Scripts\python.exe 04_codigo/pruebas/test_streamlit_mvp.py
@@ -60,5 +60,6 @@ Para comprobar también los clics y el historial, arranca la app en el puerto 85
 ```
 
 Consulta la [auditoría técnica](AUDITORIA_WEB_SPRINT_1.md) y el [resumen de mejoras](MEJORAS_WEB_SPRINT_1.md).
+La [revisión editorial](REVISION_EDITORIAL_WEB.md), las [comparativas del diseño](REVISION_DISENO_WEB.md) y el [guion de cinco minutos](GUIA_PRESENTACION_WEB.md) documentan esta versión.
 
 **Trazabilidad:** [SCRUM-78](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-78) es la actividad de estructura, navegación y filtros. [SCRUM-80](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-80), [SCRUM-81](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-81) y [SCRUM-95](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-95) son referencias para visualizaciones, fuentes y revisión. La aplicación no mueve estas tareas ni acredita que el Sprint esté cerrado.

@@ -7,28 +7,28 @@ from data import ANNUAL_FILE, CAMPUS_FILE, CAMPUSES, CAMPUS_LABEL, MASTER_FILE, 
 INDICATORS = {
     "energia_total_kwh_m2": (
         "Consumo energético total por superficie construida", "kWh/m²", RESOURCE_URL,
-        "La serie contextualiza el consumo total respecto a la superficie construida.",
-        "El valor en kWh/m² ya está preparado en el CSV; la cobertura comienza en 2019."),
+        "Compara el consumo total por metro cuadrado entre campus. Hay registros desde 2019.",
+        "El archivo ya contiene el valor en kWh/m²."),
     "energia_red_kwh_m2": (
         "Consumo de electricidad de la red por superficie construida", "kWh/m²", RESOURCE_URL,
-        "La serie relaciona el consumo de electricidad de la red con la superficie construida.",
-        "El indicador se limita a la electricidad procedente de la red."),
+        "Consulta cuánta electricidad de la red se consumió por metro cuadrado de superficie construida.",
+        "La serie cubre solo la electricidad procedente de la red. El consumo total tiene su propia gráfica."),
     "renovable_kwh_trabajador": (
         "Energía renovable generada por trabajador", "kWh/trabajador", RESOURCE_URL,
-        "La serie muestra la generación renovable registrada por trabajador de cada campus.",
-        "No es generación total ni un porcentaje renovable; la cobertura depende del campus."),
+        "Selecciona un campus para seguir los kWh de energía renovable generados por trabajador.",
+        "El indicador mide energía por trabajador. Los años disponibles varían por campus."),
     "emisiones_indirectas_tco2e_trabajador": (
         "Emisiones indirectas de gases de efecto invernadero por trabajador", "t CO₂e/trabajador", EMISSIONS_URL,
-        "La serie presenta emisiones indirectas asociadas a electricidad por trabajador.",
-        "Hay datos desde 2018. No son emisiones totales ni emisiones por estudiante."),
+        "Desde 2018 se pueden consultar las emisiones asociadas al consumo eléctrico, en toneladas de CO₂ equivalente por trabajador.",
+        "Las cifras ya están expresadas por trabajador en el archivo."),
     "emisiones_directas_tco2e_trabajador": (
         "Emisiones directas de gases de efecto invernadero por trabajador", "t CO₂e/trabajador", EMISSIONS_URL,
-        "La serie muestra las emisiones directas derivadas de combustibles por trabajador.",
-        "No se combina con las emisiones indirectas ni se estima un total."),
+        "Compara las emisiones que proceden del consumo de combustibles. La unidad es toneladas de CO₂ equivalente por trabajador.",
+        "Las emisiones indirectas asociadas a la electricidad se consultan en su propia gráfica."),
     "superficie_m2_trabajador": (
         "Superficie construida por trabajador", "m²/trabajador", RESOURCE_URL,
-        "La serie da contexto sobre superficie construida en relación con el personal.",
-        "El año 2020 no está disponible; se conserva el hueco."),
+        "Consulta los metros cuadrados construidos por trabajador. El hueco de 2020 se ve en los tres campus.",
+        "El archivo carece de valores para 2020."),
 }
 
 
@@ -45,56 +45,52 @@ def campus_selector(key):
 
 
 def energy(upv):
-    heading("01 / ENERGÍA", "Consumo energético de la UPV",
-            "Serie mensual del conjunto de la universidad.")
-    chart("upv-history", "Evolución del consumo mensual de energía de la UPV (2015–2025)",
+    heading("Consumo energético de la UPV",
+            "Consulta la serie de toda la universidad y elige un año para ver sus doce meses.")
+    chart("upv-history", "Consumo mensual entre 2015 y 2025",
           upv, "energia_kwh", "kWh", UPV_FILE, x="fecha",
-          reading="Cada punto es un mes natural en el eje horizontal y su consumo en kWh en el vertical. "
-                  "La secuencia permite observar cambios en el tiempo.",
-          limitation="No se suman campus ni se calculan tendencias o causas.")
+          reading="Cada punto recoge el consumo de un mes en kWh. Acerca la gráfica para comparar periodos concretos.",
+          limitation="La serie procede del archivo del conjunto de la universidad.")
     st.divider()
     year = st.selectbox("Año", YEARS, index=len(YEARS) - 1, key="upv-year", width=200)
-    chart("upv-year-detail", "Consumo mensual de energía en el año seleccionado",
+    chart("upv-year-detail", f"Los doce meses de {year}",
           select(upv, year=year), "energia_kwh", "kWh", UPV_FILE, x="mes", bars=True,
-          reading="Cada barra corresponde al consumo de un mes del año seleccionado. "
-                  "Los meses están en orden natural y las barras parten de cero.",
-          limitation="Son doce valores mensuales del archivo, no un total anual calculado.")
+          reading="Cambia el año para comparar sus meses. Cada barra parte de cero y muestra el consumo en kWh.",
+          limitation="Las barras muestran los doce registros mensuales del archivo.")
 
 
 def campuses(monthly, annual):
-    heading("02 / TERRITORIO", "Consumo por campus",
-            "Vera, Gandia y Alcoi, con los valores de cada serie conservados.")
+    heading("Consumo por campus",
+            "Compara Vera, Gandia y Alcoi en la misma escala o consulta el detalle de cada campus.")
     left, right = st.columns([1, 3])
     with left:
         year = st.selectbox("Año de la serie mensual", YEARS, index=len(YEARS) - 1, key="campus-year")
     with right:
         chosen = campus_selector("campus-choice")
-    chart("campus-monthly", "Evolución mensual del consumo energético por campus",
+    chart("campus-monthly", f"Consumo mensual en {year}",
           select(monthly, year=year, campuses=chosen), "energia_kwh", "kWh", CAMPUS_FILE, x="mes",
-          reading="Los meses están en el eje horizontal. Las líneas comparan el consumo registrado "
-                  "en kWh para los campus seleccionados en una escala común.",
-          limitation="El tamaño de los campus no se normaliza ni se usa para explicar diferencias.")
+          reading="Elige uno o varios campus. Las líneas comparten escala y muestran el consumo de cada mes en kWh.",
+          limitation="La comparación usa el consumo registrado de cada campus, sin ajustar por su superficie.")
     st.divider()
-    chart("campus-annual", "Consumo energético anual por campus",
+    chart("campus-annual", "Consumo anual entre 2015 y 2025",
           select(annual, campuses=chosen), "energia_anual_kwh", "kWh", ANNUAL_FILE,
-          reading="Cada punto corresponde a un año natural y al consumo anual ya registrado para un campus.",
-          limitation="El selector de año solo afecta a las vistas mensuales. No se suman meses en esta vista.")
+          reading="Cada punto es el consumo anual en kWh de un campus. El selector de campus también se aplica aquí.",
+          limitation="Se usa el consumo anual ya registrado. El selector de año solo cambia las series mensuales.")
     st.divider()
-    st.subheader("Explora cada campus por separado")
-    st.caption(f"{year} · Escalas verticales independientes: no compares alturas entre paneles.")
+    st.subheader(f"Detalle mensual por campus en {year}")
+    st.caption("Cada panel tiene su propia escala. Para comparar consumos entre campus, usa la gráfica mensual común.")
     for column, campus in zip(st.columns(3), CAMPUSES):
         with column:
             chart(f"small-{campus}", CAMPUS_LABEL[campus],
                   select(monthly, year=year, campuses=[campus]), "energia_kwh", "kWh",
                   CAMPUS_FILE, x="mes", height=246,
-                  reading=f"Consumo en kWh de {CAMPUS_LABEL[campus]} por mes del año {year}. "
-                          "La escala propia hace visibles las oscilaciones dentro del campus.",
-                  limitation="El filtro de campus se aplica a las dos gráficas comparativas.")
+                  reading=f"Doce registros mensuales de {year}, en kWh.",
+                  limitation="Este panel depende del año elegido y siempre muestra su campus.")
 
 
 def environment(annual):
-    heading("03 / MEDIO AMBIENTE", "Indicadores ambientales",
-            "Consulta un indicador y su unidad para los campus seleccionados.")
+    heading("Indicadores ambientales",
+            "Elige un indicador y los campus que quieras comparar. La cobertura cambia según la serie.")
     left, right = st.columns(2)
     with left:
         field = st.selectbox("Indicador", tuple(INDICATORS),
@@ -103,20 +99,19 @@ def environment(annual):
         chosen = campus_selector("environment-campus")
     title, unit, source, reading, limitation = INDICATORS[field]
     chart(f"env-{field}", title, select(annual, campuses=chosen), field, unit, ANNUAL_FILE,
-          reading=f"El eje horizontal muestra el año natural y el vertical, el valor en {unit}. {reading}",
-          limitation=f"{limitation} Los huecos no son ceros y no se conectan a través de ellos.",
+          reading=reading, limitation=limitation,
           source=source)
 
 
 def enrollment(data):
-    heading("04 / CONTEXTO", "Matrículas registradas",
-            "Serie académica independiente del consumo energético.")
+    heading("Matrículas registradas",
+            "Datos de grado y máster del curso 2015-16 al 2024-25.")
     if data is None:
         st.warning("Serie de matrículas pendiente de validación para esta copia.")
         return
-    chart("enrollments", "Evolución del número de matrículas registradas", data,
+    chart("enrollments", "Matrículas por curso académico", data,
           "matriculas_inicio", "matrículas", MASTER_FILE, x="curso_inicio",
-          reading="Cada punto representa las matrículas de grado y máster de un curso académico.",
-          limitation="Son matrículas por titulación y centro, no personas únicas. "
-                     "No se asignan por campus ni se cruzan con energía.",
+          reading="Cada punto es el recuento de matrículas de un curso. La serie nos da contexto antes de estudiar si puede compararse con los datos de energía.",
+          limitation="La fuente cuenta matrículas por titulación y centro. Una persona puede figurar en más de una matrícula. "
+                     "La serie se presenta para toda la UPV y por curso académico.",
           source=ENROLLMENT_URL)

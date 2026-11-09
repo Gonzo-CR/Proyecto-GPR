@@ -28,5 +28,5 @@ try:
     active.run()
 except (OSError, ValueError, KeyError, pd.errors.ParserError):
     st.error("Esta sección no se puede mostrar con los archivos disponibles.")
-st.html('<footer class="project-footer">UPV Green Campus Analytics · Proyecto estudiantil GPR · '
-        'Jorge, Gonzalo y Hemma</footer>')
+st.html('<footer class="project-footer">Proyecto académico de Gestión de Proyectos · '
+        'Grado en Ciencia de Datos, UPV</footer>')
