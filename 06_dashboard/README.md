@@ -14,15 +14,11 @@ python -m venv .venv
 
 Abre <http://127.0.0.1:8501>. El comando solo escucha en el equipo local. La app no necesita claves ni descargas de datos en tiempo de ejecución. Consulta la [guía de Windows](GUIA_EJECUCION_WINDOWS.md) si el puerto está ocupado.
 
-## Despliegue privado en Streamlit Community Cloud
+## Actualizar la web existente en Streamlit Community Cloud
 
-Una cuenta con permisos de administración en `Gonzo-CR/Proyecto-GPR` debe vincular su GitHub a Community Cloud y autorizar el acceso a repositorios privados. Una cuenta con permiso de escritura por sí sola no puede crear este despliegue. [Conexión de GitHub](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account)
+La [web de UPV Green Campus Analytics](https://upv-green-campus-gpr.streamlit.app/) se actualiza desde el repositorio existente. En el panel de Community Cloud, el responsable del despliegue debe confirmar que las coordenadas de la app son `Gonzo-CR/Proyecto-GPR`, la rama `SCRUM-78-dashboard-exploratorio` y el archivo principal `06_dashboard/app.py`. El panel y los registros permiten comprobar qué revisión se está ejecutando.
 
-En **Create app**, elige `Gonzo-CR/Proyecto-GPR`, la rama `SCRUM-78-dashboard-exploratorio` y `06_dashboard/app.py` como archivo principal. Selecciona Python 3.11 en **Advanced settings**, la versión probada en GitHub Actions. Prueba el subdominio `upv-green-campus-gpr` si está disponible. Los cuatro CSV de ejecución, la imagen y los estilos ya están en Git. [Despliegue en Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app)
-
-En **App settings → Sharing**, comprueba que figure **Only specific people can view this app**. Desde **Share** puedes invitar por correo a quienes necesiten acceso como espectadores. Quienes ya tengan permiso de escritura en GitHub conservan el acceso de desarrollador que Streamlit hereda. [Compartir una app privada](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app)
-
-Para el Sprint 2, revisad los cambios en ramas de trabajo e incorporad los cambios aprobados a la misma rama conectada a Streamlit. Community Cloud recoge las actualizaciones de GitHub y reinstala dependencias si cambia `requirements.txt`. Así se conserva la URL de la app. [Actualizaciones en Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)
+Revisad los cambios en ramas de trabajo e incorporad las correcciones aprobadas a la rama conectada a Streamlit. Community Cloud recoge las actualizaciones de GitHub y reinstala las dependencias si cambia `requirements.txt`. Después, verificad en la misma URL la portada, los siete apartados, los filtros y la recarga de una ruta interna. [Actualizaciones en Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)
 
 ## Vistas y campos
 
@@ -42,7 +38,8 @@ Los archivos de ejecución están en [datos preparados](../03_datos_procesados/i
 
 ## Código y pruebas
 
-- `app.py`: punto de entrada y navegación.
+- `app.py` registra las rutas nativas de Streamlit. Los marcadores antiguos `?vista=…` se redirigen a su ruta.
+- `vistas/` contiene los puntos de entrada que delegan en los módulos de cada sección.
 - `data.py`: lectura, validación de claves, filtros y eje mensual.
 - `componentes/`: gráficos Plotly, leyendas, explicaciones y tablas.
 - `paginas/`: vistas exploratorias y contexto.
@@ -54,5 +51,14 @@ Los archivos de ejecución están en [datos preparados](../03_datos_procesados/i
 ```
 
 Las pruebas del dashboard comprueban las siete vistas, las seis opciones ambientales, filtros, series vacías, claves, valores, unidades y huecos. El guion de 5–7 minutos está en [Guía de presentación](GUIA_PRESENTACION_SPRINT_1.md).
+
+Para comprobar también los clics y el historial, arranca la app en el puerto 8502 con `--server.port 8502` y ejecuta la prueba opcional con Chrome instalado:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install playwright
+.\.venv\Scripts\python.exe 04_codigo/pruebas/check_dashboard_browser.py --channel chrome
+```
+
+Consulta la [auditoría técnica](AUDITORIA_WEB_SPRINT_1.md) y el [resumen de mejoras](MEJORAS_WEB_SPRINT_1.md).
 
 **Trazabilidad:** [SCRUM-78](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-78) es la actividad de estructura, navegación y filtros. [SCRUM-80](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-80), [SCRUM-81](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-81) y [SCRUM-95](https://gestion-de-proyecto-upv.atlassian.net/browse/SCRUM-95) son referencias para visualizaciones, fuentes y revisión. La aplicación no mueve estas tareas ni acredita que el Sprint esté cerrado.

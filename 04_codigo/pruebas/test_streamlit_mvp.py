@@ -12,7 +12,7 @@ from streamlit.testing.v1 import AppTest
 DASH = Path(__file__).resolve().parents[2] / "06_dashboard"
 sys.path.insert(0, str(DASH))
 from data import (
-    ANNUAL_FIELDS, ANNUAL_FILE, CAMPUSES, DATA_DIR, MASTER_FILE, UPV_FILE, YEARS,
+    ANNUAL_FIELDS, ANNUAL_FILE, CAMPUSES, CAMPUS_FILE, DATA_DIR, MASTER_FILE, UPV_FILE, YEARS,
     read_annual_campus, read_enrollment, read_monthly_data, select,
 )
 from componentes.charts import figure
@@ -26,9 +26,9 @@ class StreamlitMVPTests(unittest.TestCase):
         cls.annual = read_annual_campus()
 
     def app(self, view):
-        app = AppTest.from_file(str(DASH / "app.py"), default_timeout=20)
-        app.query_params["vista"] = view
-        app.run()
+        app = AppTest.from_file(str(DASH / "app.py"), default_timeout=20).run()
+        if view != "inicio":
+            app.switch_page(f"vistas/{view}.py").run()
         self.assertFalse(app.exception, list(app.exception))
         self.assertFalse(app.error, list(app.error))
         return app
@@ -38,9 +38,11 @@ class StreamlitMVPTests(unittest.TestCase):
         self.assertEqual(len(self.upv), 132)
         self.assertEqual(tuple(self.upv.anio.unique()), YEARS)
         self.assertEqual(set(self.campus.campus), set(CAMPUSES))
-        original = pd.read_csv(DATA_DIR / UPV_FILE)
+        original = pd.read_csv(DATA_DIR / UPV_FILE).sort_values(["anio", "mes"]).reset_index(drop=True)
         pd.testing.assert_frame_equal(self.upv[original.columns], original)
-        self.assertEqual(len(set(self.campus[["anio", "mes", "campus"]].itertuples(index=False, name=None))), 396)
+        campus_source = pd.read_csv(DATA_DIR / CAMPUS_FILE, float_precision="round_trip")
+        campus_source = campus_source.sort_values(["anio", "mes", "campus"]).reset_index(drop=True)
+        pd.testing.assert_frame_equal(self.campus[campus_source.columns], campus_source)
 
     def test_annual_values_preserved_including_nulls(self):
         self.assertEqual(len(self.annual), 33)
@@ -80,6 +82,10 @@ class StreamlitMVPTests(unittest.TestCase):
         self.assertEqual(data.columns.tolist(), ["curso_inicio", "matriculas_inicio"])
         self.assertEqual(len(data), 10)
         self.assertEqual(data.curso_inicio.iloc[-1], "2024-25")
+        app = self.app("matriculas")
+        trace = json.loads(app.get("plotly_chart")[0].proto.spec)["data"][0]
+        self.assertEqual(trace["x"], data.curso_inicio.tolist())
+        self.assertEqual(trace["y"], data.matriculas_inicio.tolist())
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
             data.loc[0, "matriculas_inicio"] = 42
@@ -88,11 +94,30 @@ class StreamlitMVPTests(unittest.TestCase):
                 read_enrollment(folder)
 
     def test_navigation_and_charts(self):
-        for view, count in {"inicio": 0, "energia": 2, "campus": 5, "ambiente": 1,
-                            "matriculas": 1, "fuentes": 0, "hoja-de-ruta": 0}.items():
+        app = self.app("inicio")
+        expected = {
+            "energia": ("Consumo energético de la UPV", 2),
+            "campus": ("Consumo por campus", 5),
+            "ambiente": ("Indicadores ambientales", 1),
+            "matriculas": ("Matrículas registradas", 1),
+            "fuentes": ("Fuentes y metodología", 0),
+            "hoja-de-ruta": ("Próximos pasos", 0),
+            "inicio": ("UPV Green Campus", 0),
+        }
+        for view, (heading, count) in expected.items():
             with self.subTest(view=view):
-                app = self.app(view)
+                app.switch_page(f"vistas/{view}.py").run()
+                self.assertFalse(app.exception, list(app.exception))
+                self.assertFalse(app.error, list(app.error))
+                self.assertTrue(any(heading in html.proto.body for html in app.get("html")))
                 self.assertEqual(len(app.get("plotly_chart")), count)
+
+    def test_legacy_bookmark_reaches_campus(self):
+        app = AppTest.from_file(str(DASH / "app.py"), default_timeout=20)
+        app.query_params["vista"] = "campus"
+        app.run()
+        self.assertFalse(app.exception, list(app.exception))
+        self.assertEqual(len(app.get("plotly_chart")), 5)
 
     def test_upv_year_filters_actual_chart(self):
         app = self.app("energia")
@@ -104,8 +129,15 @@ class StreamlitMVPTests(unittest.TestCase):
     def test_campus_and_empty_filters(self):
         app = self.app("campus")
         app.multiselect(key="campus-choice").set_value(["GANDIA"]).run()
-        trace = json.loads(app.get("plotly_chart")[0].proto.spec)["data"]
-        self.assertEqual([t["name"] for t in trace], ["Gandia"])
+        app.selectbox(key="campus-year").set_value(2022).run()
+        monthly, annual, *individual = [
+            json.loads(chart.proto.spec)["data"] for chart in app.get("plotly_chart")
+        ]
+        self.assertEqual([trace["name"] for trace in monthly], ["Gandia"])
+        self.assertEqual(monthly[0]["y"], select(self.campus, year=2022, campuses=["GANDIA"]).energia_kwh.tolist())
+        self.assertEqual(annual[0]["y"], select(self.annual, campuses=["GANDIA"]).energia_anual_kwh.tolist())
+        for traces, campus in zip(individual, CAMPUSES):
+            self.assertEqual(traces[0]["y"], select(self.campus, year=2022, campuses=[campus]).energia_kwh.tolist())
         app.multiselect(key="campus-choice").set_value([]).run()
         self.assertFalse(app.exception)
         self.assertEqual(len(app.info), 2)

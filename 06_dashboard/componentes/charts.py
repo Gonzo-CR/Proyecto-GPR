@@ -2,7 +2,7 @@
 import pandas as pd
 import plotly.graph_objects as go
 
-from data import CAMPUSES, CAMPUS_LABEL, MONTHS, monthly_dates
+from data import CAMPUSES, CAMPUS_LABEL, MONTHS, YEARS, monthly_dates
 
 COLORS = {"VERA": "#087852", "GANDIA": "#235f87", "ALCOI": "#a84e20", "UPV": "#087852"}
 
@@ -24,9 +24,9 @@ def figure(data, field, unit, *, x="anio", bars=False, height=355):
             horizontal = labels = series[x].tolist()
         # Keep null points in the trace so that a line never bridges an observed gap.
         values = [None if pd.isna(value) else value for value in series[field]]
-        precision = 0 if unit in ("kWh", "matrículas") else 2
+        hover_format = ",.0f" if unit in ("kWh", "matrículas") else ",.5~f"
         opts = dict(x=horizontal, y=values, name=name, customdata=labels,
-                    hovertemplate=f"<b>%{{customdata}}</b><br>{name}: %{{y:,.{precision}f}} {unit}<extra></extra>")
+                    hovertemplate=f"<b>%{{customdata}}</b><br>{name}: %{{y:{hover_format}}} {unit}<extra></extra>")
         if bars:
             fig.add_bar(**opts, marker_color=COLORS[campus])
         else:
@@ -47,7 +47,7 @@ def figure(data, field, unit, *, x="anio", bars=False, height=355):
                      tickformat=",.0f" if unit in ("kWh", "matrículas") else ",.2f",
                      automargin=True, rangemode="tozero" if bars else "normal")
     if x == "anio":
-        fig.update_xaxes(dtick=1, tickformat="d")
+        fig.update_xaxes(dtick=2, tick0=YEARS[0], tickformat="d")
     elif x == "fecha":
         fig.update_xaxes(tickformat="%Y")
     return fig

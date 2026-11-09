@@ -11,25 +11,17 @@ RESOURCE_URL = "https://www.upv.es/contenidos/PORTRANSV4/info/1157767normalv.htm
 EMISSIONS_URL = "https://www.upv.es/contenidos/PORTRANSV4/info/1157852normalc.html"
 ENROLLMENT_URL = "https://upvtransparent.upv.es/es/dataset/numero-alumnos-matriculados"
 
-NAV = (
-    ("inicio", "Inicio"), ("energia", "Energía UPV"), ("campus", "Campus"),
-    ("ambiente", "Medio ambiente"), ("matriculas", "Matrículas"),
-    ("fuentes", "Fuentes"), ("hoja-de-ruta", "Próximos pasos"),
-)
-
-
-def navigation(active):
-    links = "".join(
-        f'<a href="?vista={key}" target="_self"{" aria-current=page" if key == active else ""}>{label}</a>'
-        for key, label in NAV
-    )
-    st.html(f"""
-    <div class="masthead">
-      <a class="brand" href="?vista=inicio" target="_self"><span class="brand-mark">GC</span>
-        <span>GREEN CAMPUS<span class="brand-sub">ANALYTICS / UPV</span></span></a>
-      <nav aria-label="Vistas del observatorio">{links}</nav>
-    </div>
-    """)
+def navigation(pages):
+    with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center",
+                      gap="small", key="masthead"):
+        st.html("""
+        <div class="brand"><span class="brand-mark">GC</span>
+          <span>GREEN CAMPUS<span class="brand-sub">ANALYTICS / UPV</span></span>
+        </div>
+        """, width="content")
+        with st.container(horizontal=True, gap=None, width="content", key="site-nav"):
+            for page in pages:
+                st.page_link(page, width="content")
 
 
 def heading(section, title, subtitle):
