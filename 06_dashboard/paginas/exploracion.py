@@ -10,9 +10,9 @@ INDICATORS = {
         "La serie contextualiza el consumo total respecto a la superficie construida.",
         "El valor en kWh/m² ya está preparado en el CSV; la cobertura comienza en 2019."),
     "energia_red_kwh_m2": (
-        "Consumo de energía de la red eléctrica por superficie", "kWh/m²", RESOURCE_URL,
-        "La serie recoge la intensidad de la electricidad de red, no la de toda la energía.",
-        "No debe confundirse con el indicador de consumo energético total."),
+        "Consumo de electricidad de la red por superficie construida", "kWh/m²", RESOURCE_URL,
+        "La serie relaciona el consumo de electricidad de la red con la superficie construida.",
+        "El indicador se limita a la electricidad procedente de la red."),
     "renovable_kwh_trabajador": (
         "Energía renovable generada por trabajador", "kWh/trabajador", RESOURCE_URL,
         "La serie muestra la generación renovable registrada por trabajador de cada campus.",
@@ -22,7 +22,7 @@ INDICATORS = {
         "La serie presenta emisiones indirectas asociadas a electricidad por trabajador.",
         "Hay datos desde 2018. No son emisiones totales ni emisiones por estudiante."),
     "emisiones_directas_tco2e_trabajador": (
-        "Emisiones directas por trabajador", "t CO₂e/trabajador", EMISSIONS_URL,
+        "Emisiones directas de gases de efecto invernadero por trabajador", "t CO₂e/trabajador", EMISSIONS_URL,
         "La serie muestra las emisiones directas derivadas de combustibles por trabajador.",
         "No se combina con las emisiones indirectas ni se estima un total."),
     "superficie_m2_trabajador": (
@@ -34,7 +34,7 @@ INDICATORS = {
 
 INDICATOR_LABELS = dict(zip(INDICATORS, (
     "Energía total por superficie", "Electricidad de red por superficie",
-    "Renovables por trabajador", "Emisiones indirectas por trabajador",
+    "Energía renovable por trabajador", "Emisiones indirectas por trabajador",
     "Emisiones directas por trabajador", "Superficie por trabajador",
 )))
 
@@ -66,7 +66,7 @@ def campuses(monthly, annual):
             "Vera, Gandia y Alcoi, con los valores de cada serie conservados.")
     left, right = st.columns([1, 3])
     with left:
-        year = st.selectbox("Año mensual", YEARS, index=len(YEARS) - 1, key="campus-year")
+        year = st.selectbox("Año de la serie mensual", YEARS, index=len(YEARS) - 1, key="campus-year")
     with right:
         chosen = campus_selector("campus-choice")
     chart("campus-monthly", "Evolución mensual del consumo energético por campus",
@@ -89,12 +89,12 @@ def campuses(monthly, annual):
                   CAMPUS_FILE, x="mes", height=246,
                   reading=f"Consumo en kWh de {CAMPUS_LABEL[campus]} por mes del año {year}. "
                           "La escala propia hace visibles las oscilaciones dentro del campus.",
-                  limitation="Esta vista individual no usa el filtro multiselección de campus.")
+                  limitation="El filtro de campus se aplica a las dos gráficas comparativas.")
 
 
 def environment(annual):
     heading("03 / MEDIO AMBIENTE", "Indicadores ambientales",
-            "Indicadores existentes por campus; una magnitud y una unidad por vista.")
+            "Consulta un indicador y su unidad para los campus seleccionados.")
     left, right = st.columns(2)
     with left:
         field = st.selectbox("Indicador", tuple(INDICATORS),
@@ -103,7 +103,7 @@ def environment(annual):
         chosen = campus_selector("environment-campus")
     title, unit, source, reading, limitation = INDICATORS[field]
     chart(f"env-{field}", title, select(annual, campuses=chosen), field, unit, ANNUAL_FILE,
-          reading=f"Año natural en horizontal; {unit} en vertical. {reading}",
+          reading=f"El eje horizontal muestra el año natural y el vertical, el valor en {unit}. {reading}",
           limitation=f"{limitation} Los huecos no son ceros y no se conectan a través de ellos.",
           source=source)
 
@@ -116,7 +116,7 @@ def enrollment(data):
         return
     chart("enrollments", "Evolución del número de matrículas registradas", data,
           "matriculas_inicio", "matrículas", MASTER_FILE, x="curso_inicio",
-          reading="Cada punto es un curso académico y su recuento de matrículas de Grado y Máster.",
+          reading="Cada punto representa las matrículas de grado y máster de un curso académico.",
           limitation="Son matrículas por titulación y centro, no personas únicas. "
                      "No se asignan por campus ni se cruzan con energía.",
           source=ENROLLMENT_URL)
