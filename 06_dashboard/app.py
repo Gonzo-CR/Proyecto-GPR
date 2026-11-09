@@ -31,7 +31,7 @@ h1, h2, h3 {letter-spacing: -.025em;}
 def load_data():
     return read_monthly_data()
 
-st.title("🌿 Green Campus Analytics")
+st.title("Green Campus Analytics")
 st.caption("Universitat Politècnica de València · Energy consumption · Sprint 1 MVP")
 
 try:
