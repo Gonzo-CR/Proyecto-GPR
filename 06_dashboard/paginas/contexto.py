@@ -1,107 +1,136 @@
 """Home, sources and roadmap for the classroom demo."""
 from base64 import b64encode
+
 import streamlit as st
 
 from componentes.ui import ASSETS, EMISSIONS_URL, ENROLLMENT_URL, RESOURCE_URL, heading
 
+PHOTO_SOURCE = "https://commons.wikimedia.org/wiki/File:UPV_Campus_Vera_desde_el_Aire_este_a_oeste.jpg"
+PHOTO_LICENSE = "https://creativecommons.org/licenses/by/3.0/"
+
 
 def home(energy_page, campus_page, environment_page):
-    photo = ASSETS / "campus.png"
-    background = f'<img class="hero-image" src="data:image/png;base64,{b64encode(photo.read_bytes()).decode()}" alt="">' if photo.is_file() else ""
-    with st.container(key="hero-area", gap=None):
-        st.html(f"""
-        <section class="hero">
-          {background}
-          <div class="hero-content">
-            <p class="hero-kicker"><span></span> SPRINT 1 / VERSIÓN EXPLORATORIA</p>
-            <h1>UPV Green Campus<br>Analytics</h1>
-            <p class="hero-description">Explora la evolución energética y ambiental de la UPV.</p>
-          </div>
-          <span class="photo-credit">Imagen ilustrativa</span>
-        </section>
-        """)
-        with st.container(key="hero-action", width="content"):
-            st.page_link(energy_page, label="Explorar la energía", icon=":material/arrow_forward:")
+    photo = ASSETS / "campus-vera.jpg"
+    with st.container(key="hero-area"):
+        intro, picture = st.columns([1, 1.05], gap="large", vertical_alignment="center")
+        with intro:
+            st.html("""
+            <div class="hero-copy">
+              <p class="hero-kicker">Gestión de Proyectos · Sprint 1</p>
+              <h1>UPV Green Campus Analytics</h1>
+              <p class="hero-description">Consumo energético y datos ambientales de la UPV.</p>
+              <p>Queremos entender cómo cambia el consumo de energía en la universidad. Para empezar,
+                hemos reunido datos abiertos de la UPV y de sus tres campus para consultar los
+                registros y compararlos en el tiempo.</p>
+            </div>
+            """)
+            with st.container(key="hero-action", width="content"):
+                st.page_link(energy_page, label="Explorar la energía", icon=":material/arrow_forward:")
+        with picture:
+            if photo.is_file():
+                encoded = b64encode(photo.read_bytes()).decode("ascii")
+                st.html(f"""
+                <figure class="hero-figure">
+                  <img class="hero-image" src="data:image/jpeg;base64,{encoded}"
+                       width="1280" height="960"
+                       alt="Vista aérea del campus de Vera desde el este, con edificios, pistas y huerta">
+                  <figcaption>
+                    <span>Campus de Vera desde el este, 2008</span>
+                    <a href="{PHOTO_SOURCE}">Ndespujol · Wikimedia Commons</a> ·
+                    <a href="{PHOTO_LICENSE}">CC BY 3.0</a>
+                  </figcaption>
+                </figure>
+                """)
     st.html("""
-    <div class="coverage">
-      <div><span>COBERTURA ENERGÉTICA</span><strong>2015–2025</strong></div>
-      <div><span>CAMPUS</span><strong>Vera, Gandia y Alcoi</strong></div>
-      <div><span>FRECUENCIA</span><strong>Mensual y anual</strong></div>
-      <div><span>PROYECTO</span><strong>Gestión de Proyectos</strong></div>
-    </div>
+    <dl class="coverage">
+      <div><dt>Periodo de las series de energía</dt><dd>2015–2025</dd></div>
+      <div><dt>Campus incluidos</dt><dd>Vera, Gandia y Alcoi</dd></div>
+      <div><dt>Cursos con datos de matrícula</dt><dd>2015-16 a 2024-25</dd></div>
+    </dl>
     <div class="home-intro">
-      <p class="eyebrow">OBSERVATORIO ESTUDIANTIL / GPR</p>
-      <h2>Explora los datos</h2>
-      <p>Series históricas de consumo energético e indicadores ambientales elaborados a partir de datos abiertos de la UPV.</p>
+      <h2>Qué puedes consultar</h2>
+      <p>Las series mensuales muestran cuándo cambia el consumo. Las series anuales permiten comparar
+        los campus y consultar los indicadores ambientales disponibles. Las matrículas se presentan
+        por curso, como una serie independiente.</p>
     </div>
     """)
     with st.container(key="jump-grid"):
         destinations = (
-            (energy_page, "01 / CONSUMO", "Energía UPV"),
-            (campus_page, "02 / TERRITORIO", "Campus"),
-            (environment_page, "03 / INDICADORES", "Medio ambiente"),
+            (energy_page, "Energía UPV"),
+            (campus_page, "Campus"),
+            (environment_page, "Medio ambiente"),
         )
-        for column, (page, category, label) in zip(st.columns(3), destinations):
+        for column, (page, label) in zip(st.columns(3), destinations):
             with column:
-                st.caption(category)
                 st.page_link(page, label=label, icon=":material/arrow_forward:", width="stretch")
+    st.html("""
+    <section class="about-project">
+      <h2>Sobre el proyecto</h2>
+      <p>Somos Jorge, Gonzalo y Hemma, estudiantes del Grado en Ciencia de Datos de la
+        Universitat Politècnica de València. Esta web forma parte de nuestro trabajo de
+        Gestión de Proyectos. Es un prototipo del alumnado, ajeno a los servicios institucionales de la UPV.</p>
+      <p>En la siguiente fase revisaremos qué series se pueden combinar y qué indicadores
+        merece la pena calcular con los datos disponibles.</p>
+    </section>
+    """)
 
 
 def sources():
-    heading("05 / TRAZABILIDAD", "Fuentes y metodología",
-            "Del dato abierto de la UPV a las series preparadas por el equipo.")
+    heading("Fuentes y metodología",
+            "Los datos proceden del Portal de Transparencia de la UPV. Aquí puedes consultar los originales y los archivos que usamos en la web.")
     st.markdown(f"""
-### Archivos y cobertura
+## Datos originales de la UPV
 
-| Archivo preparado | Observaciones y periodo | Qué se muestra |
-| --- | --- | --- |
-| `energia_mensual_upv_normalizada.csv` | 132 meses, 2015–2025 | Consumo de la UPV en kWh |
-| `energia_mensual_campus_normalizada.csv` | 396 registros, 132 por campus, de 2015 a 2025 | Consumo de Vera, Gandia y Alcoi en kWh |
-| `dataset_anual_campus.csv` | 33 registros anuales, 11 por campus, de 2015 a 2025 | Consumo anual y seis indicadores con cobertura variable |
-| `dataset_maestro_upv_anual.csv` | 10 cursos, del 2015-16 al 2024-25 | Curso y número de matrículas, contrastados con el Excel maestro |
+- [Consumo de recursos]({RESOURCE_URL})
+- [Emisiones atmosféricas]({EMISSIONS_URL})
+- [Matrículas de grado y máster]({ENROLLMENT_URL})
+""")
+    st.html("""
+    <section class="source-index">
+      <h2>Archivos que usamos en la web</h2>
+      <dl>
+        <div><dt>Consumo mensual de la UPV</dt><dd>132 meses entre 2015 y 2025, en kWh.<br>
+          <code>energia_mensual_upv_normalizada.csv</code></dd></div>
+        <div><dt>Consumo mensual de cada campus</dt><dd>396 registros en kWh, 132 para cada campus entre 2015 y 2025.<br>
+          <code>energia_mensual_campus_normalizada.csv</code></dd></div>
+        <div><dt>Consumo anual e indicadores ambientales</dt><dd>33 filas de 2015 a 2025, 11 por campus.
+          La cobertura de los seis indicadores depende del indicador y del campus.<br>
+          <code>dataset_anual_campus.csv</code></dd></div>
+        <div><dt>Matrículas por curso académico</dt><dd>Diez cursos, del 2015-16 al 2024-25.
+          Contrastamos el curso y el recuento con el Excel maestro.<br>
+          <code>dataset_maestro_upv_anual.csv</code></dd></div>
+      </dl>
+    </section>
+    """)
+    st.markdown("""
+## Cómo leer las series
 
-### Catálogos originales
+Los gráficos usan los valores y unidades de estos archivos. Un hueco indica que falta un dato. Cuando el archivo registra un cero, se muestra como cero.
 
-- [Consumo de recursos · Portal de Transparencia UPV]({RESOURCE_URL})
-- [Emisiones atmosféricas · Portal de Transparencia UPV]({EMISSIONS_URL})
-- [Matrículas de grado y máster · UPVTransparent]({ENROLLMENT_URL})
+Las tablas de los gráficos mensuales identifican el archivo de origen. Las tablas mensuales por campus incluyen también la fila. El contrato F3 del repositorio recoge la preparación y las unidades de las series anuales.
 
-El equipo preparó estos CSV a partir de los datos del portal. Las dos series mensuales conservan el nombre del archivo de origen. La serie mensual por campus conserva también el número de fila. El contrato F3 del repositorio documenta la preparación y las unidades de los archivos anuales.
-
-### Qué se conserva
-
-El eje mensual utiliza el año y el mes del registro. Al filtrar y ordenar las filas, los gráficos conservan las unidades, los valores y las ausencias de cada serie. Los ceros registrados se mantienen.
-
-### Qué queda fuera
-
-No se integran fuentes en la aplicación ni se generan totales, ratios, variaciones, correlaciones o predicciones. No se interpretan asociaciones como causas. Las matrículas no se equiparan a personas únicas.
+Por ahora consultamos cada serie por separado. Cualquier cruce entre fuentes requiere comprobar que los periodos y las definiciones son compatibles.
 """)
 
 
 def roadmap():
-    heading("06 / EVOLUCIÓN", "Próximos pasos", "De la visualización del Sprint 1 al análisis previsto para el Sprint 2.")
+    heading("Próximos pasos", "Primero hemos preparado los datos para consultarlos. Ahora toca decidir qué preguntas se pueden responder con ellos.")
     current, future = st.columns(2, gap="large")
     with current:
-        st.markdown("""
-### Sprint 1 · Versión exploratoria
+        with st.container(key="sprint-done"):
+            st.markdown("""
+## Sprint 1 · Qué hemos hecho
 
-- Series históricas mensuales y anuales.
-- Comparación visual de campus y vistas individuales.
-- Indicadores ambientales ya disponibles.
-- Filtros, tablas, unidades y procedencia.
-- Matrículas como serie académica independiente.
-
-La demo permite explorar los datos y consultar su procedencia.
+- Reunir y revisar los archivos de energía, medio ambiente y matrículas.
+- Mostrar las series mensuales y anuales, con filtros por año, campus e indicador según la vista.
+- Añadir tablas para consultar los valores y enlazar las fuentes de la UPV.
 """)
     with future:
-        st.markdown("""
-### Sprint 2 · Desarrollo previsto
+        with st.container(key="sprint-next"):
+            st.markdown("""
+## Sprint 2 · Qué queremos estudiar
 
-- Validar integración y alineación temporal de fuentes.
-- Revisar denominadores y viabilidad de energía por matrícula.
-- Calcular indicadores acordados y comparar series compatibles.
-- Evaluar análisis estadístico y, si procede, una previsión sencilla.
-- Refinar el dashboard, validar y preparar conclusiones.
-
-La selección final depende de los datos, la revisión del equipo y la capacidad disponible.
+1. Comprobar cómo se pueden alinear los años naturales y los cursos académicos.
+2. Valorar si las matrículas pueden servir para calcular un indicador de consumo. El cálculo depende de que las series sean comparables.
+3. Elegir los indicadores y análisis que permitan los datos. Revisaremos los resultados antes de sacar conclusiones.
 """)
