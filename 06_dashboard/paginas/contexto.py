@@ -110,6 +110,10 @@ Los gráficos usan los valores y unidades de estos archivos. Un hueco indica que
 Las tablas de los gráficos mensuales identifican el archivo de origen. Las tablas mensuales por campus incluyen también la fila. El contrato F3 del repositorio recoge la preparación y las unidades de las series anuales.
 
 Por ahora consultamos cada serie por separado. Cualquier cruce entre fuentes requiere comprobar que los periodos y las definiciones son compatibles.
+
+## Datos complementarios para el Sprint 2
+
+El archivo anual conserva la **superficie construida por trabajador** en m²/trabajador. Hay 30 registros de 33 posibles. Falta 2020 para Vera, Gandia y Alcoi. En el Sprint 2 podrá servir para contextualizar el tamaño de los campus.
 """)
 
 

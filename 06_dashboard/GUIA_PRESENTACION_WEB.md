@@ -14,7 +14,7 @@ En Campus, selecciona Gandia y Alcoi para mostrar que la comparación cambia. Se
 
 ## 2:15–3:35 · Hemma · Medio ambiente y Matrículas
 
-«El selector cambia el indicador y su unidad. Por ejemplo, en superficie construida por trabajador vemos un hueco en 2020. Ese hueco indica que falta el dato.»
+«En renovables empezamos con 2023–2025 porque hay datos para los tres campus. El histórico muestra qué años faltan. En emisiones indirectas, la tabla recoge los ceros declarados y los valores pequeños de Alcoi en 2024 y 2025.»
 
 Abre Matrículas. «Aquí usamos cursos académicos y contamos matrículas por titulación y centro. Esta serie se consulta por separado mientras revisamos cómo encajarla con la energía.»
 

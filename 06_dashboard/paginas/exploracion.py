@@ -1,10 +1,20 @@
 """Views for energy, campuses, environment and enrollments."""
+from pandas import isna
 import streamlit as st
 
 from componentes.ui import EMISSIONS_URL, ENROLLMENT_URL, RESOURCE_URL, chart, heading
 from data import ANNUAL_FILE, CAMPUS_FILE, CAMPUSES, CAMPUS_LABEL, MASTER_FILE, UPV_FILE, YEARS, select
 
+RENEWABLE = "renovable_kwh_trabajador"
+INDIRECT = "emisiones_indirectas_tco2e_trabajador"
+ENVIRONMENT_REPORT = "https://www.upv.es/entidades/amapuoc/download/21605/"
+CARBON_2019 = "https://www.upv.es/entidades/amapuoc/hc2019/"
+
 INDICATORS = {
+    RENEWABLE: (
+        "Energía renovable generada por trabajador", "kWh/trabajador", RESOURCE_URL,
+        "De 2023 a 2025 hay registros para los tres campus. Cambia el periodo para consultar el histórico de cada uno.",
+        "El indicador mide energía generada por trabajador."),
     "energia_total_kwh_m2": (
         "Consumo energético total por superficie construida", "kWh/m²", RESOURCE_URL,
         "Compara el consumo total por metro cuadrado entre campus. Hay registros desde 2019.",
@@ -13,29 +23,21 @@ INDICATORS = {
         "Consumo de electricidad de la red por superficie construida", "kWh/m²", RESOURCE_URL,
         "Consulta cuánta electricidad de la red se consumió por metro cuadrado de superficie construida.",
         "La serie cubre solo la electricidad procedente de la red. El consumo total tiene su propia gráfica."),
-    "renovable_kwh_trabajador": (
-        "Energía renovable generada por trabajador", "kWh/trabajador", RESOURCE_URL,
-        "Selecciona un campus para seguir los kWh de energía renovable generados por trabajador.",
-        "El indicador mide energía por trabajador. Los años disponibles varían por campus."),
-    "emisiones_indirectas_tco2e_trabajador": (
+    INDIRECT: (
         "Emisiones indirectas de gases de efecto invernadero por trabajador", "t CO₂e/trabajador", EMISSIONS_URL,
-        "Desde 2018 se pueden consultar las emisiones asociadas al consumo eléctrico, en toneladas de CO₂ equivalente por trabajador.",
-        "Las cifras ya están expresadas por trabajador en el archivo."),
+        "En 2018 los tres campus registraron emisiones indirectas por consumo eléctrico.",
+        "El CSV recoge las emisiones indirectas por trabajador, dentro del alcance declarado para el consumo eléctrico."),
     "emisiones_directas_tco2e_trabajador": (
         "Emisiones directas de gases de efecto invernadero por trabajador", "t CO₂e/trabajador", EMISSIONS_URL,
         "Compara las emisiones que proceden del consumo de combustibles. La unidad es toneladas de CO₂ equivalente por trabajador.",
-        "Las emisiones indirectas asociadas a la electricidad se consultan en su propia gráfica."),
-    "superficie_m2_trabajador": (
-        "Superficie construida por trabajador", "m²/trabajador", RESOURCE_URL,
-        "Consulta los metros cuadrados construidos por trabajador. El hueco de 2020 se ve en los tres campus.",
-        "El archivo carece de valores para 2020."),
+        "Las emisiones indirectas asociadas a la electricidad se consultan en su propio apartado."),
 }
 
 
 INDICATOR_LABELS = dict(zip(INDICATORS, (
-    "Energía total por superficie", "Electricidad de red por superficie",
-    "Energía renovable por trabajador", "Emisiones indirectas por trabajador",
-    "Emisiones directas por trabajador", "Superficie por trabajador",
+    "Energía renovable por trabajador", "Energía total por superficie",
+    "Electricidad de red por superficie", "Emisiones indirectas por trabajador",
+    "Emisiones directas por trabajador",
 )))
 
 
@@ -88,6 +90,73 @@ def campuses(monthly, annual):
                   limitation="Este panel depende del año elegido y siempre muestra su campus.")
 
 
+def renewable(annual, chosen):
+    period = st.selectbox("Periodo", ("2023–2025", "Histórico completo (2015–2025)"),
+                          key="renewable-period")
+    displayed = select(annual, campuses=chosen)
+    if period == "2023–2025":
+        displayed = displayed.loc[displayed["anio"].ge(2023)]
+
+    missing = annual.loc[annual[RENEWABLE].isna()]
+    coverage = []
+    for campus in CAMPUSES:
+        years = missing.loc[missing["campus"].eq(campus), "anio"]
+        detail = ", ".join(map(str, years)) if not years.empty else "ninguno"
+        coverage.append(f"- **{CAMPUS_LABEL[campus]}** · {detail}.")
+
+    title, unit, source, reading, limitation = INDICATORS[RENEWABLE]
+    notes = (
+        f"{limitation}\n\n**Años sin dato en el histórico**\n\n" + "\n".join(coverage)
+        + "\n\nLa UPV documenta la puesta en marcha de plantas fotovoltaicas en Vera en 2024, "
+          "su primer año completo de producción en 2025 y la ampliación de la planta de Gandia en 2025. "
+          "En Alcoi atribuye el descenso de generación de 2025 a problemas técnicos. "
+          f"[Informe ambiental de la UPV, pp. 48–49]({ENVIRONMENT_REPORT}#page=48)."
+    )
+    chart(f"env-{RENEWABLE}", title, displayed, RENEWABLE, unit, ANNUAL_FILE,
+          reading=reading, limitation=notes, source=source)
+
+
+def indirect_emissions(annual, chosen):
+    title, unit, source, reading, limitation = INDICATORS[INDIRECT]
+    st.subheader(title)
+    st.markdown(
+        f"{reading} "
+        "Entre 2019 y 2023 los tres campus registran cero en esta serie. "
+        "Desde 2019, la UPV declara cero para la electricidad licitada con garantía de origen renovable. "
+        f"[Huella de carbono de 2019 de la UPV]({CARBON_2019})."
+    )
+    if chosen:
+        selected = select(annual, campuses=chosen)
+        summary = selected.pivot(index="anio", columns="campus", values=INDIRECT)
+        summary = summary.loc[[2018, 2019, 2024, 2025], list(chosen)]
+        lines = ["| Año | " + " | ".join(CAMPUS_LABEL[campus] for campus in chosen) + " |",
+                 "| --- | " + " | ".join("---:" for _ in chosen) + " |"]
+        for year, values in summary.iterrows():
+            cells = ["—" if isna(value) else f"{value:.5f}".rstrip("0").rstrip(".").replace(".", ",")
+                     for value in values]
+            lines.append(f"| {year} | " + " | ".join(cells) + " |")
+        st.caption(f"Años de referencia · {unit}")
+        st.markdown("\n".join(lines))
+    else:
+        st.info("Elige al menos un campus para ver los años de referencia.")
+
+    st.markdown(
+        "**La excepción de Alcoi.** En 2024 y 2025 se registran pequeñas emisiones por el suministro "
+        "de la Casa del Alumno. La electricidad se paga con el alquiler del espacio y carece "
+        f"de garantía de origen renovable. [Informe ambiental de la UPV, p. 95]({ENVIRONMENT_REPORT}#page=95)."
+    )
+    st.caption("El indicador solo cubre las emisiones indirectas declaradas por consumo eléctrico.")
+    with st.expander("Tabla completa de emisiones indirectas"):
+        st.markdown(
+            "Incluye los tres campus y todos los años del CSV. En 2015–2017 faltan los datos "
+            f"de los tres campus. Los ceros son valores declarados. {limitation} "
+            f"Archivo preparado `{ANNUAL_FILE}`. [Fuente original de la UPV]({source})."
+        )
+        st.dataframe(annual[["anio", "campus", INDIRECT]], hide_index=True, width="stretch",
+                     column_config={"anio": "Año", "campus": "Campus",
+                                    INDIRECT: st.column_config.NumberColumn(unit, format="%.5f")})
+
+
 def environment(annual):
     heading("Indicadores ambientales",
             "Elige un indicador y los campus que quieras comparar. La cobertura cambia según la serie.")
@@ -97,6 +166,12 @@ def environment(annual):
                              format_func=INDICATOR_LABELS.__getitem__, key="indicator")
     with right:
         chosen = campus_selector("environment-campus")
+    if field == RENEWABLE:
+        renewable(annual, chosen)
+        return
+    if field == INDIRECT:
+        indirect_emissions(annual, chosen)
+        return
     title, unit, source, reading, limitation = INDICATORS[field]
     chart(f"env-{field}", title, select(annual, campuses=chosen), field, unit, ANNUAL_FILE,
           reading=reading, limitation=limitation,
