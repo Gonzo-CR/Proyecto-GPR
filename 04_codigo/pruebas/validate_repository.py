@@ -46,7 +46,8 @@ def main():
         if metadata.get("license_id") != "odc-by":
             raise ValueError("Revisar licencia de " + path.name)
     for path in ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.relative_to(ROOT).parts:
+        relative = path.relative_to(ROOT)
+        if relative.parts[0] in {".git", ".venv", "venv", "env"} or not path.is_file():
             continue
         if path.stat().st_size >= 100_000_000:
             raise ValueError("Archivo >=100 MB: " + path.relative_to(ROOT).as_posix())

@@ -21,3 +21,4 @@ jobs:
       - run: python 04_codigo/auditoria/audit_datasets.py
       - run: python 04_codigo/limpieza/prepare_energy_monthly_upv.py
       - run: python 04_codigo/pruebas/validate_repository.py
+      - run: python 04_codigo/pruebas/test_streamlit_mvp.py
