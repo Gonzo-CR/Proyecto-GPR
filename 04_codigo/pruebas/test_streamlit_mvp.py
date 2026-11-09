@@ -16,7 +16,7 @@ from data import (
     read_annual_campus, read_enrollment, read_monthly_data, select,
 )
 from componentes.charts import figure
-from paginas.exploracion import INDICATORS
+from paginas.exploracion import INDICATORS, INDIRECT, RENEWABLE
 
 
 class StreamlitMVPTests(unittest.TestCase):
@@ -50,12 +50,17 @@ class StreamlitMVPTests(unittest.TestCase):
         pd.testing.assert_frame_equal(self.annual[source.columns], source)
         self.assertEqual(self.annual.loc[self.annual.energia_total_kwh_m2.notna(), "anio"].min(), 2019)
         self.assertEqual(self.annual.loc[self.annual.emisiones_indirectas_tco2e_trabajador.notna(), "anio"].min(), 2018)
+        self.assertEqual(self.annual[RENEWABLE].notna().sum(), 19)
+        self.assertEqual(self.annual[INDIRECT].notna().sum(), 24)
+        self.assertEqual(self.annual.superficie_m2_trabajador.notna().sum(), 30)
         self.assertTrue(select(self.annual, year=2020).superficie_m2_trabajador.isna().all())
 
     def test_plotly_traces_preserve_columns_and_break_gaps(self):
+        units = {field: details[1] for field, details in INDICATORS.items()}
+        units.update(energia_anual_kwh="kWh", superficie_m2_trabajador="m²/trabajador")
         for field in ANNUAL_FIELDS:
             with self.subTest(field=field):
-                unit = INDICATORS[field][1] if field in INDICATORS else "kWh"
+                unit = units[field]
                 plot = figure(self.annual, field, unit)
                 self.assertEqual(plot.layout.yaxis.title.text, unit)
                 expected = [c for c in CAMPUSES if select(self.annual, campuses=[c])[field].notna().any()]
@@ -145,11 +150,47 @@ class StreamlitMVPTests(unittest.TestCase):
 
     def test_all_indicator_choices(self):
         app = self.app("ambiente")
+        self.assertNotIn("Superficie por trabajador", app.selectbox(key="indicator").options)
         for field, (_, unit, *_) in INDICATORS.items():
+            if field == INDIRECT:
+                continue
             app.selectbox(key="indicator").set_value(field).run()
             self.assertFalse(app.exception)
             plot = json.loads(app.get("plotly_chart")[0].proto.spec)
             self.assertEqual(plot["layout"]["yaxis"]["title"]["text"], unit)
+
+    def test_renewable_defaults_to_shared_years_and_preserves_historical_gaps(self):
+        app = self.app("ambiente")
+        self.assertEqual(app.selectbox(key="indicator").value, RENEWABLE)
+        recent = json.loads(app.get("plotly_chart")[0].proto.spec)["data"]
+        self.assertEqual([trace["name"] for trace in recent], ["Vera", "Gandia", "Alcoi"])
+        for trace, campus in zip(recent, CAMPUSES):
+            source = select(self.annual, campuses=[campus]).query("anio >= 2023")
+            self.assertEqual(trace["x"], [2023, 2024, 2025])
+            self.assertEqual(trace["y"], source[RENEWABLE].tolist())
+        app.selectbox(key="renewable-period").set_value("Histórico completo (2015–2025)").run()
+        app.multiselect(key="environment-campus").set_value(["GANDIA"]).run()
+        trace, = json.loads(app.get("plotly_chart")[0].proto.spec)["data"]
+        self.assertEqual(trace["name"], "Gandia")
+        self.assertEqual(trace["x"], list(YEARS))
+        self.assertEqual(trace["y"], [None] * 8 + [133.29, 142.87, 499.48])
+        self.assertFalse(trace["connectgaps"])
+
+    def test_indirect_emissions_summary_and_full_table(self):
+        app = self.app("ambiente")
+        app.selectbox(key="indicator").set_value(INDIRECT).run()
+        app.multiselect(key="environment-campus").set_value(["ALCOI"]).run()
+        self.assertFalse(app.exception)
+        self.assertEqual(len(app.get("plotly_chart")), 0)
+        summary = next(item.value for item in app.markdown if item.value.startswith("| Año"))
+        self.assertIn("| 2024 | 0,00319 |", summary)
+        self.assertIn("| 2025 | 0,004 |", summary)
+        self.assertIn("| 2019 | 0 |", summary)
+        self.assertNotIn("Gandia", summary)
+        table = app.dataframe[0].value
+        pd.testing.assert_frame_equal(table, self.annual[["anio", "campus", INDIRECT]])
+        self.assertEqual(table[INDIRECT].isna().sum(), 9)
+        self.assertEqual(table[INDIRECT].eq(0).sum(), 19)
 
 
 if __name__ == "__main__":

@@ -47,7 +47,8 @@ def figure(data, field, unit, *, x="anio", bars=False, height=355):
                      tickformat=",.0f" if unit in ("kWh", "matrículas") else ",.2f",
                      automargin=True, rangemode="tozero" if bars else "normal")
     if x == "anio":
-        fig.update_xaxes(dtick=2, tick0=YEARS[0], tickformat="d")
+        step = 1 if data["anio"].nunique() <= 5 else 2
+        fig.update_xaxes(dtick=step, tick0=YEARS[0], tickformat="d")
     elif x == "fecha":
         fig.update_xaxes(tickformat="%Y")
     return fig
