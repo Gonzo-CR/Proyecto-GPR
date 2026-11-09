@@ -9,10 +9,20 @@ Desde la raíz del repositorio, con Python 3.11 o 3.12:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run 06_dashboard/app.py
+.\.venv\Scripts\python.exe -m streamlit run 06_dashboard/app.py --server.address 127.0.0.1
 ```
 
-Abre <http://127.0.0.1:8501>. La configuración del repositorio escucha solo en el equipo local. No necesita claves ni descargas de datos en tiempo de ejecución. Consulta la [guía de Windows](GUIA_EJECUCION_WINDOWS.md) si el puerto está ocupado.
+Abre <http://127.0.0.1:8501>. El comando solo escucha en el equipo local. La app no necesita claves ni descargas de datos en tiempo de ejecución. Consulta la [guía de Windows](GUIA_EJECUCION_WINDOWS.md) si el puerto está ocupado.
+
+## Despliegue privado en Streamlit Community Cloud
+
+Una cuenta con permisos de administración en `Gonzo-CR/Proyecto-GPR` debe vincular su GitHub a Community Cloud y autorizar el acceso a repositorios privados. Una cuenta con permiso de escritura por sí sola no puede crear este despliegue. [Conexión de GitHub](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account)
+
+En **Create app**, elige `Gonzo-CR/Proyecto-GPR`, la rama `SCRUM-78-dashboard-exploratorio` y `06_dashboard/app.py` como archivo principal. Selecciona Python 3.11 en **Advanced settings**, la versión probada en GitHub Actions. Prueba el subdominio `upv-green-campus-gpr` si está disponible. Los cuatro CSV de ejecución, la imagen y los estilos ya están en Git. [Despliegue en Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app)
+
+En **App settings → Sharing**, comprueba que figure **Only specific people can view this app**. Desde **Share** puedes invitar por correo a quienes necesiten acceso como espectadores. Quienes ya tengan permiso de escritura en GitHub conservan el acceso de desarrollador que Streamlit hereda. [Compartir una app privada](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app)
+
+Para el Sprint 2, revisad los cambios en ramas de trabajo e incorporad los cambios aprobados a la misma rama conectada a Streamlit. Community Cloud recoge las actualizaciones de GitHub y reinstala dependencias si cambia `requirements.txt`. Así se conserva la URL de la app. [Actualizaciones en Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)
 
 ## Vistas y campos
 
