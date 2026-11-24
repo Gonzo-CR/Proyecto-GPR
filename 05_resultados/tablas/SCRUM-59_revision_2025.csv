@@ -1,0 +1,4 @@
+﻿anio_natural,campus,energia_anual_kwh_referencia,energia_total_kwh_m2,energia_red_kwh_m2,alerta_calidad,incluir_en_tendencia_principal
+2025,ALCOI,2470019.0,87.00,43.59,separado_por_decision_metodologica,no
+2025,GANDIA,1408901.0,48.00,43.46,separado_por_decision_metodologica,no
+2025,VERA,45211742.0,7.30,58.80,total_inferior_a_red_revision_obligatoria,no
