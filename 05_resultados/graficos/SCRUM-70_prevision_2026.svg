@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="430" viewBox="0 0 850 430" role="img" aria-label="Previsión indicativa de energía UPV mensual 2026 basada en meses equivalentes de 2025">
+<rect width="100%" height="100%" fill="white"/>
+<text x="60" y="30" font-size="21" font-family="sans-serif">Previsión exploratoria UPV 2026 — modelo estacional ingenuo</text>
+<text x="60" y="53" font-size="13" font-family="sans-serif">Sin datos reales de 2026; cada mes replica el de 2025.</text>
+<path d="M65 75 V355 H795" stroke="#424242" stroke-width="2" fill="none"/>
+<polyline points="65.0,134.6 125.0,132.0 185.0,148.9 245.0,204.5 305.0,190.2 365.0,147.1 425.0,125.4 485.0,241.8 545.0,150.8 605.0,185.4 665.0,176.8 725.0,131.6" stroke="#176c6f" stroke-width="3" fill="none"/>
+<text x="420" y="412" text-anchor="middle" font-family="sans-serif">Mes (enero–diciembre 2026)</text>
+<circle cx="65.0" cy="134.6" r="5" fill="#176c6f"/>
+<text x="65.0" y="378" text-anchor="middle" font-size="12" font-family="sans-serif">1</text>
+<circle cx="125.0" cy="132.0" r="5" fill="#176c6f"/>
+<text x="125.0" y="378" text-anchor="middle" font-size="12" font-family="sans-serif">2</text>
+<circle cx="185.0" cy="148.9" r="5" fill="#176c6f"/>
+<text x="185.0" y="378" text-anchor="middle" font-size="12" font-family="sans-serif">3</text>
+<circle cx="245.0" cy="204.5" r="5" fill="#176c6f"/>
+<text x="245.0" y="378" text-anchor="middle" font-size="12" font-family="sans-serif">4</text>
+<circle cx="305.0" cy="190.2" r="5" fill="#176c6f"/>
+<text x="305.0" y="378" text-anchor="middle" font-size="12" font-family="sans-serif">5</text>
+<circle cx="365.0" cy="147.1" r="5" fill="#176c6f"/>
+<text x="365.0" y="378" text-anchor="middle" font-size="12" font-family="sans-serif">6</text>
+<circle cx="425.0" cy="125.4" r="5" fill="#176c6f"/>
+<text x="425.0" y="378" text-anchor="middle" font-size="12" font-family="sans-serif">7</text>
+<circle cx="485.0" cy="241.8" r="5" fill="#176c6f"/>
+<text x="485.0" y="378" text-anchor="middle" font-size="12" font-family="sans-serif">8</text>
+<circle cx="545.0" cy="150.8" r="5" fill="#176c6f"/>
+<text x="545.0" y="378" text-anchor="middle" font-size="12" font-family="sans-serif">9</text>
+<circle cx="605.0" cy="185.4" r="5" fill="#176c6f"/>
+<text x="605.0" y="378" text-anchor="middle" font-size="12" font-family="sans-serif">10</text>
+<circle cx="665.0" cy="176.8" r="5" fill="#176c6f"/>
+<text x="665.0" y="378" text-anchor="middle" font-size="12" font-family="sans-serif">11</text>
+<circle cx="725.0" cy="131.6" r="5" fill="#176c6f"/>
+<text x="725.0" y="378" text-anchor="middle" font-size="12" font-family="sans-serif">12</text>
+</svg>
