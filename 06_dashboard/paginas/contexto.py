@@ -76,45 +76,84 @@ def home(energy_page, campus_page, environment_page):
 
 
 def sources():
-    heading("Fuentes y metodología",
-            "Los datos proceden del Portal de Transparencia de la UPV. Aquí puedes consultar los originales y los archivos que usamos en la web.")
+    heading(
+        "Fuentes y metodología",
+        "Consulta qué datos utilizamos, cómo se construyen los indicadores y qué límites tienen las conclusiones."
+    )
+
     st.markdown(f"""
-## Datos originales de la UPV
+## Fuentes originales
 
-- [Consumo de recursos]({RESOURCE_URL})
-- [Emisiones atmosféricas]({EMISSIONS_URL})
-- [Matrículas de grado y máster]({ENROLLMENT_URL})
-""")
-    st.html("""
-    <section class="source-index">
-      <h2>Archivos que usamos en la web</h2>
-      <dl>
-        <div><dt>Consumo mensual de la UPV</dt><dd>132 meses entre 2015 y 2025, en kWh.<br>
-          <code>energia_mensual_upv_normalizada.csv</code></dd></div>
-        <div><dt>Consumo mensual de cada campus</dt><dd>396 registros en kWh, 132 para cada campus entre 2015 y 2025.<br>
-          <code>energia_mensual_campus_normalizada.csv</code></dd></div>
-        <div><dt>Consumo anual e indicadores ambientales</dt><dd>33 filas de 2015 a 2025, 11 por campus.
-          La cobertura de los seis indicadores depende del indicador y del campus.<br>
-          <code>dataset_anual_campus.csv</code></dd></div>
-        <div><dt>Matrículas por curso académico</dt><dd>Diez cursos, del 2015-16 al 2024-25.
-          Contrastamos el curso y el recuento con el Excel maestro.<br>
-          <code>dataset_maestro_upv_anual.csv</code></dd></div>
-      </dl>
-    </section>
+La fuente principal es el **Portal de Transparencia de la Universitat Politècnica de València (UPV)**:
+
+- [Consumo de recursos]({RESOURCE_URL}): consumo energético y ratios por superficie construida.
+- [Matrículas de grado y máster]({ENROLLMENT_URL}): registros oficiales de matrícula por curso académico.
+- [Emisiones atmosféricas]({EMISSIONS_URL}): fuente consultada durante la auditoría; la comparación de emisiones absolutas y por trabajador quedó **fuera de alcance** por limitaciones de comparabilidad.
+
+Esta web es un prototipo académico del equipo GPR; no representa un servicio oficial de la UPV.
+
+## Qué periodo representa cada indicador
+
+| Análisis | Unidad y cobertura | Periodo de referencia |
+| --- | --- | --- |
+| Energía UPV total | GWh, 2015-16 a 2024-25 | **Curso académico**, septiembre–agosto |
+| Matrículas oficiales | Registros de matrícula, 2015-16 a 2024-25 | **Curso académico** |
+| Energía por matrícula | kWh/matrícula, 2015-16 a 2024-25 | **Curso académico**, energía de septiembre–agosto |
+| Energía total por superficie construida | kWh/m², tres campus, 2019–2024 | **Año natural**, enero–diciembre |
+| Electricidad de red por superficie construida | kWh/m², tres campus, 2019–2024 | **Año natural**, enero–diciembre |
+
+**Importante:** los cursos académicos y los años naturales **no son equivalentes**. Las dos familias de resultados se interpretan por separado y no se cruzan por una columna llamada «año».
+
+## Cómo calculamos los indicadores
+
+### Consumo absoluto y kWh por matrícula — SCRUM-58
+
+Para cada curso académico, el consumo de energía UPV se obtiene sumando doce meses: de septiembre del primer año hasta agosto del siguiente. La intensidad energética se expresa como:
+
+**kWh/matrícula = energía UPV del curso (kWh) / número de registros de matrícula del curso.**
+
+Una matrícula es un registro de inscripción, **no necesariamente una persona única**; tampoco mide presencia física en el campus. La interpretación es descriptiva y no permite inferir mejoras causales de eficiencia. La convención temporal septiembre–agosto está documentada, aunque su correspondencia exacta con las definiciones históricas institucionales sigue pendiente de confirmación.
+
+### Consumo por superficie — SCRUM-59
+
+Se utilizan **indicadores oficiales existentes**, no superficies inferidas mediante divisiones:
+
+- **Energía total por superficie construida (kWh/m²):** incluye electricidad convencional y alternativa y combustibles. La fuente original expresada en MWh/m² se convirtió a kWh/m² multiplicando por 1000.
+- **Electricidad de red por superficie construida (kWh/m²):** solo electricidad de la red; no debe confundirse con energía total.
+
+Los resultados se comparan por campus (Vera, Gandía y Alcoy), exclusivamente entre **años naturales 2019–2024**. No promediamos simplemente sus ratios para representar toda la UPV. El consumo absoluto anual por campus aparece en el dataset original, pero **no se ha verificado** que tenga el mismo alcance que el numerador del indicador oficial de energía total por m².
+
+## Calidad de datos y limitaciones
+
+- **Vera 2025:** energía total **7,3 kWh/m²** frente a electricidad de red **58,8 kWh/m²**. Dato original conservado, pendiente de verificación. **2025 queda fuera de las tendencias principales por superficie**.
+- **Gandía 2020:** total **34,00 kWh/m²** frente a electricidad de red **34,08 kWh/m²**. Posible efecto de redondeo, **no confirmado**.
+- La evolución de los indicadores **no demuestra por sí sola causas** como clima, horarios, presencialidad o mejora de la eficiencia energética.
+- **SCRUM-60 (emisiones):** excluido del análisis comparativo por falta de valores absolutos y denominadores de trabajadores verificados.
+- Los valores originales no se corrigen ni imputan sin evidencia; los problemas detectados se señalan.
+
+## Resultados documentados y reproducibles
+
+Los archivos siguientes están versionados en el repositorio del proyecto:
+
+- [SCRUM-58 — tabla de energía absoluta y kWh/matrícula](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/tablas/SCRUM-58_comparacion_absoluta_normalizada.csv).
+- [SCRUM-59 — tabla por superficie, 2019–2024](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/tablas/SCRUM-59_superficie_2019_2024.csv).
+- [SCRUM-59 — revisión de calidad 2025](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/tablas/SCRUM-59_revision_2025.csv).
+- [SCRUM-61 — principales hallazgos y limitaciones](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-61_hallazgos_consolidados.md).
+- [SCRUM-59 — metodología](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/07_documentacion/metodologia/SCRUM-59_consumo_por_superficie.md).
+
+Las comparaciones del Sprint 2 **están preparadas y documentadas en estos archivos**, pero las visualizaciones exploratorias heredadas del Sprint 1 todavía no incorporan necesariamente esas tablas. En particular, la vista actual de matrículas utiliza el antiguo dataset maestro anual; **no se debe interpretar como la gráfica de kWh/matrícula de SCRUM-58**.
+
+## Inventario del prototipo exploratorio
+
+| Archivo preparado | Contenido |
+| --- | --- |
+| `energia_mensual_upv_normalizada.csv` | 132 observaciones mensuales de 2015 a 2025, en kWh |
+| `energia_mensual_campus_normalizada.csv` | 396 observaciones mensuales por campus de 2015 a 2025 |
+| `dataset_anual_campus.csv` | 33 registros anuales por campus, con cobertura variable según indicador |
+| `dataset_maestro_upv_anual.csv` | Matrículas históricas mostradas en la vista exploratoria; **no equivale a la tabla comparativa de SCRUM-58** |
+
+En las gráficas existentes, un hueco representa un dato ausente; el cero es un valor registrado. La metodología de los indicadores del Sprint 2 y los archivos originales son la referencia para una interpretación rigurosa.
     """)
-    st.markdown("""
-## Cómo leer las series
-
-Los gráficos usan los valores y unidades de estos archivos. Un hueco indica que falta un dato. Cuando el archivo registra un cero, se muestra como cero.
-
-Las tablas de los gráficos mensuales identifican el archivo de origen. Las tablas mensuales por campus incluyen también la fila. El contrato F3 del repositorio recoge la preparación y las unidades de las series anuales.
-
-Por ahora consultamos cada serie por separado. Cualquier cruce entre fuentes requiere comprobar que los periodos y las definiciones son compatibles.
-
-## Datos complementarios para el Sprint 2
-
-El archivo anual conserva la **superficie construida por trabajador** en m²/trabajador. Hay 30 registros de 33 posibles. Falta 2020 para Vera, Gandia y Alcoi. En el Sprint 2 podrá servir para contextualizar el tamaño de los campus.
-""")
 
 
 def roadmap():
