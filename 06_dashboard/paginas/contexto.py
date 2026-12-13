@@ -4,6 +4,8 @@ from base64 import b64encode
 import streamlit as st
 
 from componentes.ui import ASSETS, EMISSIONS_URL, ENROLLMENT_URL, RESOURCE_URL, heading
+from resultados import read_comparison, read_forecast, read_relationships
+from paginas.resultados import number
 
 PHOTO_SOURCE = "https://commons.wikimedia.org/wiki/File:UPV_Campus_Vera_desde_el_Aire_este_a_oeste.jpg"
 PHOTO_LICENSE = "https://creativecommons.org/licenses/by/3.0/"
@@ -16,12 +18,12 @@ def home(energy_page, campus_page, environment_page):
         with intro:
             st.html("""
             <div class="hero-copy">
-              <p class="hero-kicker">Gestión de Proyectos · Sprint 1</p>
+              <p class="hero-kicker">Gestión de Proyectos · Producto final</p>
               <h1>UPV Green Campus Analytics</h1>
-              <p class="hero-description">Consumo energético y datos ambientales de la UPV.</p>
-              <p>Queremos entender cómo cambia el consumo de energía en la universidad. Para empezar,
-                hemos reunido datos abiertos de la UPV y de sus tres campus para consultar los
-                registros y compararlos en el tiempo.</p>
+              <p class="hero-description">Consumo energético e indicadores ambientales de la Universitat Politècnica de València.</p>
+              <p>¿Cómo ha evolucionado el consumo energético de la UPV y cómo cambia su interpretación
+                cuando tenemos en cuenta el tamaño de la universidad? Hemos reunido datos oficiales,
+                analizado su evolución y construido indicadores para comparar mejor los resultados.</p>
             </div>
             """)
             with st.container(key="hero-action", width="content"):
@@ -41,6 +43,14 @@ def home(energy_page, campus_page, environment_page):
                   </figcaption>
                 </figure>
                 """)
+    results = read_comparison()
+    last = results.iloc[-1]
+    with st.container(key="result-cards"):
+        for col, label, value in zip(st.columns(3),
+                ("Energía 2024-25 · GWh", "2024-25 · kWh/matrícula", "Intensidad · cambio desde 2015-16 · %"),
+                (number(last.energia_upv_kwh / 1e6, 3), number(last.kwh_por_matricula),
+                 number(last.indice_kwh_por_matricula_base_100 - 100))):
+            col.metric(label, value)
     st.html("""
     <dl class="coverage">
       <div><dt>Periodo de las series de energía</dt><dd>2015–2025</dd></div>
@@ -49,9 +59,9 @@ def home(energy_page, campus_page, environment_page):
     </dl>
     <div class="home-intro">
       <h2>Qué puedes consultar</h2>
-      <p>Las series mensuales muestran cuándo cambia el consumo. Las series anuales permiten comparar
-        los campus y consultar los indicadores ambientales disponibles. Las matrículas se presentan
-        por curso, como una serie independiente.</p>
+      <p>Las series mensuales muestran cuándo cambia el consumo. Los diez cursos completos permiten
+        comparar energía y matrículas. Los indicadores por superficie contextualizan las diferencias
+        entre campus. Completamos el recorrido con relaciones estadísticas y una previsión de referencia.</p>
     </div>
     """)
     with st.container(key="jump-grid"):
@@ -68,9 +78,9 @@ def home(energy_page, campus_page, environment_page):
       <h2>Sobre el proyecto</h2>
       <p>Somos Jorge, Gonzalo y Hemma, estudiantes del Grado en Ciencia de Datos de la
         Universitat Politècnica de València. Esta web forma parte de nuestro trabajo de
-        Gestión de Proyectos. Es un prototipo del alumnado, ajeno a los servicios institucionales de la UPV.</p>
-      <p>En la siguiente fase revisaremos qué series se pueden combinar y qué indicadores
-        merece la pena calcular con los datos disponibles.</p>
+        Gestión de Proyectos. Es un proyecto del alumnado, ajeno a los servicios institucionales de la UPV.</p>
+      <p>Una reducción del consumo por matrícula describe un cambio de intensidad; por sí sola
+        no demuestra una mejora de eficiencia energética.</p>
     </section>
     """)
 
@@ -81,7 +91,8 @@ def sources():
         "Consulta qué datos utilizamos, cómo se construyen los indicadores y qué límites tienen las conclusiones."
     )
 
-    st.markdown(f"""
+    with st.expander('Fuentes originales', expanded=True):
+        st.markdown(f"""
 ## Fuentes originales
 
 La fuente principal es el **Portal de Transparencia de la Universitat Politècnica de València (UPV)**:
@@ -92,6 +103,9 @@ La fuente principal es el **Portal de Transparencia de la Universitat Politècni
 
 Esta web es un prototipo académico del equipo GPR; no representa un servicio oficial de la UPV.
 
+        """)
+    with st.expander('Qué periodo representa cada indicador', expanded=False):
+        st.markdown(f"""
 ## Qué periodo representa cada indicador
 
 | Análisis | Unidad y cobertura | Periodo de referencia |
@@ -104,6 +118,9 @@ Esta web es un prototipo académico del equipo GPR; no representa un servicio of
 
 **Importante:** los cursos académicos y los años naturales **no son equivalentes**. Las dos familias de resultados se interpretan por separado y no se cruzan por una columna llamada «año».
 
+        """)
+    with st.expander('Cómo calculamos los indicadores', expanded=False):
+        st.markdown(f"""
 ## Cómo calculamos los indicadores
 
 ### Consumo absoluto y kWh por matrícula — SCRUM-58
@@ -123,14 +140,20 @@ Se utilizan **indicadores oficiales existentes**, no superficies inferidas media
 
 Los resultados se comparan por campus (Vera, Gandía y Alcoy), exclusivamente entre **años naturales 2019–2024**. No promediamos simplemente sus ratios para representar toda la UPV. El consumo absoluto anual por campus aparece en el dataset original, pero **no se ha verificado** que tenga el mismo alcance que el numerador del indicador oficial de energía total por m².
 
+        """)
+    with st.expander('Calidad de datos y limitaciones', expanded=False):
+        st.markdown(f"""
 ## Calidad de datos y limitaciones
 
 - **Vera 2025:** energía total **7,3 kWh/m²** frente a electricidad de red **58,8 kWh/m²**. Dato original conservado, pendiente de verificación. **2025 queda fuera de las tendencias principales por superficie**.
 - **Gandía 2020:** total **34,00 kWh/m²** frente a electricidad de red **34,08 kWh/m²**. Posible efecto de redondeo, **no confirmado**.
 - La evolución de los indicadores **no demuestra por sí sola causas** como clima, horarios, presencialidad o mejora de la eficiencia energética.
-- **SCRUM-60 (emisiones):** excluido del análisis comparativo por falta de valores absolutos y denominadores de trabajadores verificados.
+- **SCRUM-60 (emisiones):** fuera del análisis comparativo por falta de valores absolutos y denominadores de trabajadores verificados.
 - Los valores originales no se corrigen ni imputan sin evidencia; los problemas detectados se señalan.
 
+        """)
+    with st.expander('Resultados documentados y reproducibles', expanded=False):
+        st.markdown(f"""
 ## Resultados documentados y reproducibles
 
 Los archivos siguientes están versionados en el repositorio del proyecto:
@@ -141,39 +164,78 @@ Los archivos siguientes están versionados en el repositorio del proyecto:
 - [SCRUM-61 — principales hallazgos y limitaciones](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-61_hallazgos_consolidados.md).
 - [SCRUM-59 — metodología](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/07_documentacion/metodologia/SCRUM-59_consumo_por_superficie.md).
 
-Las comparaciones del Sprint 2 **están preparadas y documentadas en estos archivos**, pero las visualizaciones exploratorias heredadas del Sprint 1 todavía no incorporan necesariamente esas tablas. En particular, la vista actual de matrículas utiliza el antiguo dataset maestro anual; **no se debe interpretar como la gráfica de kWh/matrícula de SCRUM-58**.
+Las comparaciones del Sprint 2 están integradas en la web. La sección Matrículas utiliza la tabla comparativa de SCRUM-58 y el dataset académico validado, con clave `curso_academico`. El maestro antiguo queda fuera de esta lectura.
 
-## Inventario del prototipo exploratorio
+        """)
+    with st.expander('Inventario de datos de la web', expanded=False):
+        st.markdown(f"""
+## Inventario de datos de la web
 
 | Archivo preparado | Contenido |
 | --- | --- |
 | `energia_mensual_upv_normalizada.csv` | 132 observaciones mensuales de 2015 a 2025, en kWh |
 | `energia_mensual_campus_normalizada.csv` | 396 observaciones mensuales por campus de 2015 a 2025 |
 | `dataset_anual_campus.csv` | 33 registros anuales por campus, con cobertura variable según indicador |
-| `dataset_maestro_upv_anual.csv` | Matrículas históricas mostradas en la vista exploratoria; **no equivale a la tabla comparativa de SCRUM-58** |
+| `dataset_upv_por_curso_academico.csv` | Diez cursos completos y sus matrículas, energía e intensidad |
+| `auditoria_energia_meses_por_curso.csv` | Los 120 meses que forman los diez cursos |
+| `SCRUM-58_comparacion_absoluta_normalizada.csv` | Niveles, índices base 100 y variaciones |
+| `SCRUM-59_superficie_2019_2024.csv` | Ratios oficiales por superficie; revisión 2025 por separado |
+| `SCRUM-65_series_comparables.csv`, `SCRUM-65_correlacion_regresion.csv` | Pares por curso, diferencias y coeficientes descriptivos |
+| `SCRUM-70_prevision_mensual_2026.csv`, `SCRUM-70_metricas_modelos.csv`, `SCRUM-70_backtest_2022_2025.csv` | Previsión ilustrativa, métricas y evaluación temporal |
 
 En las gráficas existentes, un hueco representa un dato ausente; el cero es un valor registrado. La metodología de los indicadores del Sprint 2 y los archivos originales son la referencia para una interpretación rigurosa.
-    """)
+        """)
+    with st.expander("Relaciones estadísticas y previsión · SCRUM-65/70"):
+        st.markdown("""
+La correlación de Pearson y la regresión son descriptivas: n = 10 cursos en niveles y n = 9 en diferencias absolutas. Una asociación no demuestra causalidad; clima, ocupación, horarios y superficie no están controlados.
+
+La previsión 2026 se calculó con datos hasta 2025. El backtesting evalúa 2022–2025 con origen anual móvil y 48 meses por modelo, sin utilizar observaciones futuras al predecir cada año. MAE = media del error absoluto en kWh/mes. WAPE = suma de errores absolutos / suma del consumo observado × 100. No es un intervalo de confianza.
+
+- [Series y coeficientes SCRUM-65](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-65_relaciones_indicadores.md).
+- [Método de previsión SCRUM-70](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-70_prevision_energia.md).
+
+Los coeficientes y métricas se leen de tablas versionadas. No se recalculan modelos en cada visita. Las gráficas de Medio ambiente son series oficiales independientes; cero en la serie eléctrica declarada no significa impacto ambiental total nulo.
+        """)
+
 
 
 def roadmap():
-    heading("Próximos pasos", "Primero hemos preparado los datos para consultarlos. Ahora toca decidir qué preguntas se pueden responder con ellos.")
-    current, future = st.columns(2, gap="large")
-    with current:
-        with st.container(key="sprint-done"):
-            st.markdown("""
-## Sprint 1 · Qué hemos hecho
-
-- Reunir y revisar los archivos de energía, medio ambiente y matrículas.
-- Mostrar las series mensuales y anuales, con filtros por año, campus e indicador según la vista.
-- Añadir tablas para consultar los valores y enlazar las fuentes de la UPV.
-""")
-    with future:
-        with st.container(key="sprint-next"):
-            st.markdown("""
-## Sprint 2 · Qué queremos estudiar
-
-1. Comprobar cómo se pueden alinear los años naturales y los cursos académicos.
-2. Valorar si las matrículas pueden servir para calcular un indicador de consumo. El cálculo depende de que las series sean comparables.
-3. Elegir los indicadores y análisis que permitan los datos. Revisaremos los resultados antes de sacar conclusiones.
-""")
+    heading("Resultados y conclusiones", "Qué hemos observado y hasta dónde permiten llegar los datos.")
+    data = read_comparison()
+    first, last = data.iloc[0], data.iloc[-1]
+    st.subheader("El tamaño de la universidad cambia la lectura del consumo")
+    st.markdown(
+        f"Entre 2015-16 y 2024-25, la energía pasó de {number(first.energia_upv_kwh / 1e6, 3)} a "
+        f"{number(last.energia_upv_kwh / 1e6, 3)} GWh (**+{number(last.indice_energia_base_100 - 100)} %**), "
+        f"mientras que las matrículas aumentaron de {number(first.matriculas, 0)} a {number(last.matriculas, 0)} "
+        f"(**+{number(last.indice_matriculas_base_100 - 100)} %**). El consumo por matrícula bajó de "
+        f"{number(first.kwh_por_matricula)} a {number(last.kwh_por_matricula)} kWh/matrícula "
+        f"(**{number(last.indice_kwh_por_matricula_base_100 - 100)} %**).")
+    st.markdown("Un consumo total mayor puede coexistir con una intensidad menor. Esta normalización aporta contexto, "
+                "pero no prueba por sí sola una mejora de eficiencia ni atribuye causas al cambio.")
+    st.subheader("Campus y superficie")
+    st.markdown("Entre los años naturales 2019 y 2024, el indicador de energía total por superficie disminuyó "
+                "un 15,73 % en Alcoi, un 4,35 % en Gandia y un 8,00 % en Vera. Los usos y tamaños de los campus "
+                "son diferentes. No promediamos ratios ni inferimos superficies a partir de consumos de alcance no verificado.")
+    _, statistics = read_relationships()
+    levels = statistics.loc[statistics.comparacion.eq("niveles_por_curso")].iloc[0]
+    changes = statistics.loc[statistics.comparacion.eq("cambios_entre_cursos")].iloc[0]
+    st.subheader("Una relación descriptiva limitada")
+    st.markdown(f"La correlación entre matrículas y energía es r = {number(levels.pearson_r, 3)} "
+                f"(R² = {number(levels.r_cuadrado, 3)}; n = 10). Entre sus cambios absolutos, r = "
+                f"{number(changes.pearson_r, 3)} (n = 9). La muestra es pequeña y no controla factores externos.")
+    forecast, _ = read_forecast()
+    st.subheader("Una previsión sencilla como referencia")
+    st.markdown(f"El modelo estacional prevé {number(forecast.prevision_kwh.sum(), 0)} kWh para 2026 "
+                "con datos hasta 2025. Obtuvo menos error histórico que la media de doce meses. "
+                "Es una proyección ilustrativa sin intervalos calculados, no un consumo observado.")
+    st.subheader("Límites que acompañan a los resultados")
+    st.markdown("""
+- Cursos septiembre–agosto y años naturales enero–diciembre se interpretan por separado. La correspondencia histórica institucional de la convención académica requiere confirmación.
+- Las matrículas son registros; no equivalen a estudiantes únicos ni a ocupación diaria.
+- Vera 2025 (7,30 total frente a 58,80 red kWh/m²) queda fuera de la tendencia principal por superficie. Gandia 2020 (34,00 frente a 34,08) conserva su alerta.
+- Faltan controles de clima, horarios, usos y presencialidad; no se hacen afirmaciones causales.
+- La comparación de emisiones absolutas y por trabajador quedó fuera del alcance (SCRUM-60). Los indicadores exploratorios mantienen sus límites declarados.
+    """)
+    st.markdown("[Hallazgos consolidados · SCRUM-61](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-61_hallazgos_consolidados.md) · "
+                "[Interpretación y limitaciones · SCRUM-74](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-74_interpretacion_limitaciones_dashboard.md)")

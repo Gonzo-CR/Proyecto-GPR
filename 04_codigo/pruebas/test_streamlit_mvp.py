@@ -29,6 +29,14 @@ class StreamlitMVPTests(unittest.TestCase):
         app = AppTest.from_file(str(DASH / "app.py"), default_timeout=20).run()
         if view != "inicio":
             app.switch_page(f"vistas/{view}.py").run()
+        # Exercise the preserved Sprint 1 exploration explicitly; final modes have
+        # separate numerical and interaction coverage in test_dashboard_final.py.
+        if view == "energia":
+            app.radio(key="energy-analysis").set_value("Serie mensual").run()
+        elif view == "campus":
+            app.radio(key="campus-analysis").set_value("Consumo registrado").run()
+        elif view == "matriculas":
+            app.radio(key="enrollment-analysis").set_value("Matrículas").run()
         self.assertFalse(app.exception, list(app.exception))
         self.assertFalse(app.error, list(app.error))
         return app
@@ -104,14 +112,14 @@ class StreamlitMVPTests(unittest.TestCase):
             "energia": ("Consumo energético de la UPV", 2),
             "campus": ("Consumo por campus", 5),
             "ambiente": ("Indicadores ambientales", 1),
-            "matriculas": ("Matrículas registradas", 1),
+            "matriculas": ("Matrículas e indicadores normalizados", 1),
             "fuentes": ("Fuentes y metodología", 0),
-            "hoja-de-ruta": ("Próximos pasos", 0),
+            "hoja-de-ruta": ("Resultados y conclusiones", 0),
             "inicio": ("UPV Green Campus", 0),
         }
         for view, (heading, count) in expected.items():
             with self.subTest(view=view):
-                app.switch_page(f"vistas/{view}.py").run()
+                app = self.app(view)
                 self.assertFalse(app.exception, list(app.exception))
                 self.assertFalse(app.error, list(app.error))
                 self.assertTrue(any(heading in html.proto.body for html in app.get("html")))
@@ -122,7 +130,8 @@ class StreamlitMVPTests(unittest.TestCase):
         app.query_params["vista"] = "campus"
         app.run()
         self.assertFalse(app.exception, list(app.exception))
-        self.assertEqual(len(app.get("plotly_chart")), 5)
+        self.assertEqual(app.radio(key="campus-analysis").value, "Por superficie")
+        self.assertEqual(len(app.get("plotly_chart")), 1)
 
     def test_upv_year_filters_actual_chart(self):
         app = self.app("energia")

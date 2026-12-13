@@ -145,7 +145,7 @@ def indirect_emissions(annual, chosen):
         "de la Casa del Alumno. La electricidad se paga con el alquiler del espacio y carece "
         f"de garantía de origen renovable. [Informe ambiental de la UPV, p. 95]({ENVIRONMENT_REPORT}#page=95)."
     )
-    st.caption("El indicador solo cubre las emisiones indirectas declaradas por consumo eléctrico.")
+    st.caption("El indicador solo cubre las emisiones indirectas declaradas por consumo eléctrico. Un cero no significa ausencia total de impacto ambiental. La comparación absoluta frente a normalizada queda fuera del alcance de SCRUM-60.")
     with st.expander("Tabla completa de emisiones indirectas"):
         st.markdown(
             "Incluye los tres campus y todos los años del CSV. En 2015–2017 faltan los datos "
@@ -172,6 +172,11 @@ def environment(annual):
     if field == INDIRECT:
         indirect_emissions(annual, chosen)
         return
+    if field in ("energia_total_kwh_m2", "energia_red_kwh_m2"):
+        from paginas.resultados import area_view
+        area_view(chosen=chosen, field=field, key="environment-area")
+        return
+    st.caption("Serie oficial independiente. La comparación de emisiones absolutas y normalizadas está fuera del alcance de SCRUM-60.")
     title, unit, source, reading, limitation = INDICATORS[field]
     chart(f"env-{field}", title, select(annual, campuses=chosen), field, unit, ANNUAL_FILE,
           reading=reading, limitation=limitation,
