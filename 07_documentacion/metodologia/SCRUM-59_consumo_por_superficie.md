@@ -44,3 +44,16 @@ Describir tendencias relativas en unidades kWh/m² para cada serie por separado.
 - Duplicados, faltantes y valores negativos provocan error en el script.
 - Sin años académicos, promedios directos de ratios, imputación, corrección de datos fuente ni nuevas superficies derivadas.
 - Pruebas: \`python 04_codigo/pruebas/test_scrum_59_area.py\`.
+
+
+## Presentación en el dashboard final
+
+Campus permite elegir total/red y uno o varios campus. Medio ambiente reutiliza
+el mismo lector y componente cuando se selecciona superficie. En ambas rutas la
+tendencia principal usa exclusivamente 2019–2024. La revisión de 2025 queda en
+una tabla aparte y las alertas Vera 2025/Gandia 2020 son visibles. La variación
+acumulada por campus reproduce `(ratio final / ratio inicial − 1) × 100`.
+No se han modificado los resultados del análisis ni los originales.
+
+Evidencias: [auditoría de resultados web](../../08_entregas/entrega_final/AUDITORIA_RESULTADOS_WEB.md)
+y [pruebas](../../08_entregas/entrega_final/PRUEBAS_DASHBOARD_FINAL.md).

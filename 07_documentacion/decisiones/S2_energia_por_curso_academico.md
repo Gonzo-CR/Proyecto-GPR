@@ -23,4 +23,21 @@ Se rechazan meses faltantes, duplicados, valores inválidos, matrículas negativ
 
 **Este KPI no cuenta personas únicas.** La suma recoge matrículas oficiales por titulación/centro; no inferimos campus desde \`CENTRO\`. El consumo anual reagrupado en septiembre–agosto no equivale al consumo durante los días lectivos ni demuestra un vínculo causal con la matrícula.
 
-Los cálculos anteriores por correspondencia inicio/fin quedan como análisis histórico, no como método principal del Sprint 2. **No utilizar los antiguos KPI del maestro anual** como fuente de matrícula; el nuevo cálculo lee el intermedio normalizado directamente. La integración en el dashboard queda para SCRUM-79, los análisis para SCRUM-49 y la interpretación para SCRUM-74.
+Los cálculos anteriores por correspondencia inicio/fin quedan como análisis histórico, no como método principal del Sprint 2. **No utilizar los antiguos KPI del maestro anual** como fuente de matrícula; el nuevo cálculo lee el intermedio normalizado directamente. Los resultados y su interpretación se conservan en SCRUM-58/65/70/74; la integración final del dashboard corresponde a SCRUM-79/80.
+
+
+## Integración en el producto final · SCRUM-79/80/97
+
+La web utiliza el dataset académico validado y la tabla comparativa de SCRUM-58.
+`06_dashboard/resultados.py` comprueba una clave por curso, doce meses, límites
+septiembre–agosto, totales y correspondencia de matrículas. El antiguo maestro
+por año natural no alimenta la vista normalizada. Las correlaciones se leen de
+SCRUM-65 y la previsión de SCRUM-70, sin reajustar modelos al visitar la app.
+
+La auditoría de 120 meses alimenta el mapa de calor por `orden_mes`. No se
+incluyen los meses extremos de la serie que no forman cursos completos, aunque
+siguen accesibles en el histórico de 132 meses. Los índices y variaciones
+precalculados conservan su redondeo publicado y el primer cambio ausente.
+
+Véase la [auditoría de la web](../../08_entregas/entrega_final/AUDITORIA_RESULTADOS_WEB.md)
+y las [pruebas finales](../../08_entregas/entrega_final/PRUEBAS_DASHBOARD_FINAL.md).
