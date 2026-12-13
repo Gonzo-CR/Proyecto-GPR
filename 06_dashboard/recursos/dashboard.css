@@ -90,3 +90,10 @@
   .coverage dd { font-size: .95rem; }
   .view-heading { padding-bottom: .5rem; }
 }
+
+/* Final results reuse the green palette and stay readable on narrow screens. */
+.st-key-site-nav a { text-decoration: none; }
+.st-key-result-cards [data-testid="stMetric"] { background: white; border-top: 2px solid #91ae9e;
+  padding: .8rem 1rem; }
+[data-testid="stMetricLabel"] p { white-space: normal; }
+[data-testid="stMetricValue"] { overflow-wrap: anywhere; }

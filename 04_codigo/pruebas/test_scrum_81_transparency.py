@@ -44,9 +44,11 @@ class SourcesTransparencyTests(unittest.TestCase):
                          "SCRUM-61_hallazgos_consolidados.md"):
             self.assertIn(fragment, self.source_code)
 
-    def test_does_not_claim_dashboard_implements_sprint2_comparison(self):
-        self.assertIn("todavía no incorporan necesariamente esas tablas", self.source_code)
-        self.assertIn("no equivale a la tabla comparativa de SCRUM-58", self.source_code)
+    def test_final_dashboard_describes_academic_reader(self):
+        self.assertIn("curso_academico", self.source_code)
+        self.assertIn("dataset_upv_por_curso_academico.csv", self.source_code)
+        self.assertIn("están integradas en la web", self.source_code)
+        self.assertNotIn("todavía no incorporan necesariamente esas tablas", self.source_code)
 
 
 if __name__ == "__main__":
