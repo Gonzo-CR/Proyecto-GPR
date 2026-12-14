@@ -1,0 +1,146 @@
+[
+  {
+    "indicador": "Energía inicial",
+    "referencia": 44.027,
+    "obtenido": 44.026553,
+    "unidad": "GWh",
+    "tolerancia": 0.00051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "Energía final",
+    "referencia": 47.047,
+    "obtenido": 47.047043,
+    "unidad": "GWh",
+    "tolerancia": 0.00051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "Cambio energía",
+    "referencia": 6.86,
+    "obtenido": 6.860609777921973,
+    "unidad": "%",
+    "tolerancia": 0.0051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "Matrículas iniciales",
+    "referencia": 23215,
+    "obtenido": 23215.0,
+    "unidad": "registros",
+    "tolerancia": 0.0051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "Matrículas finales",
+    "referencia": 30876,
+    "obtenido": 30876.0,
+    "unidad": "registros",
+    "tolerancia": 0.0051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "Cambio matrículas",
+    "referencia": 33,
+    "obtenido": 33.00021537798837,
+    "unidad": "%",
+    "tolerancia": 0.0051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "Intensidad inicial",
+    "referencia": 1896.47,
+    "obtenido": 1896.4700839974155,
+    "unidad": "kWh/matrícula",
+    "tolerancia": 0.0051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "Intensidad final",
+    "referencia": 1523.74,
+    "obtenido": 1523.7415144448762,
+    "unidad": "kWh/matrícula",
+    "tolerancia": 0.0051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "Cambio intensidad",
+    "referencia": -19.65,
+    "obtenido": -19.65380696999422,
+    "unidad": "%",
+    "tolerancia": 0.0051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "Cambio superficie VERA",
+    "referencia": -8,
+    "obtenido": -8.0,
+    "unidad": "%",
+    "tolerancia": 0.0051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "Cambio superficie GANDIA",
+    "referencia": -4.35,
+    "obtenido": -4.3478260869565215,
+    "unidad": "%",
+    "tolerancia": 0.0051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "Cambio superficie ALCOI",
+    "referencia": -15.73,
+    "obtenido": -15.730337078651685,
+    "unidad": "%",
+    "tolerancia": 0.0051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "niveles_por_curso pearson_r",
+    "referencia": 0.439,
+    "obtenido": 0.438647,
+    "unidad": "adimensional",
+    "tolerancia": 0.00051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "niveles_por_curso r_cuadrado",
+    "referencia": 0.192,
+    "obtenido": 0.192411,
+    "unidad": "adimensional",
+    "tolerancia": 0.00051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "niveles_por_curso n",
+    "referencia": 10,
+    "obtenido": 10.0,
+    "unidad": "pares",
+    "tolerancia": 0,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "cambios_entre_cursos pearson_r",
+    "referencia": 0.09,
+    "obtenido": 0.089994,
+    "unidad": "adimensional",
+    "tolerancia": 0.00051,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "cambios_entre_cursos n",
+    "referencia": 9,
+    "obtenido": 9.0,
+    "unidad": "pares",
+    "tolerancia": 0,
+    "estado": "correcto"
+  },
+  {
+    "indicador": "Previsión 2026",
+    "referencia": 49090662,
+    "obtenido": 49090662,
+    "unidad": "kWh",
+    "tolerancia": 0,
+    "estado": "correcto"
+  }
+]

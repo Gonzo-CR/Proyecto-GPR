@@ -5,6 +5,7 @@ from pathlib import Path
 import streamlit as st
 
 from componentes.charts import figure
+from componentes.formato import format_frame
 
 ASSETS = Path(__file__).resolve().parents[1] / "recursos"
 RESOURCE_URL = "https://www.upv.es/contenidos/PORTRANSV4/info/1157767normalv.html"
@@ -59,6 +60,5 @@ def chart(key, title, data, field, unit, filename, reading, limitation,
         st.markdown(f"{limitation}\n\nArchivo preparado: `{filename}`. [Fuente original de la UPV]({source}).")
         keys = [col for col in ("anio", "mes", "campus", "curso_inicio") if col in data]
         lineage = [col for col in ("campus_original", "archivo_origen", "fila_origen") if col in data]
-        st.dataframe(data[[*keys, field, *lineage]], hide_index=True, width="stretch",
-                     column_config={field: st.column_config.NumberColumn(f"{field} · {unit}",
-                                                                         format="localized")})
+        st.dataframe(format_frame(data[[*keys, field, *lineage]]), hide_index=True, width="stretch",
+                     column_config={field: f"{field} · {unit}"})

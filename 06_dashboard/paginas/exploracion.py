@@ -2,6 +2,8 @@
 from pandas import isna
 import streamlit as st
 
+from componentes.evolucion import evolution_panel
+from componentes.formato import format_frame
 from componentes.ui import EMISSIONS_URL, ENROLLMENT_URL, RESOURCE_URL, chart, heading
 from data import ANNUAL_FILE, CAMPUS_FILE, CAMPUSES, CAMPUS_LABEL, MASTER_FILE, UPV_FILE, YEARS, select
 
@@ -78,6 +80,8 @@ def campuses(monthly, annual):
           select(annual, campuses=chosen), "energia_anual_kwh", "kWh", ANNUAL_FILE,
           reading="Cada punto es el consumo anual en kWh de un campus. El selector de campus también se aplica aquí.",
           limitation="Se usa el consumo anual ya registrado. El selector de año solo cambia las series mensuales.")
+    evolution_panel(select(annual, campuses=chosen), "anio", "energia_anual_kwh", "kWh",
+                    "Consumo anual registrado", group="campus", decimals=0)
     st.divider()
     st.subheader(f"Detalle mensual por campus en {year}")
     st.caption("Cada panel tiene su propia escala. Para comparar consumos entre campus, usa la gráfica mensual común.")
@@ -114,6 +118,9 @@ def renewable(annual, chosen):
     )
     chart(f"env-{RENEWABLE}", title, displayed, RENEWABLE, unit, ANNUAL_FILE,
           reading=reading, limitation=notes, source=source)
+    st.caption("Ratio oficial: energía renovable generada / trabajadores, por año natural. No reconstruimos el denominador ni lo equiparamos a porcentaje renovable. Las variaciones son descriptivas: cada campus conserva su primera observación histórica como base aunque cambies el periodo visible; no se comparan como si sus bases fueran iguales. Los huecos no se enlazan interanualmente.")
+    evolution_panel(select(annual, campuses=chosen), "anio", RENEWABLE, unit, "Renovable por trabajador", group="campus",
+                    visible_periods=[2023, 2024, 2025] if period == "2023–2025" else None)
 
 
 def indirect_emissions(annual, chosen):
@@ -152,9 +159,11 @@ def indirect_emissions(annual, chosen):
             f"de los tres campus. Los ceros son valores declarados. {limitation} "
             f"Archivo preparado `{ANNUAL_FILE}`. [Fuente original de la UPV]({source})."
         )
-        st.dataframe(annual[["anio", "campus", INDIRECT]], hide_index=True, width="stretch",
+        st.dataframe(format_frame(annual[["anio", "campus", INDIRECT]]), hide_index=True, width="stretch",
                      column_config={"anio": "Año", "campus": "Campus",
-                                    INDIRECT: st.column_config.NumberColumn(unit, format="%.5f")})
+                                    INDIRECT: unit})
+    evolution_panel(select(annual, campuses=chosen), "anio", INDIRECT, unit,
+                    "Emisiones indirectas exploratorias", group="campus", decimals=5)
 
 
 def environment(annual):
@@ -166,6 +175,10 @@ def environment(annual):
                              format_func=INDICATOR_LABELS.__getitem__, key="indicator")
     with right:
         chosen = campus_selector("environment-campus")
+    if field in (INDIRECT, "emisiones_directas_tco2e_trabajador"):
+        st.info("Indicador exploratorio oficial por trabajador, presentado como serie independiente. "
+                "No es la comparación de emisiones absolutas frente a normalizadas excluida por SCRUM-60. "
+                "El ratio usa el denominador de trabajadores de la fuente; no disponemos de una serie independiente para reconstruirlo ni verificar toda su comparabilidad histórica.")
     if field == RENEWABLE:
         renewable(annual, chosen)
         return
@@ -181,6 +194,8 @@ def environment(annual):
     chart(f"env-{field}", title, select(annual, campuses=chosen), field, unit, ANNUAL_FILE,
           reading=reading, limitation=limitation,
           source=source)
+    evolution_panel(select(annual, campuses=chosen), "anio", field, unit,
+                    "Emisiones directas exploratorias", group="campus", decimals=5)
 
 
 def enrollment(data):

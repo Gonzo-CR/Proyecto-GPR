@@ -1,6 +1,8 @@
 """Figures built directly from the validated Sprint 2 tables."""
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
 
 from componentes.charts import COLORS
 
@@ -17,7 +19,10 @@ def style(fig, x_title, unit, height=390):
         hoverlabel=dict(bgcolor="#15382e", font_color="white"), hovermode="closest",
     )
     fig.update_xaxes(title=x_title, showgrid=False, automargin=True)
-    fig.update_yaxes(title=unit, gridcolor="#e7eeea", automargin=True)
+    decimals = 0 if "registros" in unit else 3 if "GWh" in unit else 2
+    fig.update_yaxes(title=unit, gridcolor="#e7eeea", automargin=True, tickformat=f",.{decimals}f")
+    if "Matrículas" in x_title or "matrículas" in x_title:
+        fig.update_xaxes(tickformat=",.0f")
     return fig
 
 
@@ -26,8 +31,9 @@ def course_figure(data, fields, unit, *, bars=False):
     fig = go.Figure()
     for (column, name), color in zip(fields, (GREEN, BLUE, ORANGE)):
         values = [None if pd.isna(v) else v for v in data[column]]
+        decimals = 0 if "registros" in unit else 3 if unit == "GWh" else 2
         options = dict(x=data.curso_academico.tolist(), y=values, name=name,
-                       hovertemplate=f"%{{x}}<br>{name}: %{{y:,.2f}} {unit}<extra></extra>")
+                       hovertemplate=f"%{{x}}<br>{name}: %{{y:,.{decimals}f}} {unit}<extra></extra>")
         if bars:
             fig.add_bar(**options, marker_color=color)
         else:
@@ -37,6 +43,29 @@ def course_figure(data, fields, unit, *, bars=False):
     if bars:
         fig.update_layout(barmode="group")
         fig.update_yaxes(rangemode="tozero")
+    return fig
+
+
+def variation_figure(data, fields, *, accumulated=False):
+    """One aligned panel per indicator; direction has neutral, explicit semantics."""
+    fig = make_subplots(rows=len(fields), cols=1, shared_xaxes=True,
+                        subplot_titles=[label for _, label in fields], vertical_spacing=.14)
+    for row, (field, label) in enumerate(fields, 1):
+        values = [None if pd.isna(v) else v for v in data[field]]
+        colors = [BLUE if v is not None and v > 0 else ORANGE if v is not None and v < 0 else "#687771" for v in values]
+        references = [str(data.curso_academico.iloc[0]) if accumulated else
+                      (str(data.curso_academico.iloc[i - 1]) if i else "Sin periodo anterior") for i in range(len(data))]
+        fig.add_bar(x=data.curso_academico.tolist(), y=values, name=label,
+                    marker_color=colors, showlegend=False, customdata=references,
+                    hovertemplate=f"%{{x}} · {label}<br>%{{y:+,.2f}} %<br>Referencia: %{{customdata}}<extra></extra>",
+                    row=row, col=1)
+        fig.add_hline(y=0, line_color="#486359", line_width=1.2, row=row, col=1)
+    style(fig, "Curso académico", "%", height=220 * len(fields))
+    fig.update_yaxes(title_text="%", tickformat="+,.2f", zeroline=False)
+    fig.update_xaxes(title_text=None, tickangle=-30, tickfont_size=11)
+    fig.update_xaxes(title_text="Curso académico · septiembre–agosto", row=len(fields), col=1)
+    fig.update_layout(margin=dict(l=12, r=16, t=35, b=35))
+    fig.update_annotations(xanchor="left", x=0, font_size=13)
     return fig
 
 

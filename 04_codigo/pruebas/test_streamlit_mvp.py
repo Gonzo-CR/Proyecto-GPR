@@ -16,6 +16,7 @@ from data import (
     read_annual_campus, read_enrollment, read_monthly_data, select,
 )
 from componentes.charts import figure
+from componentes.formato import format_frame
 from paginas.exploracion import INDICATORS, INDIRECT, RENEWABLE
 
 
@@ -197,9 +198,9 @@ class StreamlitMVPTests(unittest.TestCase):
         self.assertIn("| 2019 | 0 |", summary)
         self.assertNotIn("Gandia", summary)
         table = app.dataframe[0].value
-        pd.testing.assert_frame_equal(table, self.annual[["anio", "campus", INDIRECT]])
-        self.assertEqual(table[INDIRECT].isna().sum(), 9)
-        self.assertEqual(table[INDIRECT].eq(0).sum(), 19)
+        pd.testing.assert_frame_equal(table, format_frame(self.annual[["anio", "campus", INDIRECT]]))
+        self.assertEqual(table[INDIRECT].eq("—").sum(), 9)
+        self.assertEqual(table[INDIRECT].eq("0,00000").sum(), 19)
 
 
 if __name__ == "__main__":

@@ -184,7 +184,8 @@ class FinalAppTests(unittest.TestCase):
             self.assert_clean(app)
             self.assertEqual(len(app.get("plotly_chart")), count)
         monthly = app.dataframe[1].value
-        self.assertEqual(monthly["Previsión · kWh"].sum(), 49090662)
+        self.assertEqual(monthly["Previsión · kWh"].str.replace(".", "", regex=False).astype(int).sum(), 49090662)
+        self.assertEqual(monthly["Previsión · kWh"].iloc[0], "4.722.257")
 
     def test_enrollment_modes_and_statistics_filter(self):
         app = self.app("matriculas")

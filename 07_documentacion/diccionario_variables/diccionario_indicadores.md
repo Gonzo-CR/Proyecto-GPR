@@ -40,3 +40,30 @@ Los valores de SCRUM-58 están redondeados para publicación; el dataset académ
 conserva precisión del cociente. Las comprobaciones usan tolerancias de media
 unidad del último decimal publicado. Las gráficas no sustituyen nulos por cero.
 SCRUM-60 excluye la comparación absoluta/normalizada de emisiones.
+
+
+## Evolución dinámica en la web · 14/12/2026
+
+La UI calcula desde el dataset académico de precisión completa y los ratios
+oficiales por campus. Las tablas SCRUM-58/59 son controles y no se sobrescriben.
+
+| Campo de presentación | Unidad | Contrato |
+| --- | --- | --- |
+| `valor` | La del indicador | Valor numérico original, sin redondear para calcular |
+| `diferencia_absoluta` | La del indicador | Actual − anterior; solo con dos datos en periodos consecutivos |
+| `variacion_interanual_pct` | % | (Actual − anterior) / anterior × 100; no definido sin precedente, con hueco o denominador cero |
+| `variacion_acumulada_pct` | % | (Actual − base) / base × 100; base = primer dato no ausente del mismo indicador y campus |
+| `periodo_base`, `valor_base` | Periodo / unidad original | Referencia explícita por serie; cero no se sustituye por otra base |
+| `periodo_anterior` | Periodo | Precedente utilizado realmente en la comparación interanual |
+| `estado_interanual`, `estado_acumulada` | Texto | Motivo de ausencia o comparabilidad; no equivale a dato cero |
+
+El cambio acumulado no es la suma de porcentajes interanuales. Los porcentajes se
+redondean solo al mostrarlos, a dos decimales; los CSV descargables de los gráficos
+conservan precisión. El formato español usa punto de miles y coma decimal:
+47.047.043 kWh = 47,047043 GWh, mostrado como 47,047 GWh. Las tablas numéricas de
+pantalla son copias formateadas y no modifican las fuentes.
+
+En renovables, cambiar el periodo visible no rebasa el histórico de cada campus;
+las bases pueden ser distintas y se muestran. Las variaciones de emisiones son
+solo exploratorias: no acreditan comparabilidad histórica del denominador ni
+reactivan la comparación descartada en SCRUM-60.

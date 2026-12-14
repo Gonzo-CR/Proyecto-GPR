@@ -54,7 +54,7 @@ Consulta el [README del dashboard](06_dashboard/README.md), el
 la [auditoría de resultados](08_entregas/entrega_final/AUDITORIA_RESULTADOS_WEB.md).
 La [guía de ejecución y publicación](08_entregas/entrega_final/GUIA_EJECUCION_Y_DESPLIEGUE.md)
 contiene los prerrequisitos de la suite completa y los pasos para conservar
-[la misma URL publicada](https://upv-green-campus-gpr.streamlit.app/).
+[la misma URL publicada](https://proyecto-gpr-green-campus.streamlit.app/).
 
 Los cursos académicos no se equiparan a años naturales. Los ratios oficiales
 por superficie no permiten inferir superficies compatibles sin verificación.
@@ -75,3 +75,10 @@ Se trabaja en ramas y con revisión: [CONTRIBUTING.md](CONTRIBUTING.md).
 La rama de integración es `SCRUM-NN-Sprint-2`; la rama realmente conectada a
 Streamlit debe comprobarse en su panel antes de incorporar cambios de producción.
 No se deduce a partir de que `main` sea la rama principal.
+
+
+La [auditoría final del 14/12/2026](08_entregas/auditoria_final_20261214/INFORME_AUDITORIA.md)
+incorpora porcentajes interanuales y acumulados dinámicos, tablas anuales y
+formato español. Sus cambios se presentan mediante una rama de revisión y un PR; la fusión y
+publicación quedan pendientes del equipo. Consultar el informe para distinguirlos
+de la versión actualmente publicada.

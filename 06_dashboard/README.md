@@ -75,3 +75,28 @@ no se toma como configuración actual comprobada.
 
 Trazabilidad: SCRUM-78/79/80/95/97 y resultados SCRUM-58/59/65/70/74/81.
 La aplicación y las pruebas no modifican estados de Jira.
+
+
+## Auditoría de evolución anual · 14/12/2026
+
+La URL vigente confirmada por el equipo es
+<https://proyecto-gpr-green-campus.streamlit.app/>. La dirección anterior conserva
+otra versión; no debe utilizarse para evaluar este producto final.
+
+La evolución muestra diferencias absolutas, variaciones interanuales y acumuladas
+calculadas dinámicamente desde el indicador con su precisión disponible. Cada
+campus conserva su propia base. Los huecos interrumpen la comparación interanual
+y una base cero hace que el porcentaje no esté definido. Las tablas se adaptan
+a tarjetas en móvil y los colores indican dirección, sin valorar el cambio.
+
+`evolucion.py` contiene las fórmulas; `componentes/evolucion.py` las tablas y
+señales de dirección; `componentes/formato.py` aplica el formato español sin
+alterar los datos numéricos. Los CSV de SCRUM-58/59 permanecen como controles.
+Las emisiones por trabajador se identifican como series exploratorias
+independientes. Se ofrecen descargas de datos agregados para reproducir los
+resultados sin acceso al repositorio privado.
+
+Las pruebas de navegador añaden tablet (768×1024), variación acumulada,
+tabla por indicador y descarga CSV a los controles previos. Evidencias y límites:
+[informe de auditoría](../08_entregas/auditoria_final_20261214/INFORME_AUDITORIA.md)
+y [comparación visual](../08_entregas/auditoria_final_20261214/COMPARACION_VISUAL.md).

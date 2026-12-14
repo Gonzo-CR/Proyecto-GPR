@@ -1,0 +1,87 @@
+[
+  {
+    "url": "https://commons.wikimedia.org/wiki/File:UPV_Campus_Vera_desde_el_Aire_este_a_oeste.jpg",
+    "status": 200,
+    "final_url": "https://commons.wikimedia.org/wiki/File:UPV_Campus_Vera_desde_el_Aire_este_a_oeste.jpg",
+    "content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "url": "https://creativecommons.org/licenses/by/3.0/",
+    "status": 200,
+    "final_url": "https://creativecommons.org/licenses/by/3.0/",
+    "content_type": "text/html"
+  },
+  {
+    "url": "https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/",
+    "status": "referencia_privada_de_equipo"
+  },
+  {
+    "url": "https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-61_hallazgos_consolidados.md",
+    "status": "existe_en_repositorio_privado",
+    "path": "05_resultados/analisis/SCRUM-61_hallazgos_consolidados.md"
+  },
+  {
+    "url": "https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-65_relaciones_indicadores.md",
+    "status": "existe_en_repositorio_privado",
+    "path": "05_resultados/analisis/SCRUM-65_relaciones_indicadores.md"
+  },
+  {
+    "url": "https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-70_prevision_energia.md",
+    "status": "existe_en_repositorio_privado",
+    "path": "05_resultados/analisis/SCRUM-70_prevision_energia.md"
+  },
+  {
+    "url": "https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-74_interpretacion_limitaciones_dashboard.md",
+    "status": "existe_en_repositorio_privado",
+    "path": "05_resultados/analisis/SCRUM-74_interpretacion_limitaciones_dashboard.md"
+  },
+  {
+    "url": "https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/tablas/SCRUM-58_comparacion_absoluta_normalizada.csv",
+    "status": "existe_en_repositorio_privado",
+    "path": "05_resultados/tablas/SCRUM-58_comparacion_absoluta_normalizada.csv"
+  },
+  {
+    "url": "https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/tablas/SCRUM-59_revision_2025.csv",
+    "status": "existe_en_repositorio_privado",
+    "path": "05_resultados/tablas/SCRUM-59_revision_2025.csv"
+  },
+  {
+    "url": "https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/tablas/SCRUM-59_superficie_2019_2024.csv",
+    "status": "existe_en_repositorio_privado",
+    "path": "05_resultados/tablas/SCRUM-59_superficie_2019_2024.csv"
+  },
+  {
+    "url": "https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/07_documentacion/metodologia/SCRUM-59_consumo_por_superficie.md",
+    "status": "existe_en_repositorio_privado",
+    "path": "07_documentacion/metodologia/SCRUM-59_consumo_por_superficie.md"
+  },
+  {
+    "url": "https://upvtransparent.upv.es/es/dataset/numero-alumnos-matriculados",
+    "status": "no_verificable",
+    "reason": "<urlopen error timed out>"
+  },
+  {
+    "url": "https://www.upv.es/contenidos/PORTRANSV4/info/1157767normalv.html",
+    "status": 200,
+    "final_url": "https://www.upv.es/contenidos/PORTRANSV4/info/1157767normalv.html",
+    "content_type": "text/html; charset=ISO-8859-1"
+  },
+  {
+    "url": "https://www.upv.es/contenidos/PORTRANSV4/info/1157852normalc.html",
+    "status": 200,
+    "final_url": "https://www.upv.es/contenidos/PORTRANSV4/info/1157852normalc.html",
+    "content_type": "text/html; charset=ISO-8859-1"
+  },
+  {
+    "url": "https://www.upv.es/entidades/amapuoc/download/21605/",
+    "status": 200,
+    "final_url": "https://www.upv.es/entidades/amapuoc/download/21605/",
+    "content_type": "application/pdf"
+  },
+  {
+    "url": "https://www.upv.es/entidades/amapuoc/hc2019/",
+    "status": 200,
+    "final_url": "https://www.upv.es/entidades/amapuoc/hc2019/",
+    "content_type": "text/html; charset=UTF-8"
+  }
+]

@@ -1,0 +1,447 @@
+{
+  "date_madrid": "2026-12-14T16:02:14.976231+01:00",
+  "browser": "Chrome",
+  "url": "http://127.0.0.1:8514",
+  "routes": [
+    {
+      "route": "/",
+      "viewport": "1920x1080",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/inicio_1920x1080.jpg"
+    },
+    {
+      "route": "/energia",
+      "viewport": "1920x1080",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/energia_1920x1080.jpg"
+    },
+    {
+      "route": "/campus",
+      "viewport": "1920x1080",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/campus_1920x1080.jpg"
+    },
+    {
+      "route": "/ambiente",
+      "viewport": "1920x1080",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/ambiente_1920x1080.jpg"
+    },
+    {
+      "route": "/matriculas",
+      "viewport": "1920x1080",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/matriculas_1920x1080.jpg"
+    },
+    {
+      "route": "/fuentes",
+      "viewport": "1920x1080",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/fuentes_1920x1080.jpg"
+    },
+    {
+      "route": "/hoja-de-ruta",
+      "viewport": "1920x1080",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/hoja-de-ruta_1920x1080.jpg"
+    },
+    {
+      "route": "/",
+      "viewport": "1366x768",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/inicio_1366x768.jpg"
+    },
+    {
+      "route": "/energia",
+      "viewport": "1366x768",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/energia_1366x768.jpg"
+    },
+    {
+      "route": "/campus",
+      "viewport": "1366x768",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/campus_1366x768.jpg"
+    },
+    {
+      "route": "/ambiente",
+      "viewport": "1366x768",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/ambiente_1366x768.jpg"
+    },
+    {
+      "route": "/matriculas",
+      "viewport": "1366x768",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/matriculas_1366x768.jpg"
+    },
+    {
+      "route": "/fuentes",
+      "viewport": "1366x768",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/fuentes_1366x768.jpg"
+    },
+    {
+      "route": "/hoja-de-ruta",
+      "viewport": "1366x768",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/hoja-de-ruta_1366x768.jpg"
+    },
+    {
+      "route": "/",
+      "viewport": "1280x720",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/inicio_1280x720.jpg"
+    },
+    {
+      "route": "/energia",
+      "viewport": "1280x720",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/energia_1280x720.jpg"
+    },
+    {
+      "route": "/campus",
+      "viewport": "1280x720",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/campus_1280x720.jpg"
+    },
+    {
+      "route": "/ambiente",
+      "viewport": "1280x720",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/ambiente_1280x720.jpg"
+    },
+    {
+      "route": "/matriculas",
+      "viewport": "1280x720",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/matriculas_1280x720.jpg"
+    },
+    {
+      "route": "/fuentes",
+      "viewport": "1280x720",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/fuentes_1280x720.jpg"
+    },
+    {
+      "route": "/hoja-de-ruta",
+      "viewport": "1280x720",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/hoja-de-ruta_1280x720.jpg"
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/inicio_768x1024.jpg"
+    },
+    {
+      "route": "/energia",
+      "viewport": "768x1024",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/energia_768x1024.jpg"
+    },
+    {
+      "route": "/campus",
+      "viewport": "768x1024",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/campus_768x1024.jpg"
+    },
+    {
+      "route": "/ambiente",
+      "viewport": "768x1024",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/ambiente_768x1024.jpg"
+    },
+    {
+      "route": "/matriculas",
+      "viewport": "768x1024",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/matriculas_768x1024.jpg"
+    },
+    {
+      "route": "/fuentes",
+      "viewport": "768x1024",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/fuentes_768x1024.jpg"
+    },
+    {
+      "route": "/hoja-de-ruta",
+      "viewport": "768x1024",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/hoja-de-ruta_768x1024.jpg"
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/inicio_390x844.jpg"
+    },
+    {
+      "route": "/energia",
+      "viewport": "390x844",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/energia_390x844.jpg"
+    },
+    {
+      "route": "/campus",
+      "viewport": "390x844",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/campus_390x844.jpg"
+    },
+    {
+      "route": "/ambiente",
+      "viewport": "390x844",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/ambiente_390x844.jpg"
+    },
+    {
+      "route": "/matriculas",
+      "viewport": "390x844",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/matriculas_390x844.jpg"
+    },
+    {
+      "route": "/fuentes",
+      "viewport": "390x844",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/fuentes_390x844.jpg"
+    },
+    {
+      "route": "/hoja-de-ruta",
+      "viewport": "390x844",
+      "navigation": "passed",
+      "direct": "passed",
+      "reload": "passed",
+      "capture": "CAPTURAS/hoja-de-ruta_390x844.jpg"
+    }
+  ],
+  "interaction_groups": [
+    {
+      "viewport": "1920x1080",
+      "group": "energy_all_modes_year_and_hover",
+      "result": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "group": "campus_surface_empty_and_monthly",
+      "result": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "group": "environment_all_indicators",
+      "result": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "group": "enrollment_all_modes_statistics",
+      "result": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "group": "source_csv_download",
+      "result": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "group": "source_expanders_home_history_legacy",
+      "result": "passed"
+    },
+    {
+      "viewport": "1366x768",
+      "group": "energy_all_modes_year_and_hover",
+      "result": "passed"
+    },
+    {
+      "viewport": "1366x768",
+      "group": "campus_surface_empty_and_monthly",
+      "result": "passed"
+    },
+    {
+      "viewport": "1366x768",
+      "group": "environment_all_indicators",
+      "result": "passed"
+    },
+    {
+      "viewport": "1366x768",
+      "group": "enrollment_all_modes_statistics",
+      "result": "passed"
+    },
+    {
+      "viewport": "1366x768",
+      "group": "source_csv_download",
+      "result": "passed"
+    },
+    {
+      "viewport": "1366x768",
+      "group": "source_expanders_home_history_legacy",
+      "result": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "group": "energy_all_modes_year_and_hover",
+      "result": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "group": "campus_surface_empty_and_monthly",
+      "result": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "group": "environment_all_indicators",
+      "result": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "group": "enrollment_all_modes_statistics",
+      "result": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "group": "source_csv_download",
+      "result": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "group": "source_expanders_home_history_legacy",
+      "result": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "group": "energy_all_modes_year_and_hover",
+      "result": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "group": "campus_surface_empty_and_monthly",
+      "result": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "group": "environment_all_indicators",
+      "result": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "group": "enrollment_all_modes_statistics",
+      "result": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "group": "source_csv_download",
+      "result": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "group": "source_expanders_home_history_legacy",
+      "result": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "group": "energy_all_modes_year_and_hover",
+      "result": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "group": "campus_surface_empty_and_monthly",
+      "result": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "group": "environment_all_indicators",
+      "result": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "group": "enrollment_all_modes_statistics",
+      "result": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "group": "source_csv_download",
+      "result": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "group": "source_expanders_home_history_legacy",
+      "result": "passed"
+    }
+  ],
+  "errors": [],
+  "browser_version": "159.0.8154.59",
+  "capture_count": 206,
+  "capture_bytes": 9894679,
+  "passed_route_cases": 35,
+  "passed_interaction_groups": 30,
+  "failed": 0,
+  "skipped": 0
+}
