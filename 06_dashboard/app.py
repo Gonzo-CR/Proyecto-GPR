@@ -1,4 +1,4 @@
-"""Entry point for the Sprint 1 dashboard."""
+"""Entry point for the final GPR dashboard."""
 import pandas as pd
 import streamlit as st
 
@@ -13,7 +13,7 @@ pages = {
     "ambiente": st.Page("vistas/ambiente.py", title="Medio ambiente"),
     "matriculas": st.Page("vistas/matriculas.py", title="Matrículas"),
     "fuentes": st.Page("vistas/fuentes.py", title="Fuentes"),
-    "hoja-de-ruta": st.Page("vistas/hoja-de-ruta.py", title="Próximos pasos"),
+    "hoja-de-ruta": st.Page("vistas/hoja-de-ruta.py", title="Resultados y conclusiones"),
 }
 active = st.navigation(list(pages.values()), position="hidden")
 

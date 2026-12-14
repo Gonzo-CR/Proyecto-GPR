@@ -1,0 +1,18 @@
+{
+  "subset_repeated_after_source_note": {
+    "tests_run": 28,
+    "passed": 28,
+    "failed": 0
+  },
+  "source_transparency_repeated": {
+    "tests_run": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "originals_unchanged": 112,
+  "processed_and_analysis_diff": [],
+  "documentation_links": [],
+  "commits_created": 0,
+  "pushes": 0,
+  "merges": 0
+}

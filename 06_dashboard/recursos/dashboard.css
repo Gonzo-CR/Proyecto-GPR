@@ -90,3 +90,42 @@
   .coverage dd { font-size: .95rem; }
   .view-heading { padding-bottom: .5rem; }
 }
+
+/* Final results reuse the green palette and stay readable on narrow screens. */
+.st-key-site-nav a { text-decoration: none; }
+.st-key-result-cards [data-testid="stMetric"] { background: white; border-top: 2px solid #91ae9e;
+  padding: .8rem 1rem; }
+[data-testid="stMetricLabel"] p { white-space: normal; }
+[data-testid="stMetricValue"] { overflow-wrap: anywhere; }
+
+/* Direction is descriptive: neither increase nor decrease implies a verdict. */
+.change-badge { display: inline-block; font-size: .82rem; font-weight: 650;
+  border-radius: 4px; padding: .2rem .45rem; line-height: 1.45; }
+.change-up { background: #e8f0f7; color: #204e70; }
+.change-down { background: #f8eee3; color: #834114; }
+.change-neutral { background: #edf0ed; color: #46564e; }
+.change-summary { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin: .4rem 0 .7rem; }
+.change-summary > div { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.change-summary span + span { color: #486359; font-size: .8rem; }
+.change-summary.compact { display: grid; padding: 0 .4rem .8rem; gap: .5rem; }
+.evolution-table-wrap { max-width: 100%; margin: .3rem 0 1.2rem; }
+.evolution-table { border-collapse: collapse; width: 100%; background: white;
+  font-variant-numeric: tabular-nums; font-size: .88rem; }
+.evolution-table caption { color: #173c30; font-weight: 650; text-align: left;
+  padding: .65rem .8rem; border-top: 2px solid #91ae9e; background: #eef3ec; }
+.evolution-table th, .evolution-table td { border-bottom: 1px solid #e1e8e2;
+  padding: .6rem .75rem; text-align: right; vertical-align: middle; }
+.evolution-table th { font-size: .8rem; color: #365447; background: #f4f7f2; }
+.evolution-table td:first-child, .evolution-table th:first-child { text-align: left; }
+.evolution-table tbody tr:nth-child(even) { background: #fafcf9; }
+@media (max-width: 640px) {
+  .evolution-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .evolution-table, .evolution-table tbody, .evolution-table tr { display: block; }
+  .evolution-table tr { border: 1px solid #d6e0d8; border-top: 0; padding: .4rem .7rem; }
+  .evolution-table td { display: flex; justify-content: space-between; align-items: center;
+    gap: .7rem; text-align: right; padding: .4rem 0; border: 0; }
+  .evolution-table td::before { content: attr(data-label); text-align: left; color: #486359;
+    font-size: .78rem; max-width: 49%; }
+  .evolution-table td:first-child { font-weight: 650; }
+  .evolution-table .change-badge { max-width: 60%; overflow-wrap: anywhere; }
+}

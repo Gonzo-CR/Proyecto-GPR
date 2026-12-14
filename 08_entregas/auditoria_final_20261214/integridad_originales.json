@@ -1,0 +1,562 @@
+[
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_directas_complementarias/emisiones_directas_2015.csv",
+    "sha256": "b2ddc0ff913f662cc021e31f41e87d6afbdec3c8265d3b492d142ab3055ca491",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_directas_complementarias/emisiones_directas_2016.csv",
+    "sha256": "77f1ef5c42e3a8e4802132406f3085b7f8ebffa1aef9fdb5962817e82a97fb5d",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_directas_complementarias/emisiones_directas_2017.csv",
+    "sha256": "f3cbbf0091d51e239a8191da90f2441463ecd7fc8c1c62825a576cc77626f09e",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_directas_complementarias/emisiones_directas_2018.csv",
+    "sha256": "5235fc53c8ce8eeee97e3f63f6b0d83e74d1d5cc013f3637966f769ba64982c5",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_directas_complementarias/emisiones_directas_2019.csv",
+    "sha256": "3d50dca07162637863bfbaa64ed7868746d2bcd8c907ae18a9110b0b72daf977",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_directas_complementarias/emisiones_directas_2020.csv",
+    "sha256": "1b77832aa1ff67e85948090af9e31ac683b68514bd6d61dd96479373840ea682",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_directas_complementarias/emisiones_directas_2021.csv",
+    "sha256": "27ed6789f4042219f35f91a3011835429ae8fb962f335826b44e318bc970ebe5",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_directas_complementarias/emisiones_directas_2022.csv",
+    "sha256": "e4ae893177ed720af418c3fd17f72284b689f8ee927e6fbc44e3ea8a1bb2a85f",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_directas_complementarias/emisiones_directas_2023.csv",
+    "sha256": "30e35da818130272881fcf2ac5113bbb2e2678884c2a02985a08cf3b61dd602e",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_directas_complementarias/emisiones_directas_2024.csv",
+    "sha256": "7f48da3433980762e2b48556423c1a1cbc1b9ec1d6a5b004f0c6e21a273a2b4c",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_directas_complementarias/emisiones_directas_2025.csv",
+    "sha256": "6be0bb5ca6a55bc5a222580a7dff938b1d02b191c276a186eb177d696d11fe13",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_indirectas/emisiones_indirectas_2018.csv",
+    "sha256": "80ef88a54d749b1661b7848e08db3bbf74fdb7f0c1105d8d07b2f941df3ffa3a",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_indirectas/emisiones_indirectas_2019.csv",
+    "sha256": "2fb574be510d1655d86a2523940598135db98b5702f33c71ff7e53a6c22369de",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_indirectas/emisiones_indirectas_2020.csv",
+    "sha256": "3095253c66ea46791197c4cac1a8508ea1f153585ea55b397c9c0de338067055",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_indirectas/emisiones_indirectas_2021.csv",
+    "sha256": "d58bbf619988efe2f0a487fe6404470936367e1dc8d4ba78908dcc9bf65c49af",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_indirectas/emisiones_indirectas_2022.csv",
+    "sha256": "2cd5f94003eaf0330825b5b6f199df1052afc8a2bfbe87c60f3f38f7a020c69e",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_indirectas/emisiones_indirectas_2023.csv",
+    "sha256": "b13337c44896a89b22a4333f6d8035afa2c3ce0d0149dfccbc6560d7d222a144",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_indirectas/emisiones_indirectas_2024.csv",
+    "sha256": "823905d7f01bcfb803e3e3e1eec8e5ac95eb611d1c6f4053c8405df35d892137",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/emisiones/emisiones_indirectas/emisiones_indirectas_2025.csv",
+    "sha256": "6d092f66c0fbd6f37a8e5ccb3b60d3a884d28b69187d0da71cbac245cf893a72",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_campus/energia_anual_campus_2015.csv",
+    "sha256": "b4f7c657f3072ffb9fb8b5bf9f8a1affde9b72ad4ffb51746cb198d6659a133b",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_campus/energia_anual_campus_2016.csv",
+    "sha256": "a1144dc7b765867dc9832f23012d629ca551362f2228f03465487d4472a0e7c4",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_campus/energia_anual_campus_2017.csv",
+    "sha256": "211f047c38f6abec71b6f083ad234367687c23e59580c996ca3a527ca0c4061a",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_campus/energia_anual_campus_2018.csv",
+    "sha256": "0ee127447252cb23345019fbb70c134829b74d17bb8a81ea49bd0f26025fdc50",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_campus/energia_anual_campus_2019.csv",
+    "sha256": "409f82a8c99b5e67db0f574ea17d51daab7afafea70eec4c0dcbed84f5f6c775",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_campus/energia_anual_campus_2020.csv",
+    "sha256": "c515bd93d564768ddd050c6fe22514e2450d97cf31e55af6db4a18e49fdad54e",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_campus/energia_anual_campus_2021.csv",
+    "sha256": "2d4b4acc477c1f34db823c14102c87eba564b50ae9f5f3b094ba8a606f7094e5",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_campus/energia_anual_campus_2022.csv",
+    "sha256": "7a40cb686ed22e1bf6462b296ca35db4239fe6be0b8b5662f9f5d30de80ace81",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_campus/energia_anual_campus_2023.csv",
+    "sha256": "037ef7fadb424c660889529dc36e01823cd969676dcc230d0e26cb2b8c3226a8",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_campus/energia_anual_campus_2024.csv",
+    "sha256": "8c33a7e5ec79f87f8b2bc44ddd7b073959781557c65f82a7ae573cc37a3a413e",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_campus/energia_anual_campus_2025.csv",
+    "sha256": "d74207c9cdcdb35b3d4a143d09b0a5f4a7744590c8dea3d7e4cf64c8bd39570a",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_upv/energia_anual_upv_2015.csv",
+    "sha256": "3e1f0247b9a2375f989e727ad3a97c6089c815cf88e65ae6601c308bf640e981",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_upv/energia_anual_upv_2016.csv",
+    "sha256": "60871543eca97dd35bb16e820cb294fd0678f292e3a26c51e884da0d4bda4326",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_upv/energia_anual_upv_2017.csv",
+    "sha256": "cb732b2a93bf980906a7818e59673787ed34ba39e2ec0cafdc6ba716dfabb836",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_upv/energia_anual_upv_2018.csv",
+    "sha256": "c2abd570265c61ec7806acb45f7fb6256bb6b63ab4df393a162b123e30f55f64",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_upv/energia_anual_upv_2019.csv",
+    "sha256": "ef61d9afba15a4dadc05d06e84a9604601ad9f7082ebbea70ee1bc005a752890",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_upv/energia_anual_upv_2020.csv",
+    "sha256": "8b3a616301a65124962086ae4de76ee3ab8b6790e9fb2933518f40f06f924871",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_upv/energia_anual_upv_2021.csv",
+    "sha256": "97e7d4089eb0cd7fa93eb6baf42a61e2311efa758282c751bad13c72c3d2fe39",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_upv/energia_anual_upv_2022.csv",
+    "sha256": "5e46eb7e464487ca3486f391f233da1fe033ad709447bfa1e692f29d99e9f6cd",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_upv/energia_anual_upv_2023.csv",
+    "sha256": "9f8ab9ea958e0ad60e86c26899562281ec3cfce7a0f0592bfd30e75b8ba10d5e",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_upv/energia_anual_upv_2024.csv",
+    "sha256": "28d302acffca222003797a1bd5b61b4f8df17167609e48c24e9f2f3bbd9b98ce",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_anual_upv/energia_anual_upv_2025.csv",
+    "sha256": "1b598f012619c804a59dba46e620eb55eef444ac1f5d712105155c331a9ec82b",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_campus/energia_mensual_campus_2015.csv",
+    "sha256": "ab3e242909fc1f338738e3bd9578f175363f3675370c9d80d959e70aa968e236",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_campus/energia_mensual_campus_2016.csv",
+    "sha256": "d8d14156508e970e47792c67c5b8e77457a926344d005106694f68cebb204133",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_campus/energia_mensual_campus_2017.csv",
+    "sha256": "6488749b2c6b2224e17d8699ea04fe6bfb628cb685b7be09e9d6d70832af474a",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_campus/energia_mensual_campus_2018.csv",
+    "sha256": "195e9339f6b7521b9cc0bf24cf2a57e11ab2a054070513a4b23f453b7b5c4c21",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_campus/energia_mensual_campus_2019.csv",
+    "sha256": "acb1807cb1da4cb9ebb631b0bcbc06a7ffb16c99116a54e24dfe9aa34d7871bd",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_campus/energia_mensual_campus_2020.csv",
+    "sha256": "a69dc6a2166290f513e229bd40c1a27bfc059a715422e7ab5ab2ce4e35db440a",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_campus/energia_mensual_campus_2021.csv",
+    "sha256": "df4168cc410a03c12b7d7ecb8fa279869805883b721c6ba1304ae9e9f4e3be2f",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_campus/energia_mensual_campus_2022.csv",
+    "sha256": "84e5bc1019997f99b4d5869dbe21f5b7dbb1e4f5194af6a6e7801dc2a93a077e",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_campus/energia_mensual_campus_2023.csv",
+    "sha256": "a0d8b424f212a10d49f05b17f892c0a4776c08df2425ef35e5497de37b819f85",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_campus/energia_mensual_campus_2024.csv",
+    "sha256": "4758602d49c13775b7ac08732cc49dd440db6516c2cbb05580f460148ee9dea1",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_campus/energia_mensual_campus_2025.csv",
+    "sha256": "6821e965cbc52cc22f10618d40a8d942012f271c3424a2d0ad8505d7701cea52",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_upv/energia_mensual_upv_2015.csv",
+    "sha256": "943ce29aad61fe09eb744fd1e59b7c7f34f43bce672d6c239d7077a04c437f14",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_upv/energia_mensual_upv_2016.csv",
+    "sha256": "a413ec189328e0b4e83719e60f5d7f8c7589fd1a5ee70a3760a42d426ef0bf47",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_upv/energia_mensual_upv_2017.csv",
+    "sha256": "5a35f546d34012a7c47fb33ecdca4a50c860aff6ad94790cbe154c579b49652d",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_upv/energia_mensual_upv_2018.csv",
+    "sha256": "477b13484b55d4407573eed44d4b56fc04e8541d63037ca3e2421e3d7e4836bf",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_upv/energia_mensual_upv_2019.csv",
+    "sha256": "2a7ab8b6086192672867b37f2160f79ac58a0d233638cf1d49eb995522c33963",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_upv/energia_mensual_upv_2020.csv",
+    "sha256": "74f5a67bfd9d40a58cf70fad207f0c145b97946a4975b9490e03309be93d82a9",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_upv/energia_mensual_upv_2021.csv",
+    "sha256": "a7f521adaabc7524e9d16562ddc4be63e6ab209df283410974c889e40d687252",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_upv/energia_mensual_upv_2022.csv",
+    "sha256": "837165258b7a0bece36510fa2d643d496dec6913d53e1c77b4364b91856dee9e",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_upv/energia_mensual_upv_2023.csv",
+    "sha256": "d7e9ac185d2375a5406fc7d926e63d6a6e7be983d58971ff49f76562a54ce8a6",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_upv/energia_mensual_upv_2024.csv",
+    "sha256": "4067a49ac61d31d91bc6481a62d0eeda1c9ef9918315f75a075374f992b2dd73",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_mensual_upv/energia_mensual_upv_2025.csv",
+    "sha256": "bfadd79df3ecd2fa080f7c3260837f14502e81228236a74e0299ceefb94d1a48",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_total_por_superficie/energia_total_por_superficie_2019.csv",
+    "sha256": "92bfca12fc16181d73312a8fb34c1f027c3f029c8f1abd0dfb6d9755d599099c",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_total_por_superficie/energia_total_por_superficie_2020.csv",
+    "sha256": "76081afebe4fcd0a27a9244b3843ddc87c9b720422228db451a8bf69126ca137",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_total_por_superficie/energia_total_por_superficie_2021.csv",
+    "sha256": "50c963082cd4afb5e14863ccd8f1e973a437414183c865cb7c08f667b3bfb037",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_total_por_superficie/energia_total_por_superficie_2022.csv",
+    "sha256": "c8ef5057b5403be94b016a18150c18b41bf8f9107d81d38fece9126692d094de",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_total_por_superficie/energia_total_por_superficie_2023.csv",
+    "sha256": "7bf2029ebebcdace12a476c1d4266567b839521df79abf3452fed9da99b750e6",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_total_por_superficie/energia_total_por_superficie_2024.csv",
+    "sha256": "45166b10de0cb1545277e633454e4165a411cfe4a6954a82b664693e02cdd4da",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/consumo_total_por_superficie/energia_total_por_superficie_2025.csv",
+    "sha256": "a37853144ec426f6b68b5833eb1bd8d3df9b117411f5485bdce38ee8f155067f",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_red_por_superficie/energia_red_por_superficie_2015.csv",
+    "sha256": "91ca4252bef7ae792f7208567f84233cd5f3451b06aae96e8192112820206e2f",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_red_por_superficie/energia_red_por_superficie_2016.csv",
+    "sha256": "1d586d5d64612012257cd2788ad8609952e5b0e5664c3a8dd25313420495417f",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_red_por_superficie/energia_red_por_superficie_2017.csv",
+    "sha256": "2cdac56864475508a90d92a1954c8937740d7576389ec5ee1fbd4349f60b915b",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_red_por_superficie/energia_red_por_superficie_2018.csv",
+    "sha256": "fe40fd86b889dedd1b9fb5fb1084fa37208660ca7abbc070608b69d008d84618",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_red_por_superficie/energia_red_por_superficie_2019.csv",
+    "sha256": "a5f6c898274013f62785b9735a6e627da90c7d88d57ddd81e835cc0b36a4d34a",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_red_por_superficie/energia_red_por_superficie_2020.csv",
+    "sha256": "df020e39af44fe8b9034bddf20c3c2f760f1d0b9f1e87a8316a0eac7a7a15477",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_red_por_superficie/energia_red_por_superficie_2021.csv",
+    "sha256": "6e3adc49e4a192de26e099387b3bae06e4c3d61bee84255041189fa9ede98db9",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_red_por_superficie/energia_red_por_superficie_2022.csv",
+    "sha256": "226f469607f857b81eb3da89283817fb27833444c992e640839d1aacfd23672b",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_red_por_superficie/energia_red_por_superficie_2023.csv",
+    "sha256": "17c745bc73729f94b14a1b90cb8f828881a0a9b3e7b0b52ec8961312235e95ac",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_red_por_superficie/energia_red_por_superficie_2024.csv",
+    "sha256": "fdaf76a75799cd557cdf028d0c78950f8c68b3ee1b74d529beb821d93956aa39",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_red_por_superficie/energia_red_por_superficie_2025.csv",
+    "sha256": "f9e18269ad0c107a9642c4be358915915c792c5497f775a76b3cf99bad45bc80",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_renovable_por_trabajador/energia_renovable_por_trabajador_2015.csv",
+    "sha256": "37969e430e220850e64f9577229f90b33ee4f7aec2170a445790b36a09355bf4",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_renovable_por_trabajador/energia_renovable_por_trabajador_2016.csv",
+    "sha256": "dedec53202f6db47ff28194fb595d05c2d4763e00cb2008bde7f21ddd4c81272",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_renovable_por_trabajador/energia_renovable_por_trabajador_2017.csv",
+    "sha256": "3e7600b7fc121f4c27bcfd9cf9b356ff44a497c7e6f4a002570ba4bb39e074d4",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_renovable_por_trabajador/energia_renovable_por_trabajador_2018.csv",
+    "sha256": "b91f7e8759a3dcad7c4f3bcfe7b1934d7d7023b9aefe1e90349493cb3af5e4bb",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_renovable_por_trabajador/energia_renovable_por_trabajador_2019.csv",
+    "sha256": "84aef47cc3517ee9771963a7309677cdb6ab70d5e3b4f05bae69372ff93f7b18",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_renovable_por_trabajador/energia_renovable_por_trabajador_2020.csv",
+    "sha256": "c6e34f8d36626214518428fb784ee94ee43ad83e6554d1f368125d5527e92876",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_renovable_por_trabajador/energia_renovable_por_trabajador_2021.csv",
+    "sha256": "6ff1387d19225c48e1dbe465d3130da45965757122df67de5d6d5b2e796925e0",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_renovable_por_trabajador/energia_renovable_por_trabajador_2022.csv",
+    "sha256": "a09614c471474165f72dee3bd7ee8b1d11eec6dc2bad9a32dd43a24b41cf69c3",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_renovable_por_trabajador/energia_renovable_por_trabajador_2023.csv",
+    "sha256": "bec0d520888ecaf52aaed35cde6176293176829ebe85f921e2e9b29e7ba778d0",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_renovable_por_trabajador/energia_renovable_por_trabajador_2024.csv",
+    "sha256": "7ef8bac6dc7e8ed731bdd553064eb0cceb29709d98c9b052c82ac8462acf0d25",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/energia/energia_renovable_por_trabajador/energia_renovable_por_trabajador_2025.csv",
+    "sha256": "f1616e1fe02adc416526857a51b65086bc77446f7ea2000fe719b2733b61ed25",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/alumnos_matriculados/alumnos_matriculados_2015_2016.csv",
+    "sha256": "8f76e5c639ca3e9589662c0e6a47e43435712b38f2043e7183ebf386b12b04cd",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/alumnos_matriculados/alumnos_matriculados_2016_2017.csv",
+    "sha256": "33b070c764c1cb3958fb1d43b4617f7d91693af71faa53fff6e2ddb970e07f87",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/alumnos_matriculados/alumnos_matriculados_2017_2018.csv",
+    "sha256": "f7d75c7207318ca05d472005606d1aec008f5fdf6909acbf2e2a8d739c83f9d0",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/alumnos_matriculados/alumnos_matriculados_2018_2019.csv",
+    "sha256": "e657a041b0ac177093b2a18f0da0fe96255f197668492be6e1450d2e93d94a25",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/alumnos_matriculados/alumnos_matriculados_2019_2020.csv",
+    "sha256": "cb42c7d9ce7048b16386da4781809889bd54134c5a7d3f478dbcc83f7a5b804b",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/alumnos_matriculados/alumnos_matriculados_2020_2021.csv",
+    "sha256": "f77d45f0075eee67cd7f6ec89ec7abcb2874581d5d136a011b817414c1d620a5",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/alumnos_matriculados/alumnos_matriculados_2021_2022.csv",
+    "sha256": "9b2b4e447e06fc083199651b03336b57b75b717e3020aa5e80802b98c742a282",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/alumnos_matriculados/alumnos_matriculados_2022_2023.csv",
+    "sha256": "fcf37cb2ea198e5629fbcbf98b64fc5a6afdd2b4372c070c51cde5b945d3fbd0",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/alumnos_matriculados/alumnos_matriculados_2023_2024.csv",
+    "sha256": "f0d635dcbf1708ebdd97b2696a6986aca2a1e17f5cb2428ca261ca549f8a7e76",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/alumnos_matriculados/alumnos_matriculados_2024_2025.csv",
+    "sha256": "bfabf383c57b4dc09bedaddbd5500b8595d852eded6622def23f129beeeec011",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/superficie_por_trabajador/superficie_construida_por_trabajador_2015.csv",
+    "sha256": "f1ddf8bf0bfd7dc78f4cf7b653e7cd884abad49fac85d4230d623524f10c9c12",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/superficie_por_trabajador/superficie_construida_por_trabajador_2016.csv",
+    "sha256": "8b8df8a75a80b8fef371338eb01bf6178eddd22c35774071061c7a26a9bc955f",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/superficie_por_trabajador/superficie_construida_por_trabajador_2017.csv",
+    "sha256": "9a30b052f24779843d64d833299b06b2e55b6d5720254d991fbf728e95294cc4",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/superficie_por_trabajador/superficie_construida_por_trabajador_2018.csv",
+    "sha256": "552a4efc5f9ebd491d89bc3b0ea41d518befc67d0fc8097fa217c2be8fa7ba40",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/superficie_por_trabajador/superficie_construida_por_trabajador_2019.csv",
+    "sha256": "d4ac07d671fedcf4a78618f13c62c268d818874785947424454012a5a8aad59a",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/superficie_por_trabajador/superficie_construida_por_trabajador_2021.csv",
+    "sha256": "5598bc33265887ca4f31eeddff24d005c429ee818861b01a5d021e3739f4617e",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/superficie_por_trabajador/superficie_construida_por_trabajador_2022.csv",
+    "sha256": "bf4cf4f324aacb686454586018a6a1d6c0d63c79c9909b6696ff117ebbcb4f11",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/superficie_por_trabajador/superficie_construida_por_trabajador_2023.csv",
+    "sha256": "2e52146d79a310c953201301770679ca5b3df0f19a4c625c31396bfb6488733b",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/superficie_por_trabajador/superficie_construida_por_trabajador_2024.csv",
+    "sha256": "da066356567551eb49564d1165977756f1a0ad7a72d59ee469050fbf6c1c8c43",
+    "intacto": true
+  },
+  {
+    "archivo": "01_datos_originales/universidad/superficie_por_trabajador/superficie_construida_por_trabajador_2025.csv",
+    "sha256": "d401ae282b5ac58c6258e04b58b0d52ab27a961d571b4822118f7776bdae5ee6",
+    "intacto": true
+  }
+]

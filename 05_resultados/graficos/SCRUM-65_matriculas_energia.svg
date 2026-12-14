@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="490" viewBox="0 0 800 490" role="img" aria-label="Dispersión entre matrículas y consumo energético por curso académico, con recta de regresión descriptiva">
+<rect width="100%" height="100%" fill="white"/>
+<text x="85" y="30" font-size="21" font-family="sans-serif">Matrículas y consumo UPV por curso académico</text>
+<path d="M 85 55 V 420 H 755" fill="none" stroke="#424242" stroke-width="2"/>
+<line x1="85.0" y1="270.4" x2="755.0" y2="140.6" stroke="#b65d36" stroke-width="2"/>
+<text x="400" y="472" font-family="sans-serif" text-anchor="middle" font-size="16">Registros de matrícula (no estudiantes únicos)</text>
+<text x="18" y="245" transform="rotate(-90 18 245)" text-anchor="middle" font-family="sans-serif" font-size="16">Consumo energético UPV (GWh)</text>
+<circle cx="142.9" cy="176.5" r="5" fill="#176c6f"/>
+<title>2015-16: 23215 matrículas; 44.03 GWh</title>
+<circle cx="187.7" cy="186.3" r="5" fill="#176c6f"/>
+<title>2016-17: 23835 matrículas; 43.62 GWh</title>
+<circle cx="198.6" cy="216.2" r="5" fill="#176c6f"/>
+<title>2017-18: 23985 matrículas; 42.38 GWh</title>
+<circle cx="230.4" cy="247.0" r="5" fill="#176c6f"/>
+<title>2018-19: 24425 matrículas; 41.11 GWh</title>
+<circle cx="291.5" cy="371.6" r="5" fill="#176c6f"/>
+<title>2019-20: 25269 matrículas; 35.96 GWh</title>
+<circle cx="325.6" cy="299.0" r="5" fill="#176c6f"/>
+<title>2020-21: 25740 matrículas; 38.96 GWh</title>
+<circle cx="343.6" cy="221.0" r="5" fill="#176c6f"/>
+<title>2021-22: 25989 matrículas; 42.18 GWh</title>
+<circle cx="464.3" cy="254.9" r="5" fill="#176c6f"/>
+<title>2022-23: 27658 matrículas; 40.78 GWh</title>
+<circle cx="570.8" cy="123.9" r="5" fill="#176c6f"/>
+<title>2023-24: 29130 matrículas; 46.20 GWh</title>
+<circle cx="697.1" cy="103.4" r="5" fill="#176c6f"/>
+<title>2024-25: 30876 matrículas; 47.05 GWh</title>
+</svg>

@@ -1,4 +1,3 @@
-from data import read_monthly_data
-from paginas.exploracion import energy
+from paginas.resultados import energy_final
 
-energy(read_monthly_data()[1])
+energy_final()
