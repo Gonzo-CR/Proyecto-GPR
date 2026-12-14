@@ -40,7 +40,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Iniciar revisión local
         run: python -m streamlit run 06_dashboard/app.py --server.address 127.0.0.1 --server.port 8510 > /tmp/dashboard-final.log 2>&1 &
-      - name: Probar rutas, filtros y cuatro resoluciones
+      - name: Probar rutas, filtros y cinco resoluciones
         run: python 04_codigo/pruebas/check_dashboard_browser.py --channel chromium --output /tmp/evidencias-dashboard
       - uses: actions/upload-artifact@v4
         if: always()

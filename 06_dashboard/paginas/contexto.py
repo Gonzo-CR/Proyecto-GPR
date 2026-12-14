@@ -4,8 +4,10 @@ from base64 import b64encode
 import streamlit as st
 
 from componentes.ui import ASSETS, EMISSIONS_URL, ENROLLMENT_URL, RESOURCE_URL, heading
-from resultados import read_comparison, read_forecast, read_relationships
-from paginas.resultados import number
+from resultados import read_academic, read_area, read_forecast, read_relationships
+from evolucion import annual_changes, academic_comparison
+from componentes.evolucion import latest_changes
+from componentes.formato import number
 
 PHOTO_SOURCE = "https://commons.wikimedia.org/wiki/File:UPV_Campus_Vera_desde_el_Aire_este_a_oeste.jpg"
 PHOTO_LICENSE = "https://creativecommons.org/licenses/by/3.0/"
@@ -43,14 +45,17 @@ def home(energy_page, campus_page, environment_page):
                   </figcaption>
                 </figure>
                 """)
-    results = read_comparison()
+    results = academic_comparison(read_academic())
     last = results.iloc[-1]
     with st.container(key="result-cards"):
-        for col, label, value in zip(st.columns(3),
-                ("Energía 2024-25 · GWh", "2024-25 · kWh/matrícula", "Intensidad · cambio desde 2015-16 · %"),
-                (number(last.energia_upv_kwh / 1e6, 3), number(last.kwh_por_matricula),
-                 number(last.indice_kwh_por_matricula_base_100 - 100))):
-            col.metric(label, value)
+        cards = (("energia_upv_kwh", "Energía 2024-25 · GWh", number(last.energia_upv_kwh / 1e6, 3)),
+                 ("matriculas", "Matrículas 2024-25 · registros", number(last.matriculas, 0)),
+                 ("kwh_por_matricula", "Intensidad 2024-25 · kWh/matrícula", number(last.kwh_por_matricula)))
+        for col, (field, label, value) in zip(st.columns(3), cards):
+            with col:
+                st.metric(label, value)
+                latest_changes(annual_changes(results, "curso_academico", field, temporal="academic"),
+                               "curso_academico", compact=True)
     st.html("""
     <dl class="coverage">
       <div><dt>Periodo de las series de energía</dt><dd>2015–2025</dd></div>
@@ -150,6 +155,7 @@ Los resultados se comparan por campus (Vera, Gandía y Alcoy), exclusivamente en
 - La evolución de los indicadores **no demuestra por sí sola causas** como clima, horarios, presencialidad o mejora de la eficiencia energética.
 - **SCRUM-60 (emisiones):** fuera del análisis comparativo por falta de valores absolutos y denominadores de trabajadores verificados.
 - Los valores originales no se corrigen ni imputan sin evidencia; los problemas detectados se señalan.
+- **Versiones de fuentes:** el [informe ambiental 2025, p. 44](https://www.upv.es/entidades/amapuoc/download/21605/#page=44) presenta 74 y 43 kWh/m² en Alcoi y Gandia para 2024, frente a 75 y 44 en el CSV versionado. Para Vera 2025 muestra 72 kWh/m², frente a 7,30 en el CSV. El informe indica que aún faltaban facturas de diciembre de 2025 y que se usaron datos de 2024 para estimarlas. Son versiones no conciliadas: mantenemos el CSV como fuente de esta serie y no sustituimos datos entre documentos sin confirmación.
 
         """)
     with st.expander('Resultados documentados y reproducibles', expanded=False):
@@ -164,7 +170,7 @@ Los archivos siguientes están versionados en el repositorio del proyecto:
 - [SCRUM-61 — principales hallazgos y limitaciones](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-61_hallazgos_consolidados.md).
 - [SCRUM-59 — metodología](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/07_documentacion/metodologia/SCRUM-59_consumo_por_superficie.md).
 
-Las comparaciones del Sprint 2 están integradas en la web. La sección Matrículas utiliza la tabla comparativa de SCRUM-58 y el dataset académico validado, con clave `curso_academico`. El maestro antiguo queda fuera de esta lectura.
+Las comparaciones del Sprint 2 están integradas en la web. Matrículas utiliza el dataset académico validado, con clave `curso_academico`, y contrasta sus cálculos con la tabla comparativa de SCRUM-58. El maestro antiguo queda fuera de esta lectura. Los enlaces de GitHub requieren acceso al repositorio privado del equipo; las descargas siguientes permiten reproducir los gráficos sin ese acceso.
 
         """)
     with st.expander('Inventario de datos de la web', expanded=False):
@@ -194,29 +200,54 @@ La previsión 2026 se calculó con datos hasta 2025. El backtesting evalúa 2022
 - [Series y coeficientes SCRUM-65](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-65_relaciones_indicadores.md).
 - [Método de previsión SCRUM-70](https://github.com/Gonzo-CR/Proyecto-GPR/blob/SCRUM-NN-Sprint-2/05_resultados/analisis/SCRUM-70_prevision_energia.md).
 
-Los coeficientes y métricas se leen de tablas versionadas. No se recalculan modelos en cada visita. Las gráficas de Medio ambiente son series oficiales independientes; cero en la serie eléctrica declarada no significa impacto ambiental total nulo.
+Los coeficientes y métricas se leen de tablas versionadas. Los porcentajes de evolución se calculan dinámicamente desde los valores del indicador; las tablas de SCRUM-58/59 se conservan como controles de validación. No se recalculan modelos en cada visita. Las gráficas de Medio ambiente son series oficiales independientes; cero en la serie eléctrica declarada no significa impacto ambiental total nulo.
+        """)
+
+    with st.expander("Descargas de datos para reproducir los gráficos"):
+        from resultados import ROOT, ACADEMIC, MONTH_AUDIT, COMPARISON, AREA, AREA_AUDIT, RELATIONS, STATISTICS, FORECAST, METRICS, BACKTEST
+        st.caption("Tablas agregadas de fuentes públicas utilizadas por la web. No requieren acceso a GitHub.")
+        for name in (ACADEMIC, MONTH_AUDIT, COMPARISON, AREA, AREA_AUDIT, RELATIONS, STATISTICS, FORECAST, METRICS, BACKTEST):
+            path = ROOT / name
+            st.download_button(path.name, path.read_bytes(), file_name=path.name, mime="text/csv", key="source-download-" + path.stem)
+    with st.expander("Cómo leer las variaciones interanuales y acumuladas"):
+        st.markdown("""
+**Variación interanual** = (valor actual − valor del periodo anterior) / valor anterior × 100.
+Solo se comparan años o cursos consecutivos, dentro del mismo indicador y campus.
+**Variación acumulada** = (valor actual − primer dato disponible) / primer dato disponible × 100.
+La base aparece en cada tabla; cambiar campus no mezcla ni promedia sus valores.
+
+El primer dato indica «Año base · sin periodo anterior». Un hueco interrumpe la comparación interanual.
+Cuando el denominador es cero, el porcentaje no está definido, incluso si ambos valores son cero.
+El cero registrado se conserva y no se sustituye por un valor inventado. La diferencia absoluta sí puede calcularse si hay dos datos consecutivos.
+
+Azul ↑ indica aumento; ocre ↓, disminución; gris →, ausencia de cambio. El color no valora si el resultado es bueno o malo.
+Los porcentajes se redondean solo al mostrarlos, con un máximo de dos decimales. El cálculo académico usa los cocientes sin redondear.
+Las emisiones por trabajador son series oficiales **exploratorias**, independientes; no constituyen la comparación absoluta/normalizada excluida por SCRUM-60.
         """)
 
 
 
 def roadmap():
     heading("Resultados y conclusiones", "Qué hemos observado y hasta dónde permiten llegar los datos.")
-    data = read_comparison()
+    data = academic_comparison(read_academic())
     first, last = data.iloc[0], data.iloc[-1]
     st.subheader("El tamaño de la universidad cambia la lectura del consumo")
     st.markdown(
         f"Entre 2015-16 y 2024-25, la energía pasó de {number(first.energia_upv_kwh / 1e6, 3)} a "
-        f"{number(last.energia_upv_kwh / 1e6, 3)} GWh (**+{number(last.indice_energia_base_100 - 100)} %**), "
+        f"{number(last.energia_upv_kwh / 1e6, 3)} GWh (**{number(last.indice_energia_base_100 - 100, signed=True)} %**), "
         f"mientras que las matrículas aumentaron de {number(first.matriculas, 0)} a {number(last.matriculas, 0)} "
-        f"(**+{number(last.indice_matriculas_base_100 - 100)} %**). El consumo por matrícula bajó de "
+        f"(**{number(last.indice_matriculas_base_100 - 100, signed=True)} %**). El consumo por matrícula bajó de "
         f"{number(first.kwh_por_matricula)} a {number(last.kwh_por_matricula)} kWh/matrícula "
-        f"(**{number(last.indice_kwh_por_matricula_base_100 - 100)} %**).")
+        f"(**{number(last.indice_kwh_por_matricula_base_100 - 100, signed=True)} %**).")
     st.markdown("Un consumo total mayor puede coexistir con una intensidad menor. Esta normalización aporta contexto, "
                 "pero no prueba por sí sola una mejora de eficiencia ni atribuye causas al cambio.")
     st.subheader("Campus y superficie")
-    st.markdown("Entre los años naturales 2019 y 2024, el indicador de energía total por superficie disminuyó "
-                "un 15,73 % en Alcoi, un 4,35 % en Gandia y un 8,00 % en Vera. Los usos y tamaños de los campus "
-                "son diferentes. No promediamos ratios ni inferimos superficies a partir de consumos de alcance no verificado.")
+    area = annual_changes(read_area(), "anio_natural", "energia_total_kwh_m2", group="campus")
+    summaries = [f"{campus.title()}: {number(rows.variacion_acumulada_pct.iloc[-1], signed=True)} %"
+                 for campus, rows in area.groupby("campus")]
+    st.markdown("Entre los años naturales 2019 y 2024, el cambio acumulado del indicador de energía total por superficie fue: "
+                + "; ".join(summaries) + ". Los usos y tamaños de los campus son diferentes. "
+                "No promediamos ratios ni inferimos superficies a partir de consumos de alcance no verificado.")
     _, statistics = read_relationships()
     levels = statistics.loc[statistics.comparacion.eq("niveles_por_curso")].iloc[0]
     changes = statistics.loc[statistics.comparacion.eq("cambios_entre_cursos")].iloc[0]

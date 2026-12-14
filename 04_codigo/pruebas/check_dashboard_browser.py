@@ -3,6 +3,8 @@
 Run against a local server; captures and a machine-readable report are saved.
 """
 import argparse
+import csv
+import hashlib
 from datetime import datetime
 import json
 import re
@@ -24,7 +26,7 @@ ROUTES = (
     ("Fuentes", "/fuentes", "Fuentes y metodología", 0),
     ("Resultados y conclusiones", "/hoja-de-ruta", "Resultados y conclusiones", 0),
 )
-SIZES = [(1920, 1080), (1366, 768), (1280, 720), (390, 844)]
+SIZES = [(1920, 1080), (1366, 768), (1280, 720), (768, 1024), (390, 844)]
 
 
 def clean(page, plots=None):
@@ -41,6 +43,7 @@ def clean(page, plots=None):
             chart.scroll_into_view_if_needed()
             expect(chart.locator(".main-svg").first).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "Horizontal document overflow"
+    assert page.get_by_test_id("stMain").evaluate("e => e.scrollWidth <= e.clientWidth + 1"), "Horizontal main overflow"
     menu = page.locator(".st-key-site-nav")
     expect(menu.get_by_role("link")).to_have_count(7)
     assert menu.get_by_role("link").evaluate_all("els => els.every(e => getComputedStyle(e).textDecorationLine === 'none')"), "Default link underline"
@@ -182,6 +185,31 @@ def main():
             for name in ["Matrículas", "Base 100", "Variaciones", "Relación estadística"]:
                 analysis(page, name, 1)
                 extra("matriculas_" + {"Matrículas": "registros", "Base 100": "base100", "Variaciones": "variaciones", "Relación estadística": "correlacion"}[name])
+            analysis(page, "Variaciones", 1)
+            page.get_by_test_id("stRadio").get_by_text("Acumulada", exact=True).click()
+            expect(page.get_by_role("heading", name="Cambios desde el curso base 2015-16", exact=True)).to_be_visible()
+            clean(page, 1)
+            choose(page, "Indicador de la tabla de evolución", "Matrículas")
+            expect(page.locator(".evolution-table")).to_contain_text("30.876")
+            expect(page.locator(".evolution-table")).to_contain_text("+33,00 %")
+            extra("matriculas_acumuladas")
+            # The percentages are real SVG hover labels, not text overlays.
+            point = page.get_by_test_id("stPlotlyChart").locator(".barlayer .point path").nth(9)
+            point.scroll_into_view_if_needed()
+            box = point.bounding_box()
+            page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+            expect(page.locator(".hoverlayer").filter(has_text="Referencia:")).to_be_visible()
+            table = page.locator(".evolution-table")
+            if width <= 640:
+                # A long table scrolls inside Streamlit's main area. An element
+                # screenshot would include clipped blank space beyond the viewport.
+                table.locator("caption").scroll_into_view_if_needed()
+                page.screenshot(path=str(captures / f"tabla_evolucion_{size}.jpg"), type="jpeg", quality=78)
+                table.locator("tbody tr").last.scroll_into_view_if_needed()
+                page.screenshot(path=str(captures / f"tabla_evolucion_final_{size}.jpg"), type="jpeg", quality=78)
+            else:
+                table.screenshot(path=str(captures / f"tabla_evolucion_{size}.jpg"), type="jpeg", quality=78)
+            analysis(page, "Relación estadística", 1)
             choose(page, "Comparación estadística", "Cambios entre cursos")
             clean(page, 1)
             extra("matriculas_cambios_estadisticos")
@@ -192,6 +220,13 @@ def main():
             for summary in page.locator("details summary").all():
                 summary.click()
                 clean(page)
+            with page.expect_download() as downloaded:
+                page.get_by_role("button", name="dataset_upv_por_curso_academico.csv", exact=True).click()
+            download = downloaded.value
+            assert download.suggested_filename == "dataset_upv_por_curso_academico.csv"
+            saved = Path(download.path())
+            assert "curso_academico" in saved.read_text(encoding="utf-8-sig")
+            report["interaction_groups"].append({"viewport": size, "group": "source_csv_download", "result": "passed"})
             # Home shortcuts, history and old query links.
             page.goto(origin)
             page.locator(".st-key-hero-action").get_by_role("link").click()
@@ -205,6 +240,14 @@ def main():
             clean(page, 1)
             report["interaction_groups"].append({"viewport": size, "group": "source_expanders_home_history_legacy", "result": "passed"})
         browser.close()
+    capture_files = sorted(captures.glob("*.jpg"))
+    with (captures / "manifest.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["archivo", "bytes", "sha256"])
+        for path in capture_files:
+            writer.writerow([path.name, path.stat().st_size, hashlib.sha256(path.read_bytes()).hexdigest()])
+    report["capture_count"] = len(capture_files)
+    report["capture_bytes"] = sum(path.stat().st_size for path in capture_files)
     report["errors"] = console_errors
     assert not console_errors, console_errors
     report["passed_route_cases"] = len(report["routes"])
