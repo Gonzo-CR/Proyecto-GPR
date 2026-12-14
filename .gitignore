@@ -33,3 +33,6 @@ Thumbs.db
 /tmp/
 /build/
 /dist/
+
+# Colección complementaria local; CI publica la colección completa como artefacto.
+/08_entregas/auditoria_final_20261214/complemento_local/

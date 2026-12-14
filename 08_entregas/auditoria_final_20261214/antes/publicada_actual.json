@@ -1,0 +1,46 @@
+{
+  "url": "https://proyecto-gpr-green-campus.streamlit.app/",
+  "checked": [
+    {
+      "page": "Energía UPV",
+      "title": "Consumo energético de la UPV",
+      "status": "visible"
+    },
+    {
+      "page": "Campus",
+      "title": "Consumo por campus",
+      "status": "visible"
+    },
+    {
+      "page": "Medio ambiente",
+      "title": "Indicadores ambientales",
+      "status": "visible"
+    },
+    {
+      "page": "Matrículas",
+      "title": "Matrículas e indicadores normalizados",
+      "status": "visible"
+    },
+    {
+      "page": "Fuentes",
+      "title": "Fuentes y metodología",
+      "status": "visible"
+    },
+    {
+      "page": "Resultados y conclusiones",
+      "title": "Resultados y conclusiones",
+      "status": "visible"
+    },
+    {
+      "page": "Inicio",
+      "title": "UPV Green Campus Analytics",
+      "status": "visible"
+    }
+  ],
+  "status": "portada_visible",
+  "frames": [
+    "https://proyecto-gpr-green-campus.streamlit.app/",
+    "https://qjmnz4vd2y07.statuspage.io/embed/frame",
+    "https://proyecto-gpr-green-campus.streamlit.app/~/+/"
+  ]
+}

@@ -1,5 +1,11 @@
 # Ejecución, pruebas y actualización de la misma web
 
+> Actualización del 14/12/2026: el equipo ha confirmado como URL vigente
+> <https://proyecto-gpr-green-campus.streamlit.app/>. La URL mencionada en esta
+> guía del 13/12 corresponde a la referencia anterior. La auditoría actual y sus
+> cambios locales están en [el informe posterior](../auditoria_final_20261214/INFORME_AUDITORIA.md).
+
+
 Fecha de comprobación: 13/12/2026. La versión final está preparada en una rama de
 desarrollo. No se ha actualizado producción.
 
